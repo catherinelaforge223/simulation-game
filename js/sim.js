@@ -46,7 +46,7 @@ const SOLID = [], add = (kind, x0, z0, x1, z1, h, o) => { const s = { kind, x0: 
   add('dwall', D.x0, D.z0, D.x1, D.z0 + w, 3.4); add('dwall', D.x0, D.z0, D.x0 + w, D.z1, 3.4); add('dwall', D.x1 - w, D.z0, D.x1, -22.4, 3.4); add('dwall', D.x1 - w, -20.6, D.x1, D.z1, 3.4); // the gap is the kitchen door
   add('dfront', D.x0, D.z1 - w, -81.1, D.z1, .9); add('dfront', -78.9, D.z1 - w, D.x1, D.z1, .9); add('counter', -88.7, -18.4, -76.2, -17.6, 1.05);
   const S = SHOP; add('swall', S.x0, S.z0, S.x1, S.z0 + w, 5); add('swall', S.x0, S.z0, S.x0 + w, S.z1, 5); add('swall', S.x1 - w, S.z0, S.x1, S.z1, 5); add('sfront', S.x0, S.z1 - w, 77.6, S.z1, .8); add('sfront', 82.4, S.z1 - w, S.x1, S.z1, .8);
-  add('flat', FLAT.x0, FLAT.z0, FLAT.x1, FLAT.z1, 22); add('till', 71.5, 42, 75.5, 43.1, 1); }
+  add('flat', FLAT.x0, FLAT.z0, FLAT.x1, FLAT.z1, 22); add('till', 71.5, 42, 75.5, 43.1, 1); add('cooler', S.x0 + .3, 25.2, S.x0 + 1.2, 39.8, 2.2); add('cooler', S.x1 - 1.2, 25.2, S.x1 - .3, 39.8, 2.2); }
 const SHELVES = Object.keys(ITEMS).map((id, i) => { const c = i % 4, r = i >> 2, x = [69, 76, 84, 91][c], z = [27, 30.8, 34.6, 38.4][r]; add('shelf', x - 1.7, z - .5, x + 1.7, z + .5, 1.9, { item: id }); return { id, x, z }; });
 { // other houses and shops, trees, lamps
   let n = 7; const rnd = () => (n = (n * 16807) % 2147483647) / 2147483647, B = (cx, cz, L) => L.forEach(([x, z, w, d, h, s]) => add('house', cx + x - w / 2, cz + z - d / 2, cx + x + w / 2, cz + z + d / 2, h, { tone: rnd() * 6 | 0, shop: s || 0 }));
@@ -56,6 +56,43 @@ const SHELVES = Object.keys(ITEMS).map((id, i) => { const c = i % 4, r = i >> 2,
   for (let i = 0; i < 20; i++) { const a = i * 2.4, r = 9 + (i % 5) * 4; T(Math.cos(a) * r * 1.15, 35 + Math.sin(a) * r * .85); } add('pond', -4.5, 31.5, 4.5, 38.5, .3);
   for (const x of [-108, -98, -28, -12, 12, 28, 52, 68, 92, 108]) for (const z of [-62.8, -7.2, 7.2, 62.8]) if (!(z === -7.2 && x < -45) && !(z === 62.8 && x > 45 && x < 115)) T(x, z);
   for (const x of [-104, -56, -24, 24, 56, 104]) for (const z of [-62.6, 6.6, 76.4]) add('lamp', x - .12, z - .12, x + .12, z + .12, 6); }
+/* filling the town up: more buildings, parked cars and everything that stands on a pavement. f = which way a building faces (0 = +z, 1 = +x, 2 = -z, 3 = -x) */
+const PROP = { bench: [1.8, .6, .8], bin: [.5, .5, 1], hydrant: [.36, .36, .8], post: [.5, .5, 1.2], meter: [.16, .16, 1.3], planter: [1.7, .6, .9], sign: [.14, .14, 2.8], stop: [3.8, 1.3, 2.6], cafe: [1.5, 1.5, .8], kiosk: [2.6, 2, 2.7], dump: [2, 1.2, 1.4], board: [.8, .6, 1.1], bike: [2, .6, 1.1], stall: [3.2, 1.6, 2.6], slide: [1.6, 4, 2.6], swing: [4, 1.6, 2.5], gazebo: [.3, .3, 3.2], tower: [3.4, 3.4, 15], crates: [1.7, 1.1, 1.5], drum: [.62, .62, .95], vend: [1.05, .8, 1.95], tvs: [1.6, .7, 1.7], hotdog: [2.1, 1.1, 2.5], noodle: [4.4, 1.5, 2.8], pole: [.3, .3, 9.2], pillar: [.55, .55, 9], scooter: [.6, 1.7, 1.1], car: [1.9, 4.3, 1.5] };
+const prop = (k, x, z, r = 0, o) => { const [w, d, h] = PROP[k], t = r % 2; return add('prop', x - (t ? d : w) / 2, z - (t ? w : d) / 2, x + (t ? d : w) / 2, z + (t ? w : d) / 2, h, { k, r, ...o }); };
+{ let n = 91; const rnd = () => (n = (n * 16807) % 2147483647) / 2147483647, H = (x, z, w, d, h, f, shop, o) => add('house', x - w / 2, z - d / 2, x + w / 2, z + d / 2, h, { tone: rnd() * 6 | 0, shop: shop || 0, f, ...o });
+  H(-101.5, -19, 17, 14, 9.5, 0, 1); H(-80, 17.5, 25, 11, 10.5, 2, 1); H(-103.5, 45, 13, 13, 6.5, 3); H(-56.5, 45, 13, 13, 6.5, 1); H(-103.5, 29.5, 12, 8, 5.5, 3); H(-56.5, 29.5, 12, 8, 5.5, 1);
+  H(55.5, 14.5, 14, 11, 9, 2, 1); H(72, 14.5, 15.5, 11, 12, 2, 1); H(88.5, 14.5, 14, 11, 8, 2, 1); H(104.5, 14.5, 14, 11, 10, 2, 1); H(54.5, 31, 11, 13, 6.2, 3); H(54, 45.5, 11, 11, 5.8, 3); H(105.5, 31, 12, 13, 6.4, 1); H(105.5, 46.5, 12, 11, 6, 1); H(-34 + 63.8, -19.5, 5, 9, 6.5, 0, 1);
+  for (const s of [-1, 1]) for (let i = 0; i < 9; i++) if (Math.abs(i - 4) !== 5) H(s * 142.5, -80 + i * 20, 13, i % 2 ? 15 : 17, 6 + (i * 5 + (s > 0 ? 2 : 0)) % 7, s > 0 ? 3 : 1, i % 3 === 1 ? 1 : 0); // both ends of town
+  for (const s of [-1, 1]) for (let i = -3; i < 4; i++) H((i + .5) * 34 - (i === -1 ? -1 : i === 0 ? 1 : 0) * 6, s * 92.5, i === -1 || i === 0 ? 20 : 11, 13, 7 + (i * i + (s > 0 ? 3 : 0)) % 6, s > 0 ? 2 : 0, i === -1 || i === 0 ? 1 : 0);
+  const free = (x0, z0, x1, z1) => !SOLID.some(s => x1 > s.x0 && x0 < s.x1 && z1 > s.z0 && z0 < s.z1);
+  // places that stay open: the way into the diner, its car park, your own street and the supermarket
+  const KEEP = [[-91, -31, -47, 5.2], [-94, 53, -45, 76], [46, 46.5, 116, 76], [-46, -9, -34, 9], [70, 22, 90, 48]], open = (x0, z0, x1, z1) => !KEEP.some(k => x1 > k[0] && x0 < k[2] && z1 > k[1] && z0 < k[3]), nearRoad = (v, L, m) => L.some(q => Math.abs(v - q) < m);
+  const put = (k, x, z, r, o) => { const [w, d] = PROP[k], a = (r % 2 ? d : w) / 2 + .1, b = (r % 2 ? w : d) / 2 + .1; if (open(x - a, z - b, x + a, z + b) && free(x - a, z - b, x + a, z + b)) return prop(k, x, z, r, o); };
+  // the raised railway stands along the street between the park and the shops
+  for (let z = -82; z < 83; z += 12.6) if (!nearRoad(z, HR, 8.6)) for (const s of [-1, 1]) put('pillar', 40 + s * 5.75, z, 0);
+  // cars at the kerb, on both sides of the streets
+  for (const z of HR) for (const s of [-1, 1]) for (let x = -112; x < 113; x += 6.2) if (!nearRoad(x, VR, 20) && rnd() < (z ? .42 : .55)) put('car', x + rnd(), z + s * 5.1, s < 0 ? 3 : 1, { c: rnd() * 9 | 0, e: rnd() < .3 });
+  for (const x of VR) for (const s of [-1, 1]) for (let z = -58; z < 59; z += 6.2) if (!nearRoad(z, HR, 19) && Math.abs(x + s * 4) < 124 && rnd() < .4) put('car', x + s * 5.1, z + rnd(), s < 0 ? 2 : 0, { c: rnd() * 9 | 0, e: rnd() < .3 });
+  // the pavement: something every few metres, by the kerb
+  const LINE = ['meter', 'bin', 'meter', 'hydrant', 'bench', 'meter', 'planter', 'post', 'meter', 'sign', 'bike', 'planter', 'meter', 'bench']; let q = 0;
+  for (const z of HR) for (const s of [-1, 1]) for (let x = -110; x < 111; x += 4.7) if (!nearRoad(x, VR, 10)) { const k = LINE[q++ % LINE.length]; if (rnd() < (z ? .6 : .92)) put(k, x, z + s * 5.62, s > 0 ? 2 : 0); }
+  for (const x of VR) for (const s of [-1, 1]) for (let z = -58; z < 59; z += 5.6) if (!nearRoad(z, HR, 10) && Math.abs(x + s * 5) < 126) { const k = LINE[q++ % LINE.length]; if (rnd() < .6) put(k, x + s * 5.62, z, s > 0 ? 3 : 1); }
+  for (const [x, z, r] of [[-22, 5.95, 2], [30, -6, 0], [100, 5.95, 2], [-102, -6, 0], [20, -64.1, 2], [-20, 64, 0]]) put('stop', x, z, r);
+  // outside the shops: tables, boards and plants
+  for (const s of SOLID.filter(s => s.kind === 'house' && s.shop && Math.abs(s.z0) < 60 && Math.abs(s.x0) < 126)) { const f = s.f === undefined ? (s.z0 > 0 ? 2 : 0) : s.f; if (f % 2) continue; const z = f ? s.z0 - 1.5 : s.z1 + 1.5, w = s.x1 - s.x0; if (rnd() < .55) for (let x = s.x0 + 2; x < s.x1 - 1.5; x += 3.1) { if (Math.abs(x - (s.x0 + s.x1) / 2) > 1.9) put('cafe', x, z, 0); } else { put('board', s.x0 + w / 2 + 2, z + .3, f); put('planter', s.x0 + 1.6, f ? s.z0 - .6 : s.z1 + .6, 0); put('planter', s.x1 - 1.6, f ? s.z0 - .6 : s.z1 + .6, 0); } }
+  // behind the houses: fences between the gardens, sheds and bins
+  for (const [x, z0, z1] of [[-93.5, -45, -28.5], [-68, -44.5, -29]]) add('fence', x - .06, z0, x + .06, z1, 1.5); for (const [x, z, r] of [[-22, -30, 0], [4, -30, 0], [60, -29.5, 0], [84, -29.6, 0], [-101, -28, 0], [-92.5, 27, 1], [98.2, 24, 1], [62.4, 24, 1]]) put('dump', x, z, r);
+  // the park
+  for (const [x, z, r] of [[-22, 44, 0], [-25, 26, 1], [24, 27, 3], [24, 44, 3], [-13, 52, 0], [13, 53, 0]]) put('bench', x, z, r); put('slide', 21, 51, 0); put('swing', 27, 56, 0); put('kiosk', -6.2, 11.6, 2); put('stall', 6.5, 11.4, 2, { c: 1 }); put('stall', 11, 11.4, 2, { c: 2 }); put('stall', 15.5, 11.4, 2, { c: 0 }); for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) put('gazebo', -20 + a * 2.3, 54 + b * 2.3, 0);
+  put('tower', 105, -30, 0); // the water tower
+  // the back alleys: narrow houses between the shops and the gardens, and what people leave there
+  for (const [x0, x1, h] of [[-27, -14, 8.5], [-10.5, 4, 11.5], [8, 26, 7.5], [51, 66, 11], [70, 87, 8.5], [91, 101.5, 13]]) add('annex', x0, -40, x1, -32.3, h, { tone: rnd() * 6 | 0 });
+  for (const [k, x, z, r, o] of [['noodle', -4, -31.4, 0], ['noodle', 78, -31.4, 0], ['vend', -13.2, -26.6, 2], ['vend', -25, -41, 2], ['vend', 12, -31.7, 0], ['vend', 55, -31.7, 0], ['vend', 89.8, -45.4, 0], ['tvs', -18.500, -31.8, 0], ['tvs', 23, -40.5, 2], ['tvs', 62, -31.8, 0], ['tvs', 96, -40.5, 2], ['crates', -26, -31.600, 0], ['crates', 9.5, -31.600, 0], ['crates', 1.5, -40.700, 2], ['crates', 65, -40.700, 2], ['crates', 84, -31.6, 0], ['crates', 72, -40.700, 2], ['drum', -11.3, -27, 0], ['drum', 4.6, -40.6, 0], ['drum', 5.3, -40.700, 0], ['drum', 69.4, -32, 0], ['drum', 87.6, -39.5, 0], ['drum', 20, -31.8, 0], ['scooter', 14.8, -31.4, 0], ['scooter', -21.6, -31.3, 0], ['scooter', 74, -31.3, 0], ['scooter', -8, -41.1, 2], ['scooter', 93, -31.3, 0]]) put(k, x, z, r, o);
+  // carts on the pavement, and poles for the wires
+  for (const [x, z, r] of [[56.5, -6.1, 0], [87, 6.1, 2], [8.5, -6.1, 0], [-55, 6.1, 2]]) for (const d of [0, 1.6, -1.6, 3.2, -3.2]) if (put('hotdog', x + d, z, r)) break;
+  for (const [a, e] of [[-111, -49], [-31, 31], [49, 111]]) for (const s of [-1, 1]) for (let x = a; x <= e; x += 12.4) { if (s < 0 && a < -100 && x > -94) continue; for (const d of [0, .8, -.8, 1.6, -1.6, 2.4]) if (put('pole', x + d, s * 7.05, 0, { row: a * 10 + s })) break; }
+  for (const [x, z, c, e] of [[-60.5, -23.5, 2, 0], [-54.5, -23.5, 5, 1], [67.5, 53.5, 3, 0], [70.5, 53.5, 6, 1]]) prop('car', x, z, 2, { c, e }); // guests' cars in the car parks
+}
 const HOME_DOOR = { x: -80, z: 53.6 }, CARS0 = { diner: [-60, -21, Math.PI], home: [-86, 58, Math.PI / 2] };
 
 /* ---------- a new game ---------- */
