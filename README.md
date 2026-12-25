@@ -1,0 +1,25 @@
+# Corner Plate
+
+A diner game in the browser. Take orders, cook, serve and clean up, drive to the supermarket for supplies, and work your way up from a studio to a penthouse.
+
+## Play
+
+Open `index.html` in a browser with 3D graphics (Chrome, Edge or Firefox). No build step, no internet needed. The game saves in the browser.
+
+| Key | What it does |
+| --- | --- |
+| W A S D | Walk or drive |
+| Mouse | Look around |
+| E or click | Do what the label says |
+| Q | The other choice |
+| Shift | Run |
+| Space | Handbrake |
+| Esc or P | Pause |
+
+## Files
+
+- `js/sim.js`: the rules, the town and the prices, without graphics
+- `js/world.js`: everything you see, made in code
+- `js/main.js`: keys, screens and sound
+- `vendor/three.min.js`: three.js 0.160.0 (MIT licence)
+- `tests/`: `node tests/sim.cjs` plays the rules with a bot, `node tests/page.cjs` plays the page in a real browser (needs Playwright)
