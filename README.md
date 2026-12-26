@@ -16,12 +16,15 @@ Open `index.html` in a browser with 3D graphics (Chrome, Edge or Firefox). No bu
 | Space | Handbrake |
 | Esc or P | Pause |
 
+**Test mode:** choose "with test money" when you start a diner, or turn it on in the pause menu. You get enough to buy everything twice, and nothing needs stars or guests first.
+
 ## Files
 
 - `js/sim.js`: the rules, the town and the prices, without graphics
 - `js/streets.js`: traffic lights, cars, and people on the pavement and the crosswalks, without graphics
 - `js/world.js`: everything you see, made in code
 - `js/signals.js`: how the lanes, the traffic lights and the doors look
+- `js/carry.js`: shopping carts, baskets, and your car with its trunk
 - `js/town.js`, `js/city.js`: houses, streets, people and the big city around you
 - `js/yards.js`: gardens, the gas station and the dogs
 - `js/detail.js`: the small things: labels, price tags, posters, what lies about in the diner, the supermarket and at home
