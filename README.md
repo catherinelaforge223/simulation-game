@@ -19,7 +19,9 @@ Open `index.html` in a browser with 3D graphics (Chrome, Edge or Firefox). No bu
 ## Files
 
 - `js/sim.js`: the rules, the town and the prices, without graphics
+- `js/streets.js`: traffic lights, cars, and people on the pavement and the crosswalks, without graphics
 - `js/world.js`: everything you see, made in code
+- `js/signals.js`: how the lanes, the traffic lights and the doors look
 - `js/town.js`, `js/city.js`: houses, streets, people and the big city around you
 - `js/yards.js`: gardens, the gas station and the dogs
 - `js/detail.js`: the small things: labels, price tags, posters, what lies about in the diner, the supermarket and at home
