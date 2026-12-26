@@ -1,17 +1,17 @@
 /* Changing the layout: the diner from above. Drag a piece, turn it, and the rules in sim.js say whether it can stand there. */
 (function () {
 'use strict';
-const G = window.G, T3 = window.THREE, { PIECES, DINER: D, SOLID, clamp } = G, TAN = Math.tan(34 * Math.PI / 180), BAR = 128, SNAP = .1, $ = i => document.getElementById(i), up1 = s => s[0].toUpperCase() + s.slice(1);
+const G = window.G, T3 = window.THREE, { PIECES, DINER: D, WINGZ, SOLID, clamp } = G, TAN = Math.tan(34 * Math.PI / 180), BAR = 128, SNAP = .1, $ = i => document.getElementById(i), up1 = s => s[0].toUpperCase() + s.slice(1);
 
 G.layout = (S, W, end) => {
-  const start = JSON.stringify(S.s.layout), own = Object.values(PIECES).filter(p => S.has(p.up)); let L = JSON.parse(start), sel = null, over = null, drag = null, bad = [], sure = false, view = { h: 14, k1: 40, x: -80, z: -18 }; const back = [], marks = new T3.Group(), BOX = new T3.BoxGeometry(1, 1, 1), EDGE = new T3.EdgesGeometry(BOX), of = {};
+  const start = JSON.stringify(S.s.layout), own = Object.values(PIECES).filter(p => S.has(p.up)); let L = JSON.parse(start), sel = null, over = null, drag = null, bad = [], sure = false, view = { h: 14, k1: 40, x: (D.x0 + S.east) / 2, z: -18 }; const back = [], marks = new T3.Group(), BOX = new T3.BoxGeometry(1, 1, 1), EDGE = new T3.EdgesGeometry(BOX), of = {};
   for (const p of own) { const f = new T3.Mesh(BOX, new T3.MeshBasicMaterial({ transparent: true, depthTest: false, depthWrite: false })), e = new T3.LineSegments(EDGE, new T3.LineBasicMaterial({ depthTest: false, transparent: true })); f.renderOrder = 20; e.renderOrder = 21; marks.add(f, e); of[p.id] = [f, e]; }
   const tri = new T3.BufferGeometry(); tri.setAttribute('position', new T3.Float32BufferAttribute([-.22, 0, .2, .22, 0, .2, 0, 0, -.2], 3)); const arrow = new T3.Mesh(tri, new T3.MeshBasicMaterial({ color: '#ffffff', depthTest: false, transparent: true, side: T3.DoubleSide })); arrow.renderOrder = 22; marks.add(arrow); // where somebody has to stand
-  const cap = new T3.MeshBasicMaterial({ color: '#3a4a46' }); for (const s of SOLID) if (s.kind === 'dwall') { const m = new T3.Mesh(BOX, cap); m.scale.set(s.x1 - s.x0, .04, s.z1 - s.z0); m.position.set((s.x0 + s.x1) / 2, 1.96, (s.z0 + s.z1) / 2); marks.add(m); } // the walls are cut off here
+  const cap = new T3.MeshBasicMaterial({ color: '#3a4a46' }); for (const s of SOLID) if ((s.kind === 'dwall' || s.kind === 'wing' && s.h > 1) && S.has(s.up)) { const m = new T3.Mesh(BOX, cap); m.scale.set(s.x1 - s.x0, .04, s.z1 - s.z0); m.position.set((s.x0 + s.x1) / 2, 1.96, (s.z0 + s.z1) / 2); marks.add(m); } // the walls are cut off here
   W.s.add(marks); W.top = true; const bar = document.createElement('div'); bar.id = 'lay'; bar.innerHTML = `<p id="laymsg" role="status"></p><div><select id="laysel" aria-label="Piece"><option value="">Choose a piece</option>${own.map(p => `<option value="${p.id}">${up1(p.name)}</option>`).join('')}</select><button data-l="turn">Turn <kbd>R</kbd></button><button data-l="undo">Undo</button><button data-l="std">Standard layout</button><button data-l="no">Cancel</button><button data-l="ok" class="go">Done</button></div>`; document.body.append(bar); $('hud').hidden = true;
 
   const pose = id => L[id] || [PIECES[id].x0, PIECES[id].z0, 0], r3 = v => Math.round(v * 1000) / 1000;
-  const inside = (id, x, z, r) => { const p = PIECES[id], b = G.boxAt({ x: 0, z: 0, r }, p.box); return [r3(clamp(x, D.x0 + .3 - b.x0, D.x1 - .3 - b.x1)), r3(clamp(z, D.z0 + .3 - b.z0, D.z1 - .3 - b.z1)), r]; };
+  const inside = (id, x, z, r) => { const p = PIECES[id], b = G.boxAt({ x: 0, z: 0, r }, p.box); const X = r3(clamp(x, D.x0 + .3 - b.x0, S.east - .3 - b.x1)), wing = X + b.x1 > D.x1 - .3 + .001; return [X, r3(clamp(z, (wing ? WINGZ : D.z0) + .3 - b.z0, D.z1 - .3 - b.z1)), r]; };
   const put = (id, x, z, r) => { L[id] = inside(id, x, z, r); }, keep = () => { back.push(JSON.stringify(L)); if (back.length > 200) back.shift(); sure = false; };
   const check = quick => { bad = S.problems(L, quick); W.place(); paint(); };
   function paint() {
@@ -32,7 +32,7 @@ G.layout = (S, W, end) => {
   addEventListener('keydown', key, true); for (const [t, f] of on) v.addEventListener(t, f); addEventListener('pointerup', drop); addEventListener('pointercancel', drop); check(); bar.querySelector('.go').focus({ preventScroll: true });
   const ed = { get L() { return L; }, get sel() { return sel; }, get bad() { return bad; }, screen: (x, z) => [innerWidth / 2 + (x - view.x) * view.k1, innerHeight / 2 + (z - view.z) * view.k1], act,
     view(W) { // straight down (k1 = pixels in a metre at table height), with everything over two metres cut off: roof, lamps and signs
-      const k = Math.max(8, Math.min((innerHeight - BAR - 24) / 17.4, (innerWidth - 24) / 19.6)), h = view.h = innerHeight / k / 2 / TAN, C = W.cam; view.k1 = k * h / (h - 1); view.z = -18 + (BAR / 2 - 4) / k; C.up.set(0, 0, -1); C.position.set(view.x, h, view.z); C.lookAt(view.x, 0, view.z); C.near = Math.max(.08, h - 2.02); C.updateProjectionMatrix(); } };
+      const k = Math.max(8, Math.min((innerHeight - BAR - 24) / 17.4, (innerWidth - 24) / (S.east - D.x0 + 1.6))), h = view.h = innerHeight / k / 2 / TAN, C = W.cam; view.k1 = k * h / (h - 1); view.z = -18 + (BAR / 2 - 4) / k; C.up.set(0, 0, -1); C.position.set(view.x, h, view.z); C.lookAt(view.x, 0, view.z); C.near = Math.max(.08, h - 2.02); C.updateProjectionMatrix(); } };
   return ed;
 };
 })();

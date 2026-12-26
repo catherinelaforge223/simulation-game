@@ -18,6 +18,8 @@ Open `index.html` in a browser with 3D graphics (Chrome, Edge or Firefox). No bu
 
 **Test mode:** choose "with test money" when you start a diner, or turn it on in the pause menu. You get enough to buy everything twice, and nothing needs stars or guests first.
 
+**The office board** in the diner is where you buy tables and machines, build a bigger dining room (two steps), hire up to four waiters, four cooks and three hostesses, and set your prices. Guests wait as long as it takes. High prices bring in fewer of them.
+
 ## Files
 
 - `js/sim.js`: the rules, the town and the prices, without graphics
@@ -28,6 +30,8 @@ Open `index.html` in a browser with 3D graphics (Chrome, Edge or Firefox). No bu
 - `js/town.js`, `js/city.js`: houses, streets, people and the big city around you
 - `js/yards.js`: gardens, the gas station and the dogs
 - `js/detail.js`: the small things: labels, price tags, posters, what lies about in the diner, the supermarket and at home
+- `js/finish.js`: the last layer of detail everywhere: pipes and meters, car parks, displays, trim
+- `js/wing.js`: the bigger dining room you can build
 - `js/layout.js`: changing the diner's layout, seen from above
 - `js/main.js`: keys, screens and sound
 - `vendor/three.min.js`: three.js 0.160.0 (MIT licence)
