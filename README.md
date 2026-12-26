@@ -20,6 +20,8 @@ Open `index.html` in a browser with 3D graphics (Chrome, Edge or Firefox). No bu
 
 - `js/sim.js`: the rules, the town and the prices, without graphics
 - `js/world.js`: everything you see, made in code
+- `js/town.js`, `js/city.js`: houses, streets, people and the big city around you
+- `js/yards.js`: gardens, the gas station and the dogs
 - `js/main.js`: keys, screens and sound
 - `vendor/three.min.js`: three.js 0.160.0 (MIT licence)
 - `tests/`: `node tests/sim.cjs` plays the rules with a bot, `node tests/page.cjs` plays the page in a real browser (needs Playwright)
