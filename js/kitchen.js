@@ -17,6 +17,8 @@ const decor = P.decor; P.decor = function () {
   const i = STATIONS.findIndex(s => s.kind === 'shake'), b = new Batch(), C = '#8fc7b5'; b.kind(K.car).box(-.2, H + .33, 0, .4, .66, .9, C); b.box(.1, H + .62, 0, .62, .16, .94, C); b.box(.41, H + .62, 0, .012, .05, .9, '#fff6e6'); b.kind(K.metal).box(.28, H + .015, 0, .42, .03, .92, STEEL);
   for (let e = 0; e < 4; e++) { const z = -.345 + e * .23; b.kind(K.metal).cyl(.33, H + .52, z, .035, .06, STEEL); b.cyl(.33, H + .42, z, .008, .2, '#e6eaea'); b.cyl(.33, H + .33, z, .022, .012, '#e6eaea'); b.box(.35, H + .034, z, .15, .006, .15, '#8d9698'); b.kind(0).cyl(.42, H + .67, z, .018, .02, ['#c8372f', '#f7f7f2', '#7a4a2c', '#f2a9c4'][e], .018, 0, PI / 2); }
   b.kind(K.metal); for (let e = 0; e < 3; e++) b.cyl(-.12, H + .79, -.28 + e * .16, .055, .18, '#dfe6e6', .045); b.kind(0).ball(-.12, H + .76, .3, .07, '#f2a9c4').cyl(-.12, H + .73, .3, .07, .07, '#fbfaf5', .05); const M = b.mesh(), t = sign('SHAKES', .7, .13, { bg: '#c8372f', fg: '#fff6e6', font: '800 {}px sans-serif' }); t.position.set(.012, H + .43, 0); t.rotation.y = PI / 2; this.mach[i].add(M, t);
+  // the pass: a steel shelf over the counter, with lamps under it that keep the food hot
+  { const b = new Batch(), x = -79.14, z = -17.83; b.kind(K.metal).box(x, 1.372, z, 2.86, .02, .3, STEEL); for (const s of [-1, 1]) { b.box(x + s * 1.41, 1.21, z, .025, .33, .025, '#8d9698'); b.box(x + s * 1.41, 1.052, z, .1, .012, .1, '#8d9698'); } b.box(x, 1.392, z + .15, 2.86, .03, .012, '#8d9698'); for (const q of [-.9, 0, .9]) b.box(x + q, 1.354, z, .5, .02, .07, '#8d9698'); b.kind(K.neon); for (const q of [-.9, 0, .9]) b.box(x + q, 1.342, z, .44, .008, .035, '#ffb057'); this.pg.counter.in.add(b.mesh()); }
   this.partsDone();
 };
 })();

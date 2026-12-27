@@ -18,7 +18,7 @@ Open `index.html` in a browser with 3D graphics (Chrome, Edge or Firefox). No bu
 
 **Test mode:** choose "with test money" when you start a diner, or turn it on in the pause menu. You get enough to buy everything twice, and nothing needs stars or guests first.
 
-**The office board** in the diner is where you buy tables and machines, build a bigger diner on the empty lot next door (two steps, dining room and kitchen), hire up to four waiters, four cooks and three hostesses, and set your prices. Guests wait as long as it takes. High prices bring in fewer of them.
+**The office board** in the diner is where you buy tables and machines, build a bigger diner on the empty lot next door (two steps, dining room and kitchen), hire up to four waiters, four cooks and three hostesses, and set your prices. Waiters take orders, serve and clear up, but the till is yours: guests wait in line until you ring them up. Guests wait as long as it takes. Everything a table ordered goes on together, each thing on its own machine, up to eight on one. Food never burns. High prices bring in fewer of them.
 
 **Tickets** at the top of the screen: red is ordered, blue is ready in the pass, green is picked up.
 

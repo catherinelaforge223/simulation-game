@@ -32,7 +32,7 @@ P.lights = function (g) {
   for (const p of STREETS.POLES) { const r = -((4 - p.d) % 4 ? (4 - p.d) % 4 : 0) * PI / 2, a = p.d === undefined ? 0 : -p.d * PI / 2, at = (x, y, z, turn, size) => new M4().makeRotationY(a + turn).scale(new T3.Vector3(size, size, size)).setPosition(p.x + cos(a) * x + sin(a) * z, y, p.z - sin(a) * x + cos(a) * z), n = p.i * 3 + p.j; void r;
     for (const [q, left] of HEAD) BY.forEach((y, k) => L[left ? 'arrow' : 'round'].push({ n, ax: p.d % 2, what: left ? 'left' : 'go', on: ['red', 'yellow', 'green'][k], m: at(-.16, ARM - .66 + y, q, -PI / 2, .27) }));
     for (const [x, z, turn, ax] of [[-.33, 0, -PI / 2, p.d % 2], [0, -.33, PI, (p.d + 1) % 2]]) { L.hand.push({ n, ax, what: 'walk', on: 'stop', m: at(x, 2.73, z, turn, .27) }); L.man.push({ n, ax, what: 'walk', on: 'walk', m: at(x, 2.39, z, turn, .27) }); } }
-  this.bulbs = Object.entries(L).map(([k, B]) => { const m = new T3.InstancedMesh(new T3.PlaneGeometry(1, 1), new T3.MeshBasicMaterial({ map: pic(PICS[k]), alphaTest: .5, fog: false }), B.length); B.forEach((q, i) => { m.setMatrixAt(i, q.m); m.setColorAt(i, new C3(BOX)); }); m.frustumCulled = false; G0.add(m); return { m, B }; }); this.sigKey = [];
+  this.bulbs = Object.entries(L).map(([k, B]) => { const m = new T3.InstancedMesh(new T3.PlaneGeometry(1, 1), G.shine(new T3.MeshBasicMaterial({ map: pic(PICS[k]), alphaTest: .5, fog: false })), B.length); B.forEach((q, i) => { m.setMatrixAt(i, q.m); m.setColorAt(i, new C3(BOX)); }); m.frustumCulled = false; G0.add(m); return { m, B }; }); this.sigKey = [];
 };
 const GLOW = { red: '#ff2f1f', yellow: '#ffb91f', green: '#2dff83', stop: '#ff7a1f', walk: '#ffffff', off: '#2a2623' }, COL = {}; for (const k in GLOW) COL[k] = new C3(GLOW[k]);
 P.lightsNow = function (t) {
