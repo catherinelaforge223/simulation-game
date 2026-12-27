@@ -52,7 +52,7 @@ The start screen has Continue game, New diner, Options, Quit game, and Quit game
 - `js/petlooks.js`: the shelter's dogs and cats, and how they move
 - `js/shelter.js`: the shelter, the pet supplies, the leash and the toys
 - `js/looks.js`: how you look: your hair, your face and everything you can wear
-- `js/east.js`: the empty lots on the east side, where new places can go
+- `js/east.js`: the car parks, the park's new piece, and the empty lots on the east side, where new places can go
 - `js/boutique.js`: the clothing store, the fitting room, the hair salon and the closet
 - `js/dressing.js`: the screens where you choose clothes and haircuts
 - `js/wing.js`: the bigger dining room and kitchen you can build

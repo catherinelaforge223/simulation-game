@@ -7,18 +7,18 @@ const TRI = new T3.CylinderGeometry(1, 1, 1, 3), WHITE = '#f2efe6', YEL = '#e8c0
 /* ---------- paint: called from town() ---------- */
 P.lanes = function (b) {
   const y = .024, tip = (x, z, r) => b.put(TRI, x, y, z, .42, .008, .55, WHITE, r); b.kind(K.paint);
-  for (let i = 0; i < VR.length; i++) for (let j = 0; j < HR.length; j++) for (const [a, c] of STREETS.DIR) { if (i + a < 0 || i + a >= VR.length || j + c < 0 || j + c >= HR.length) continue; b.at(VR[i], HR[j], Math.atan2(a, c)); // z runs away from the crossing. Who comes in keeps to +x
+  for (let i = 0; i < VR.length; i++) for (let j = 0; j < HR.length; j++) for (const [a, c] of STREETS.DIR) { if (i + a < 0 || i + a >= VR.length || j + c < 0 || j + c >= HR.length || STREETS.PLAIN(i, j)) continue; const A = STREETS.DIR.findIndex(q => q[0] === a && q[1] === c), to = k => { const d = (A + 2 + k) % 4; return !(d % 2 && STREETS.GONE(i, d === 1 ? j : j - 1)); }; if (!to(2)) continue; b.at(VR[i], HR[j], Math.atan2(a, c)); // z runs away from the crossing. Who comes in keeps to +x
     b.box(1.72, y, 7.95, 6.4, .008, .42, WHITE); b.box(1.65, y, 13.2, .13, .008, 9.8, WHITE); for (let k = 0; k < 3; k++) b.box(1.65, y, 19.4 + k * 2, .11, .008, .9, WHITE);
     for (const e of [-1.72, -1.5]) { b.box(e, y, 13.2, .1, .008, 9.8, YEL); b.box(e / 2, y, 22.6, .1, .008, 9.15, YEL, Math.atan2(-e, 9)); }
-    for (const z of [11, 16.4]) { b.box(0, y, z + .5, .16, .008, 1.7, WHITE); b.box(-.28, y, z - .35, .7, .008, .16, WHITE); tip(-.8, z - .35, -PI / 2); } // the left lane
-    b.box(3.3, y, 12.3, .16, .008, 2.3, WHITE); tip(3.3, 11, PI); b.box(3.62, y, 12.2, .6, .008, .16, WHITE); tip(4.08, 12.2, PI / 2); } // straight on, or right
+    if (to(3)) for (const z of [11, 16.4]) { b.box(0, y, z + .5, .16, .008, 1.7, WHITE); b.box(-.28, y, z - .35, .7, .008, .16, WHITE); tip(-.8, z - .35, -PI / 2); } // the left lane
+    b.box(3.3, y, 12.3, .16, .008, 2.3, WHITE); if (to(0)) tip(3.3, 11, PI); if (to(1)) { b.box(3.62, y, 12.2, .6, .008, .16, WHITE); tip(4.08, 12.2, PI / 2); } } // straight on, or right
   b.at();
 };
 /* ---------- a pole on a corner, with an arm over the road. Drawn facing whoever drives towards +x ---------- */
 const HEAD = [[-2.3, 0], [-5.6, 1]], BY = [.35, 0, -.35], ARM = 5.6;
 G.cityProps.signal = (b, s) => {
-  const x = (s.x0 + s.x1) / 2, z = (s.z0 + s.z1) / 2; b.at(x, z, -s.r * PI / 2); b.kind(K.metal).cyl(0, 2.9, 0, .11, 5.8, POLE, .08); b.cyl(0, .15, 0, .2, .3, POLE); b.box(0, ARM, -3.05, .12, .12, 6.1, POLE); b.box(0, ARM - .5, -.55, .07, .07, 1.5, POLE, 0, -.75);
-  for (const [q] of HEAD) { b.kind(0).box(0, ARM - .66, q, .3, 1.16, .4, BOX); b.box(.12, ARM - .66, q, .03, 1.4, .62, '#111413'); for (const y of BY) b.box(-.24, ARM - .66 + y + .15, q, .2, .025, .3, BOX); }
+  const x = (s.x0 + s.x1) / 2, z = (s.z0 + s.z1) / 2; b.at(x, z, -s.r * PI / 2); b.kind(K.metal).cyl(0, 2.9, 0, .11, 5.8, POLE, .08); b.cyl(0, .15, 0, .2, .3, POLE); if (!s.mute) b.box(0, ARM, -3.05, .12, .12, 6.1, POLE); if (!s.mute) b.box(0, ARM - .5, -.55, .07, .07, 1.5, POLE, 0, -.75);
+  if (!s.mute) for (const [q] of HEAD) { b.kind(0).box(0, ARM - .66, q, .3, 1.16, .4, BOX); b.box(.12, ARM - .66, q, .03, 1.4, .62, '#111413'); for (const y of BY) b.box(-.24, ARM - .66 + y + .15, q, .2, .025, .3, BOX); }
   for (const [u, v, w, d] of [[-.24, 0, .16, .34], [0, -.24, .34, .16]]) b.kind(0).box(u, 2.55, v, w, .72, d, BOX); b.box(-.05, 1.15, .13, .12, .2, .08, '#d8b53a'); b.at();
 };
 const pic = f => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.fillStyle = g.strokeStyle = '#fff'; g.lineCap = g.lineJoin = 'round'; f(g); const t = new T3.CanvasTexture(c); t.colorSpace = T3.SRGBColorSpace; return t; };
@@ -30,7 +30,7 @@ const PICS = {
 P.lights = function (g) {
   const G0 = this.sig = new T3.Group(), L = { round: [], arrow: [], hand: [], man: [] }; g.add(G0);
   for (const p of STREETS.POLES) { const r = -((4 - p.d) % 4 ? (4 - p.d) % 4 : 0) * PI / 2, a = p.d === undefined ? 0 : -p.d * PI / 2, at = (x, y, z, turn, size) => new M4().makeRotationY(a + turn).scale(new T3.Vector3(size, size, size)).setPosition(p.x + cos(a) * x + sin(a) * z, y, p.z - sin(a) * x + cos(a) * z), n = p.i * 3 + p.j; void r;
-    for (const [q, left] of HEAD) BY.forEach((y, k) => L[left ? 'arrow' : 'round'].push({ n, ax: p.d % 2, what: left ? 'left' : 'go', on: ['red', 'yellow', 'green'][k], m: at(-.16, ARM - .66 + y, q, -PI / 2, .27) }));
+    if (!p.mute) for (const [q, left] of HEAD) BY.forEach((y, k) => L[left ? 'arrow' : 'round'].push({ n, ax: p.d % 2, what: left ? 'left' : 'go', on: ['red', 'yellow', 'green'][k], m: at(-.16, ARM - .66 + y, q, -PI / 2, .27) }));
     for (const [x, z, turn, ax] of [[-.33, 0, -PI / 2, p.d % 2], [0, -.33, PI, (p.d + 1) % 2]]) { L.hand.push({ n, ax, what: 'walk', on: 'stop', m: at(x, 2.73, z, turn, .27) }); L.man.push({ n, ax, what: 'walk', on: 'walk', m: at(x, 2.39, z, turn, .27) }); } }
   this.bulbs = Object.entries(L).map(([k, B]) => { const m = new T3.InstancedMesh(new T3.PlaneGeometry(1, 1), G.shine(new T3.MeshBasicMaterial({ map: pic(PICS[k]), alphaTest: .5, fog: false })), B.length); B.forEach((q, i) => { m.setMatrixAt(i, q.m); m.setColorAt(i, new C3(BOX)); }); m.frustumCulled = false; G0.add(m); return { m, B }; }); this.sigKey = [];
 };
