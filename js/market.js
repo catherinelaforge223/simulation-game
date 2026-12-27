@@ -3,10 +3,10 @@
 (function (root) {
 'use strict';
 const G = root.G, { ITEMS, SHELVES, SELF, SECTIONS, SHOP, LOT, clamp, wrap, inside } = G, P = G.Sim.prototype, hyp = Math.hypot, rnd = Math.random, low = id => ITEMS[id].name.toLowerCase();
-const ROWS = [28.9, 32.7, 36.5, 40.3], AISLES = [72.5, 80, 87.5], near = (L, v) => L.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a), PACE = .8; // seconds to scan one thing
+const ROWS = [28.9, 32.7, 36.5, 40.3], AISLES = [71.75, 77.25, 82.75, 88.25], near = (L, v) => L.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a), PACE = .8; // seconds to scan one thing
 /* the cold cabinets along the walls hold the same as the shelves next to them: [what, from z, to z] */
 const COOL = [['milk', 'cheese', 'eggs', 'soda'], ['steak', 'patty', 'chicken', 'icecream']].flatMap((L, w) => L.map((id, i) => ({ id, x: w ? SHOP.x1 - .75 : SHOP.x0 + .75, f: w ? -1 : 1, z0: 25.4 + i * 3.6, z1: 25.4 + (i + 1) * 3.6 - .12, z: 27.2 + i * 3.6 })));
-const LINE = k => k < 3 ? { x: 73.6 - k * .95, z: 43.95 } : { x: 70.75, z: 43.95 - (k - 2) * .95 }, spot = id => { const q = SHELVES.find(q => q.id === id); return { x: q.x + (rnd() - .5) * 2, z: q.z + 1.02 }; };
+const LINE = k => k < 3 ? { x: 73.6 - k * .95, z: 43.95 } : { x: 70.75, z: 43.95 - (k - 2) * .95 }, spot = id => { const q = SHELVES.find(q => q.id === id); return { x: q.x + (rnd() - .5) * (q.half ? .9 : 2), z: q.z + 1.02 }; };
 const way = (a, b) => { const r = near(ROWS, a.z), q = near(ROWS, b.z), L = [{ x: a.x, z: r }]; if (r !== q) { const x = near(AISLES, (a.x + b.x) / 2); L.push({ x, z: r }, { x, z: q }); } return L.concat({ x: b.x, z: q }, { x: b.x, z: b.z }); };
 const IN = [{ x: 81.3, z: 47.6 }, { x: 81.2, z: 43.6 }, { x: 80, z: 40.3 }], TO_TILL = [{ x: 70.75, z: 40.3 }, { x: 70.75, z: 43.95 }], OUT = [{ x: 76.4, z: 43.8 }, { x: 78.9, z: 44.4 }, { x: 78.8, z: 47.7 }];
 
@@ -25,7 +25,7 @@ P.customers = function (dt) {
   for (const g of this.shoppers) {
     if (g.path.length) { const q = g.path[0], dx = q.x - g.x, dz = q.z - g.z, d = hyp(dx, dz), a = Math.atan2(dx, dz); g.h = wrap(g.h + wrap(a - g.h) * Math.min(1, dt * 8)); const ahead = o => { const x = o.x - g.x, z = o.z - g.z; return hyp(x, z) < .85 && Math.abs(wrap(Math.atan2(x, z) - a)) < .8; }; if (!p.in && ahead(p) && (g.held = (g.held || 0) + dt) < 3) continue; if (g.held >= 3 && !ahead(p)) g.held = 0; const m = Math.min(d, g.v * dt); if (d > .001) { g.x += dx / d * m; g.z += dz / d * m; } g.walk += m; if (d - m < .02) g.path.shift(); if (g.path.length) continue; g.walk = 0; if (g.state === 'out') g.gone = true; else if (g.state === 'go') { g.state = 'look'; g.t = 2.5 + rnd() * 4; g.face = Math.PI; } continue; }
     if (g.face !== undefined) g.h = wrap(g.h + wrap(g.face - g.h) * Math.min(1, dt * 6));
-    if (g.state === 'look' && !p.in && hyp(p.x - g.x, p.z - g.z) < 1) { const q = SHELVES.reduce((a, b) => hyp(b.x - g.x, b.z + 1 - g.z) < hyp(a.x - g.x, a.z + 1 - g.z) ? b : a), s = g.x + (g.x < p.x ? -1 : 1) * dt * 1.6; if (Math.abs(s - q.x) < 2) g.x = s; } // they make room for you
+    if (g.state === 'look' && !p.in && hyp(p.x - g.x, p.z - g.z) < 1) { const q = SHELVES.reduce((a, b) => hyp(b.x - g.x, b.z + 1 - g.z) < hyp(a.x - g.x, a.z + 1 - g.z) ? b : a), s = g.x + (g.x < p.x ? -1 : 1) * dt * 1.6; if (Math.abs(s - q.x) < 1.7) g.x = s; } // they make room for you
     if (g.state === 'look' && (g.t -= dt) <= 0) { g.got.push(g.want.shift()); if (g.want.length) { g.path = way(g, spot(g.want[0])); g.state = 'go'; } else { g.state = 'line'; g.k = -1; g.path = [...way(g, { x: 70.75, z: 40.3 }).slice(0, -1), ...TO_TILL.slice(1), LINE(0)]; } }
   }
   this.shoppers = this.shoppers.filter(g => !g.gone);
