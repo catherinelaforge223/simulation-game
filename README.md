@@ -18,12 +18,17 @@ Open `index.html` in a browser with 3D graphics (Chrome, Edge or Firefox). No bu
 
 **Test mode:** choose "with test money" when you start a diner, or turn it on in the pause menu. You get enough to buy everything twice, and nothing needs stars or guests first.
 
-**The office board** in the diner is where you buy tables and machines, build a bigger dining room (two steps), hire up to four waiters, four cooks and three hostesses, and set your prices. Guests wait as long as it takes. High prices bring in fewer of them.
+**The office board** in the diner is where you buy tables and machines, build a bigger diner on the empty lot next door (two steps, dining room and kitchen), hire up to four waiters, four cooks and three hostesses, and set your prices. Guests wait as long as it takes. High prices bring in fewer of them.
+
+**Tickets** at the top of the screen: red is ordered, blue is ready in the pass, green is picked up.
+
+**Lost dogs:** from the second day on a dog gets out of its garden once a day. Look for it in the pink circle on the map, walk up to it (it runs from people who run, and comes to people with food), and bring it home, on foot or in your car. Its people pay you and tell others about your diner.
 
 ## Files
 
 - `js/sim.js`: the rules, the town and the prices, without graphics
 - `js/market.js`: the supermarket's customers, cashier and self-checkout, without graphics
+- `js/dogs.js`: the lost dogs you can bring home, without graphics
 - `js/streets.js`: traffic lights, cars, and people on the pavement and the crosswalks, without graphics
 - `js/world.js`: everything you see, made in code
 - `js/signals.js`: how the lanes, the traffic lights and the doors look
@@ -32,8 +37,9 @@ Open `index.html` in a browser with 3D graphics (Chrome, Edge or Firefox). No bu
 - `js/yards.js`: gardens, the gas station and the dogs
 - `js/detail.js`: the small things: labels, price tags, posters, what lies about in the diner, the supermarket and at home
 - `js/finish.js`: the last layer of detail everywhere: pipes and meters, car parks, displays, trim
+- `js/kitchen.js`: the food warmer, the pie and salad case and the milkshake machine
 - `js/store.js`: how the supermarket's sections, tills and groceries look
-- `js/wing.js`: the bigger dining room you can build
+- `js/wing.js`: the bigger dining room and kitchen you can build
 - `js/layout.js`: changing the diner's layout, seen from above
 - `js/main.js`: keys, screens and sound
 - `vendor/three.min.js`: three.js 0.160.0 (MIT licence)
