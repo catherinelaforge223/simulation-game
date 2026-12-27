@@ -6,6 +6,8 @@ A diner game in the browser. Take orders, cook, serve and clean up, drive to the
 
 Open `index.html` in a browser with 3D graphics (Chrome, Edge or Firefox). No build step, no internet needed. The game saves in the browser.
 
+The start screen has Continue game, New diner, Options, Quit game, and Quit game & return to server (the page one folder up, where the server lists its games). A browser only lets a page close its own tab when that tab was opened by another page. Everywhere else, Quit game says how to close it.
+
 | Key | What it does |
 | --- | --- |
 | W A S D | Walk or drive |
@@ -16,7 +18,7 @@ Open `index.html` in a browser with 3D graphics (Chrome, Edge or Firefox). No bu
 | Space | Handbrake |
 | Esc or P | Pause |
 
-**Test mode:** choose "with test money" when you start a diner, or turn it on in the pause menu. You get enough to buy everything twice, and nothing needs stars or guests first.
+**Test mode:** press New diner and choose "Open with test money", or turn it on in the pause menu. You get enough to buy everything twice, and nothing needs stars or guests first.
 
 **The office board** in the diner is where you buy tables and machines, build a bigger diner on the empty lot next door (two steps, dining room and kitchen), hire up to four waiters, four cooks and three hostesses, and set your prices. Waiters take orders, serve and clear up, but the till is yours: guests wait in line until you ring them up. Guests wait as long as it takes. Everything a table ordered goes on together, each thing on its own machine, up to eight on one. Food never burns. High prices bring in fewer of them.
 
@@ -47,6 +49,7 @@ Open `index.html` in a browser with 3D graphics (Chrome, Edge or Firefox). No bu
 - `js/petlooks.js`: the shelter's dogs and cats, and how they move
 - `js/shelter.js`: the shelter, the pet supplies, the leash and the toys
 - `js/wing.js`: the bigger dining room and kitchen you can build
+- `js/poster.js`: the picture behind the start screen
 - `js/layout.js`: changing the diner's layout, seen from above
 - `js/main.js`: keys, screens and sound
 - `vendor/three.min.js`: three.js 0.160.0 (MIT licence)
