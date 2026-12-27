@@ -1,5 +1,5 @@
 /* The waitress station: coffee, soda and the pie warmer. The rules only, so it also runs in Node. What it looks like is in pies.js and kitchen.js.
-   Waitresses pour their own drinks and cut their own pie. The cook bakes a pie as a whole one and brings it here. When a kind has run out there is a ticket for it. */
+   Waitresses pour their own drinks and cut their own pie, and bring a table everything at once. The cook bakes a pie as a whole one and brings it here. When a kind has run out there is a ticket for it. */
 (function (root) {
 'use strict';
 const G = root.G, { DISH, PIECES } = G, P = G.Sim.prototype, own = (T, k) => Object.prototype.hasOwnProperty.call(T, k);
@@ -15,11 +15,32 @@ P.cut = function (h, room, left) { // slices of what the guests are waiting for
 };
 P.drop = function (h) { if (h.pie) this.putPies([h]); else this.pass.push(h); };
 
-/* one thing for a waitress to fetch here: a drink that is ready, or pie (not with only = 1). false = nothing */
-P.fetch = function (w, go, mate, only) {
-  const want = () => this.asked(this.pass, this.p.hands, ...this.staff.filter(q => q.k === 'waiter').map(q => q.hands)), n = want(); if (w.hands.length >= 8) return false;
-  const s = this.st.find(s => SELFSERVE.includes(s.kind) && !mate('s' + s.pc) && s.jobs.some(j => j.state === 'done' && n[j.dish] > 0)); if (s) { go(s.go, s, () => { const n = want(); s.jobs = s.jobs.filter(j => { if (j.state !== 'done' || !(n[j.dish] > 0) || w.hands.length >= 8) return true; n[j.dish]--; w.hands.push({ k: 'plate', dish: j.dish, age: 0 }); return false; }); w.tour = 1; this.fx('plate', s.x, s.z); }, null, 's' + s.pc); return true; }
-  if (!only && !mate('pies') && PIES.some(d => n[d] > 0 && this.slices(d))) { go(this.pieGo, PIECES.pies, () => { this.cut(w.hands, 8 - w.hands.length, want()); w.tour = 1; }, null, 'pies'); return true; } return false;
+/* a waitress takes a table everything it ordered in one go: she waits until all of it is ready, then picks it up in the pass, at the machines and from the pie warmer, and goes.
+   Only when a table has waited too long, or the pass is nearly full, does she bring what there is. false = nothing to bring */
+const TRAY = 16, LATE = 80, items = L => L.flatMap(q => q.state === 'food' ? q.items.filter(o => !o.got).map(o => o.dish) : []), less = (n, L) => { for (const h of L) if (n[h.dish] > 0) n[h.dish]--; return n; }; // four guests with four things each; seconds
+P.toFetch = function (w) { const n = {}; for (const d of items(this.guests.filter(g => g.pid === w.pid))) n[d] = (n[d] || 0) + 1; return less(n, w.hands); }; // what she still has to pick up for her table
+P.ready = function (w) { // everything a waitress can pick up now, without what the others are picking up
+  const n = {}, add = (d, k) => { if (k > 0) n[d] = (n[d] || 0) + k; }; for (const h of this.pass) add(h.dish, 1); for (const s of this.st) if (SELFSERVE.includes(s.kind)) for (const j of s.jobs) if (j.state === 'done') add(j.dish, 1); for (const d of PIES) add(d, this.slices(d));
+  for (const q of this.staff) if (q !== w && q.k === 'waiter' && q.pid) { const l = this.toFetch(q); for (const d in l) if (n[d]) n[d] = Math.max(0, n[d] - l[d]); } return n;
+};
+P.nextTable = function (w) { // the party that came first and can have everything
+  const n = this.ready(w), p = {}, taken = new Set(this.staff.filter(q => q !== w && q.k === 'waiter' && q.pid).map(q => q.pid)), seen = new Set(); let late = 0; for (const h of this.p.hands) if (h.dish) p[h.dish] = (p[h.dish] || 0) + 1; // what you carry yourself is on its way
+  for (const g of this.guests.filter(g => g.state === 'food').sort((a, b) => a.pid - b.pid)) {
+    if (seen.has(g.pid)) continue; seen.add(g.pid); if (g.fd === undefined) g.fd = this.t; if (taken.has(g.pid)) continue; const L = items(this.guests.filter(q => q.pid === g.pid)), a = { ...n }, b = { ...p }; let have = 0, no = 0; for (const d of L) if (a[d] > 0) { a[d]--; have++; } else if (b[d] > 0) b[d]--; else no++;
+    if (have && !no) return g.pid; if (have && !late && (this.t - g.fd > LATE || this.pass.length > G.PASS.n - 4)) late = g.pid;
+  } return late;
+};
+P.round = function (w, go, mate) {
+  if (!w.pid && w.hands.length) { const g = this.guests.find(g => g.state === 'food' && g.items.some(o => !o.got && w.hands.some(h => h.dish === o.dish))); if (g) w.pid = g.pid; } if (!w.pid) w.pid = this.nextTable(w); if (!w.pid && !w.hands.length) return false;
+  const n = this.toFetch(w), room = () => w.hands.length < TRAY, wants = d => n[d] > 0, take = d => { const l = this.toFetch(w); if (!(l[d] > 0) || !room()) return false; w.hands.push({ k: 'plate', dish: d, age: 0 }); return true; };
+  if (w.pid && room()) {
+    if (this.pass.some(h => wants(h.dish))) { go(G.PASS.go, G.PASS, () => { this.pass = this.pass.filter(h => !take(h.dish)); this.fx('plate', G.PASS.x, G.PASS.z); }, null, 'pass' + w.pid); return true; }
+    const s = this.st.find(s => SELFSERVE.includes(s.kind) && s.jobs.some(j => j.state === 'done' && wants(j.dish))); if (s) { go(s.go, s, () => { s.jobs = s.jobs.filter(j => j.state !== 'done' || !take(j.dish)); this.fx('plate', s.x, s.z); }, null, 'get' + w.pid); return true; }
+    if (PIES.some(d => wants(d) && this.slices(d))) { go(this.pieGo, PIECES.pies, () => { this.cut(w.hands, TRAY - w.hands.length, this.toFetch(w)); }, null, 'pie' + w.pid); return true; }
+  }
+  const g = this.guests.find(g => g.pid === w.pid && g.state === 'food' && g.items.some(o => !o.got && w.hands.some(h => h.dish === o.dish)));
+  if (g) { const q = G.SEATS[g.seat]; go(q.go, q, () => { this.guest(g, w); w.pid = 0; }, () => g.state === 'food'); return true; }
+  w.pid = 0; if (!w.hands.length) return false; go(G.PASS.go, G.PASS, () => { while (w.hands.length && this.pass.length < G.PASS.n) this.pass.push(w.hands.shift()); w.hands = []; }); return true; // nobody wants it any more
 };
 P.pour = function (w, go, mate) { const s = this.st.find(s => SELFSERVE.includes(s.kind) && !mate('s' + s.pc) && this.room(s) && this.batch(s)); if (!s) return false; go(s.go, s, () => this.fill(s), null, 's' + s.pc); return true; };
 P.fill = function (s) { for (let B; this.room(s) && (B = this.batch(s));) for (const d of B.L) if (this.room(s) && this.start(s, d)) return; }; // everything that is ordered, on one machine

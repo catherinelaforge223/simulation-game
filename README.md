@@ -26,6 +26,8 @@ The start screen has Continue game, New diner, Options, Quit game, and Quit game
 
 **The computer** next to the office board orders groceries at the market's prices, for a $15 delivery fee per order. A courier brings them inside the kitchen door after about half an hour. What you put away goes back on the menu at once, even while the diner is open.
 
+**Your apartment** is upstairs in Cedar Court (blue on the map). Walk in through the lobby, step into the elevator and press E. Your own door is at the other end of the hall.
+
 **The waitress station** stands at the end of the counter: the coffee machine, the soda fountain and the pie warmer. Waitresses get those themselves. Milkshakes and sundaes are the cook's, and come over the pass. Pies are baked whole, eight slices each, and carried to the warmer. When a kind has run out, a ticket for the waitresses shows which pie they need, and the cook bakes a new one. Pie that is left keeps until the next day.
 
 **Guests** all order an entree and a drink. Some want a side with it, and some a dessert.
@@ -46,6 +48,7 @@ The start screen has Continue game, New diner, Options, Quit game, and Quit game
 - `js/dogs.js`: the lost dogs you can bring home, without graphics
 - `js/pets.js`: the shelter, your pets and what they need, without graphics
 - `js/style.js`: clothes, haircuts, what they cost and what is yours, without graphics
+- `js/lift.js`: the lobby, the elevator and the hall to your apartment, without graphics. `js/lobby.js`: how they look
 - `js/streets.js`: traffic lights, cars, and people on the pavement and the crosswalks, without graphics
 - `js/world.js`: everything you see, made in code
 - `js/signals.js`: how the lanes, the traffic lights and the doors look
@@ -54,7 +57,7 @@ The start screen has Continue game, New diner, Options, Quit game, and Quit game
 - `js/yards.js`: gardens, the gas station and the dogs
 - `js/detail.js`: the small things: labels, price tags, posters, what lies about in the diner, the supermarket and at home
 - `js/finish.js`: the last layer of detail everywhere: pipes and meters, car parks, displays, trim
-- `js/kitchen.js`: the food warmer, the salad case and the milkshake machine
+- `js/kitchen.js`: the food warmer, the pizza warmer, the salad case and the milkshake machine
 - `js/station.js`: the rules of the waitress station and the whole pies
 - `js/pies.js`: how the pies and the waitress station look
 - `js/counter.js`: how the computer, the special's board, the courier and the delivered bags look

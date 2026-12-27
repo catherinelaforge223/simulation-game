@@ -136,9 +136,14 @@ P.toyAt = function (k) { if (this.toy && this.toy.k === k) return this.toy; cons
 P.unpack = function (L) { // what you carried home
   const F = this.s.pets, W = []; for (const k of L) { if (usesUp(k)) F.sup[k] = Math.min(999, (F.sup[k] || 0) + SUP[k].n); else if (!F.stuff.includes(k)) F.stuff.push(k); if (!W.includes(k)) W.push(k); } if (!W.length) return; this.homeWalls(); this.unstick(); this.say('You unpack: ' + W.map(k => SUP[k].name.toLowerCase()).join(', ') + '.'); this.fx('load', this.p.x, this.p.z); this.ev.push({ k: 'pets' }); this.save();
 };
-const goHome = P.goHome; P.goHome = function () {
-  const p = this.p, H = p.hands, F = this.s.pets; let L = []; if (H.length && H.every(h => h.k === 'box')) { if (!H.some(h => ITEMS[h.item].pet)) return this.say('These groceries are for the diner.'); if (H.some(h => !ITEMS[h.item].pet)) return this.say('Some of this is for the diner. Put that back in the trunk.'); L = H.splice(0).map(h => h.item); }
-  goHome.call(this); if (this.where !== 'home') return; const q = F.out && this.pet(F.out); this.palL = null; this.toy = null; if (L.length) this.unpack(L); if (!q) return; const r = this.pals().find(r => r.id === q.id); Object.assign(r, { x: .5, z: p.z - .5, h: Math.PI, mode: 'look', t: 2 });
+P.noUp = function () { // why you cannot go up with what you carry
+  const H = this.p.hands; if (!H.length) return ''; if (!H.every(h => h.k === 'box')) return 'Your hands are full.'; if (!H.some(h => ITEMS[h.item].pet)) return 'These groceries are for the diner.'; return H.some(h => !ITEMS[h.item].pet) ? 'Some of this is for the diner. Put that back in the trunk.' : '';
+};
+const goHome = P.goHome; P.goHome = function () { // straight home, without the elevator
+  const no = this.noUp(); if (no) return this.say(no); const L = this.p.hands.splice(0).map(h => h.item); goHome.call(this); this.palL = null; this.toy = null; if (L.length) this.unpack(L); this.homePet();
+};
+P.homePet = function () { // who came along is home too
+  const F = this.s.pets, q = F.out && this.pet(F.out); if (!q) return; const r = this.pals().find(r => r.id === q.id); Object.assign(r, { x: .5, z: HOMEZ + HOMES[this.s.home].d / 2 - 1.7, h: 0, mode: 'look', t: 2 });
   if (!F.stuff.includes('leash') || PET[q.id].kind === 'cat') { F.out = ''; const D = PET[q.id], miss = ['bowls', D.kind + 'food', D.kind + 'bed'].filter(k => !F.stuff.includes(k) && !F.sup[k]); this.say('Welcome home, ' + q.name + '!' + (miss.length ? ' Greenleaf Market has what ' + D.sex + ' needs: ' + miss.map(k => SUP[k].name.toLowerCase()).join(', ') + '. Look for the purple signs.' : '')); this.save(); }
 };
 
@@ -166,7 +171,7 @@ const things = P.things; P.things = function () {
   if (w === 'shelter') { put('desk', PAWS.desk.x, PAWS.desk.z, 1.2, 'Ask who is looking for a home', () => this.ev.push({ k: 'open', menu: 'shelter' }), null, { r: 2.6 }); for (const D of PETS) if (!this.pet(D.id)) { const e = this.pen(D.id); if (abs(p.x - e.x) < 2.6) put('pen-' + D.id, e.x, PAWS.gate, .9, 'Meet ' + D.name + ' the ' + D.breed, open(D.id), () => { e.pet = 2.5; this.love(D.id, 2.5); }, { r: 2.3, altText: 'Pet ' + D.name }); } }
   if (w === 'town' && hyp(p.x - PAWS.door.x, p.z - PAWS.z0) < 30 || w === 'shelter' || w === 'town') { const m = this.mate; if (m && !m.ride && hyp(p.x - m.x, p.z - m.z) < 2.2) put('mate', m.x, m.z, .5, 'Pet ' + this.pet(m.id).name, () => this.petStroke(m.id), open(m.id), { r: 1.7, altText: 'How is ' + this.pet(m.id).name + '?' }); }
   const box = p.hands.length && p.hands[0].k === 'box', pets = box && p.hands.some(h => ITEMS[h.item].pet); if (pets) for (const t of L) if (t.id === 'fridge' || t.id === 'pantry') { t.text = 'The pet things go to your home'; t.act = null; }
-  for (const t of L) { if (t.id === 'trunk' && this.lid && !S.paid.length && !box && !S.wagon && !p.hands.length && S.trunk.length) { const n = S.trunk.filter(k => ITEMS[k].pet).length; if (n && (n === S.trunk.length || hyp(p.x - HOME_DOOR.x, p.z - HOME_DOOR.z) < 45)) t.text = 'Take the pet things out of the trunk (' + n + ')'; } if (t.id === 'flat' && pets) t.text = 'Take the pet things up to your ' + HOMES[S.home].name.toLowerCase(); }
+  for (const t of L) { if (t.id === 'trunk' && this.lid && !S.paid.length && !box && !S.wagon && !p.hands.length && S.trunk.length) { const n = S.trunk.filter(k => ITEMS[k].pet).length; if (n && (n === S.trunk.length || hyp(p.x - HOME_DOOR.x, p.z - HOME_DOOR.z) < 45)) t.text = 'Take the pet things out of the trunk (' + n + ')'; } }
   if (w !== 'home' || !F.own.length && !F.stuff.length) return L;
   for (const r of this.pals()) { const q = this.pet(r.id); if (hyp(p.x - r.x, p.z - r.z) < 2.6) put('pet-' + r.id, r.x, r.z, .35, 'Pet ' + q.name + ' (' + this.petSays(q) + ')', () => this.petStroke(r.id), open(r.id), { r: 2.1, altText: 'Look after ' + q.name }); } const F1 = this.homeFurn(), by = k => F1.find(f => f.k === k);
   { const B = by('bowls'); if (B && F.own.length) { const T = ['dogfood', 'catfood'].filter(k => F.own.some(q => PET[q.id].kind === SUP[k].for)), low = F.own.some(q => q.water < 85); put('bowls', B.x, B.z, .1, 'Fill the food bowl (' + T.map(k => (F.sup[k] || 0) + ' × ' + SUP[k].name.toLowerCase()).join(', ') + ')', tell(() => this.petFeed()), tell(() => this.petWater()), { r: 2, altText: low ? 'Give fresh water' : 'The water is still fresh' }); } }

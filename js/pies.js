@@ -17,6 +17,7 @@ G.pieMesh = (d, n = N) => { // n slices left of a whole one in its tin. 0 = one 
   const m = b.mesh(); m.receiveShadow = false; return m;
 };
 
+G.trayMesh = () => { const b = new Batch(), C = '#7a4a2c'; b.box(0, .004, 0, .84, .012, .56, C); for (const e of [-1, 1]) { b.box(0, .016, e * .28, .86, .03, .014, '#5f3820'); b.box(e * .425, .016, 0, .014, .03, .56, '#5f3820'); } const m = b.mesh(); m.receiveShadow = false; return m; }; // what a waiter carries a whole table on
 /* the station: a sign over the coffee machine, a back, plates, forks and order pads on the pie warmer */
 const decor = P.decor; P.decor = function () {
   decor.call(this); const H = .95; { const i = STATIONS.findIndex(s => s.kind === 'coffee'), b = new Batch(); b.kind(K.metal); for (const e of [-1, 1]) b.box(-.4, 1.75, e * .4, .03, .6, .03, '#8d9698'); this.mach[i].add(b.mesh()); const t = sign(['WAITRESS', 'STATION'], .95, .34, { bg: '#2f5a4c', fg: '#fff6e6', edge: '#fff6e6', font: '800 {}px sans-serif' }); t.position.set(-.375, 1.95, 0); t.rotation.y = PI / 2; this.mach[i].add(t); }
