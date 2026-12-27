@@ -28,7 +28,7 @@ The start screen has Continue game, New diner, Options, Quit game, and Quit game
 
 **Pets:** the animal shelter is across the street from the diner (purple on the map). Meet the dogs and cats at their pens, pick one, give it a name and take it home, on foot or in your car. A bigger home has room for more. Pet supplies are along the back wall of the supermarket: food, treats, bowls, beds, toys, a leash, a brush, a litter box and a scratching post. Take them out of the trunk near your building and carry them up. At home you feed, pet and brush your pets, clean the litter box and throw toys. Pets never get ill or run away, and happy ones make your home nicer. With a leash, your dog can come along.
 
-**Your looks:** the closet in your apartment changes what you wear, your skin, your eyes and your build. New aprons, shirts, pants, shoes, hats and glasses hang in the clothes corner of the supermarket. Try them on in the fitting room, where you see yourself from all sides, and pay only for what you keep. For a new haircut, hair colour or beard, sit down at Shear Joy, next to the animal shelter (pink on the map).
+**Your looks:** the closet in your apartment changes what you wear, your skin, your eyes and your build. New aprons, shirts, pants, shoes, hats and glasses hang at Hem & Haw, the clothing store on the east side of town (teal on the map). Try them on in the fitting room, where you see yourself from all sides, and pay only for what you keep. For a new haircut, hair colour or beard, sit down at Shear Joy, next to the animal shelter (pink on the map).
 
 ## Files
 
@@ -52,7 +52,8 @@ The start screen has Continue game, New diner, Options, Quit game, and Quit game
 - `js/petlooks.js`: the shelter's dogs and cats, and how they move
 - `js/shelter.js`: the shelter, the pet supplies, the leash and the toys
 - `js/looks.js`: how you look: your hair, your face and everything you can wear
-- `js/boutique.js`: the clothes corner, the fitting room, the hair salon and the closet
+- `js/east.js`: the empty lots on the east side, where new places can go
+- `js/boutique.js`: the clothing store, the fitting room, the hair salon and the closet
 - `js/dressing.js`: the screens where you choose clothes and haircuts
 - `js/wing.js`: the bigger dining room and kitchen you can build
 - `js/poster.js`: the picture behind the start screen

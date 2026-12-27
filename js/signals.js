@@ -7,7 +7,7 @@ const TRI = new T3.CylinderGeometry(1, 1, 1, 3), WHITE = '#f2efe6', YEL = '#e8c0
 /* ---------- paint: called from town() ---------- */
 P.lanes = function (b) {
   const y = .024, tip = (x, z, r) => b.put(TRI, x, y, z, .42, .008, .55, WHITE, r); b.kind(K.paint);
-  for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) for (const [a, c] of STREETS.DIR) { if (i + a < 0 || i + a > 3 || j + c < 0 || j + c > 2) continue; b.at(VR[i], HR[j], Math.atan2(a, c)); // z runs away from the crossing. Who comes in keeps to +x
+  for (let i = 0; i < VR.length; i++) for (let j = 0; j < HR.length; j++) for (const [a, c] of STREETS.DIR) { if (i + a < 0 || i + a >= VR.length || j + c < 0 || j + c >= HR.length) continue; b.at(VR[i], HR[j], Math.atan2(a, c)); // z runs away from the crossing. Who comes in keeps to +x
     b.box(1.72, y, 7.95, 6.4, .008, .42, WHITE); b.box(1.65, y, 13.2, .13, .008, 9.8, WHITE); for (let k = 0; k < 3; k++) b.box(1.65, y, 19.4 + k * 2, .11, .008, .9, WHITE);
     for (const e of [-1.72, -1.5]) { b.box(e, y, 13.2, .1, .008, 9.8, YEL); b.box(e / 2, y, 22.6, .1, .008, 9.15, YEL, Math.atan2(-e, 9)); }
     for (const z of [11, 16.4]) { b.box(0, y, z + .5, .16, .008, 1.7, WHITE); b.box(-.28, y, z - .35, .7, .008, .16, WHITE); tip(-.8, z - .35, -PI / 2); } // the left lane
@@ -36,7 +36,7 @@ P.lights = function (g) {
 };
 const GLOW = { red: '#ff2f1f', yellow: '#ffb91f', green: '#2dff83', stop: '#ff7a1f', walk: '#ffffff', off: '#2a2623' }, COL = {}; for (const k in GLOW) COL[k] = new C3(GLOW[k]);
 P.lightsNow = function (t) {
-  const now = [], blink = (t * 2.4 | 0) % 2; let any = false; for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) { const n = i * 3 + j, L = STREETS.light(i, j, t), k = L.map(o => o.left + o.go + o.walk + (o.walk === 2 ? blink : '')).join(); if (this.sigKey[n] !== k) { this.sigKey[n] = k; now[n] = L; any = true; } } if (!any) return;
+  const now = [], blink = (t * 2.4 | 0) % 2; let any = false; for (let i = 0; i < VR.length; i++) for (let j = 0; j < HR.length; j++) { const n = i * 3 + j, L = STREETS.light(i, j, t), k = L.map(o => o.left + o.go + o.walk + (o.walk === 2 ? blink : '')).join(); if (this.sigKey[n] !== k) { this.sigKey[n] = k; now[n] = L; any = true; } } if (!any) return;
   for (const { m, B } of this.bulbs) { let ch = false; B.forEach((q, i) => { const L = now[q.n]; if (!L) return; const o = L[q.ax], lit = q.what === 'walk' ? q.on === 'walk' ? o.walk === 1 : !o.walk || o.walk === 2 && blink : o[q.what] === q.on; m.setColorAt(i, COL[lit ? q.on : 'off']); ch = true; }); if (ch) m.instanceColor.needsUpdate = true; }
 };
 /* ---------- doors ---------- */

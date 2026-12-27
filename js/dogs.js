@@ -5,13 +5,13 @@
 const G = root.G, { DOGS, LOTS, loopAt, wrap, DISH } = G, P = G.Sim.prototype, hyp = Math.hypot, rnd = Math.random, abs = Math.abs, SMALL = ['corgi', 'dachshund'];
 const LIVES = [0, 2, 8, 3, 4, 5]; // which house with a garden each of the first six dogs lives in
 const KIND = { golden: 'golden retriever', dalmatian: 'dalmatian', husky: 'husky', corgi: 'corgi', collie: 'collie', dachshund: 'dachshund' };
-const PLACES = [['the park', 0, 35], ['your diner', -80, -14], ['the supermarket', 80, 46], ['the gas station', 55, 50], ['your apartment', -80, 56], ['the shops in the middle of town', 0, -18], ['the shops in the east', 80, -18], ['the houses in the north', 0, -60], ['the houses in the northwest', -85, -60], ['the houses in the northeast', 85, -60]];
+const PLACES = [['the park', 0, 35], ['your diner', -80, -14], ['the supermarket', 80, 46], ['the gas station', 55, 50], ['your apartment', -80, 56], ['the shops in the middle of town', 0, -18], ['the shops in the east', 80, -18], ['the houses in the north', 0, -60], ['the houses in the northwest', -85, -60], ['the houses in the northeast', 85, -60], ['the clothing store', 140, 40], ['the empty lots in the east', 165, -30], ['the empty lots in the east', 172, 35]];
 const door = i => { const l = LOTS[LIVES[i]]; return { x: l.door, z: l.h.z0 }; }, place = (x, z) => PLACES.reduce((a, b) => hyp(b[1] - x, b[2] - z) < hyp(a[1] - x, a[2] - z) ? b : a)[0], at = (L, q) => { const [x, z, h] = loopAt(L, q, 0); return { x, z, h }; };
 const food = h => h.k === 'plate' && DISH[h.dish] && !DISH[h.dish].drink;
 
 P.lose = function (i, L, q) { // dog i gets out. Without a place it picks one some way from its home
   if (this.stray) return null; if (i === undefined) { do i = rnd() * LIVES.length | 0; while (i === this.lastDog); } const D = door(i), d = this.dogs[i];
-  for (let k = 0; k < 60 && !L; k++) { const l = [rnd() * 3 | 0, rnd() * 2 | 0], u = rnd() * 280, a = at(l, u), m = hyp(a.x - D.x, a.z - D.z); if (m > 45 && m < 130 && hyp(a.x - this.p.x, a.z - this.p.z) > 25) { L = l; q = u; } } if (!L) return null;
+  for (let k = 0; k < 60 && !L; k++) { const l = [rnd() * (G.VR.length - 1) | 0, rnd() * (G.HR.length - 1) | 0], u = rnd() * 280, a = at(l, u), m = hyp(a.x - D.x, a.z - D.z); if (m > 45 && m < 130 && hyp(a.x - this.p.x, a.z - this.p.z) > 25) { L = l; q = u; } } if (!L) return null;
   const a = at(L, q), s = this.stray = { i, d, L, q, base: q, to: q, mode: 'loose', ran: 0, wait: 1, bark: 3, day: this.s.day, seen: false, trail: [], home: D, near: place(a.x, a.z), off: [(rnd() - .5) * 22, (rnd() - .5) * 22] }; Object.assign(d, { x: a.x, z: a.z, h: a.h, pet: 0, to: null, go: 0, hide: false, ride: false });
   this.owner = { x: D.x + .9, z: D.z - 1.1, h: Math.PI, turn: Math.PI, walk: 0, path: [], hands: [], tone: 31.7 + i * 5.3 }; this.say(d.name + ' the ' + KIND[d.breed] + ' got out of the garden! Last seen near ' + s.near + '. It is pink on the map.'); this.fx('woof', d.x, d.z, { small: SMALL.includes(d.breed), v: .35 }); return s;
 };

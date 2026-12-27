@@ -2,7 +2,7 @@
    s.me = { skin, eyes, build, hair, tint, beard, wear: { shirt: [id, which colour], apron: null, ... }, own: ['shirt.tee', ...] }. Clothes are bought once, with all their colours. A haircut is paid for each time. */
 (function (root) {
 'use strict';
-const G = root.G, { SOLID, SHOP, SHOPS, HOMES, HOMEZ, inside } = G, P = G.Sim.prototype, has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const G = root.G, { SOLID, SHOP, HOMES, HOMEZ, inside } = G, P = G.Sim.prototype, has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 
 /* ---------- what there is ---------- */
 const it = (id, name, cost, ...c) => ({ id, name, cost, c }); // c = its colours: the main one, or the main one and the second one
@@ -21,17 +21,16 @@ const TINTS = [['#1b1b20', 'Black'], ['#2a1d16', 'Dark brown'], ['#4c3020', 'Bro
 const BEARDS = [['', 'Clean shaven', 8], ['stubble', 'Stubble', 8], ['tash', 'Moustache', 12], ['goatee', 'Goatee', 14], ['short', 'Short beard', 16], ['full', 'Full beard', 20]].map(([id, name, cost]) => ({ id, name, cost }));
 
 /* ---------- the places ---------- */
-const WING = { x0: 96, x1: 109, z0: 37.9, z1: 46, h: 4.3, gap: [41.9, 45.1] }; // the clothes corner: a wing on the supermarket, where a house stood
-const RACKS = [{ id: 'apron', x: 98.3, z: 38.75, w: 2.5, r: 0 }, { id: 'shirt', x: 101.2, z: 38.75, w: 2.5, r: 0 }, { id: 'pants', x: 104.1, z: 38.75, w: 2.5, r: 0 }, { id: 'shoes', x: 99.4, z: 42.3, w: 1.9, r: 0 }, { id: 'hat', x: 102.5, z: 42.3, w: 1.7, r: 0 }, { id: 'eyes', x: 96.65, z: 40.1, w: 1.3, r: 1 }], FIT = { x: 107.5, z: 39.45, x0: 106.2 }, WTILL = { x: 107, z: 43.6 };
-{ const w = .3, B = WING, put = (kind, x0, z0, x1, z1, h) => SOLID.push({ kind, x0, z0, x1, z1, h }), old = SOLID.find(s => s.kind === 'house' && s.x0 === 99.5 && s.z0 === 41), wall = SOLID.find(s => s.kind === 'swall' && s.x0 > 95); SHOPS.push(B); wall.z1 = B.gap[0]; put('swall', wall.x0, B.gap[1], wall.x1, SHOP.z1, 5); // the opening between the two
-  Object.assign(old, { kind: 'style', shop: 0, x0: B.x0, z0: B.z0, x1: B.x1, z1: B.z0 + w, h: B.h }); put('style', B.x1 - w, B.z0, B.x1, B.z1, B.h); put('style', B.x0, B.z1 - w, B.x1, B.z1, 1);
-  for (const q of RACKS) { const a = q.r ? .32 : q.w / 2, e = q.r ? q.w / 2 : q.z < 40 ? .38 : .45; put('style', q.x - a, q.z - e, q.x + a, q.z + e, 1.5); } put('style', WTILL.x - .9, WTILL.z - .3, WTILL.x + .9, WTILL.z + .3, 1.1); put('style', FIT.x0 - .05, B.z0 + w, FIT.x0 + .05, B.z0 + 1, 2.2); put('style', FIT.x0 - .05, 40.75, B.x1 - w, 40.85, 2.2); }
+const STORE = { x0: 131, x1: 149, z0: 26, z1: 38, h: 4.6, door: { x: 140, z: 38 } }; // the clothing store, on the east side of town
+const RACKS = [{ id: 'apron', x: 133.1, z: 26.85, w: 3, r: 0 }, { id: 'shirt', x: 136.7, z: 26.85, w: 3, r: 0 }, { id: 'pants', x: 140.3, z: 26.85, w: 3, r: 0 }, { id: 'shoes', x: 135.6, z: 31.9, w: 1.9, r: 0 }, { id: 'hat', x: 142.6, z: 31.9, w: 1.7, r: 0 }, { id: 'eyes', x: 131.95, z: 31.6, w: 1.3, r: 1 }], RAILS = [{ id: 'shirt', x: 135, z: 34.7 }, { id: 'pants', x: 143.2, z: 34.7 }], FIT = { x: 147.5, z: 27.55, x0: 146.2 }, WTILL = { x: 146.6, z: 33.4 };
+{ const w = .3, B = STORE, D = B.door.x, put = (x0, z0, x1, z1, h) => SOLID.push({ kind: 'style', x0, z0, x1, z1, h }); put(B.x0, B.z0, B.x1, B.z0 + w, B.h); put(B.x0, B.z0, B.x0 + w, B.z1, B.h); put(B.x1 - w, B.z0, B.x1, B.z1, B.h); put(B.x0, B.z1 - 1.25, D - 1.1, B.z1, 1); put(D + 1.1, B.z1 - 1.25, B.x1, B.z1, 1); // the front is glass, with a stage behind it
+  for (const q of RACKS) { const a = q.r ? .32 : q.w / 2, e = q.r ? q.w / 2 : q.z < 28 ? .38 : .45; put(q.x - a, q.z - e, q.x + a, q.z + e, 1.5); } for (const q of RAILS) put(q.x - .5, q.z - .5, q.x + .5, q.z + .5, 1.3); put(WTILL.x - .9, WTILL.z - .3, WTILL.x + .9, WTILL.z + .3, 1.1); put(FIT.x0 - .05, B.z0 + w, FIT.x0 + .05, B.z0 + 1, 2.2); put(FIT.x0 - .05, B.z0 + 2.85, B.x1 - w, B.z0 + 2.95, 2.2); }
 const SALON = { x0: -65, x1: -51, z0: 12, z1: 21, h: 4.3, door: { x: -58, z: 12 }, chairs: [-61.6, -58, -54.4].map(x => ({ x, z: 18.7 })), desk: { x: -53.3, z: 14.6 } };
 { const w = .3, B = SALON, D = B.door.x, put = (x0, z0, x1, z1, h) => SOLID.push({ kind: 'salon', x0, z0, x1, z1, h }), old = SOLID.find(s => s.kind === 'house' && s.x0 === B.x0 && s.z0 === B.z0); Object.assign(old, { kind: 'salon', shop: 0, z0: B.z1 - w, h: B.h }); put(B.x0, B.z0, B.x0 + w, B.z1, B.h); put(B.x1 - w, B.z0, B.x1, B.z1, B.h); put(B.x0, B.z0, D - 1.1, B.z0 + w, 1); put(D + 1.1, B.z0, B.x1, B.z0 + w, 1);
   for (const c of B.chairs) put(c.x - .36, c.z - .36, c.x + .36, c.z + .36, 1); put(B.x0 + w, B.z1 - .85, B.x1 - w, B.z1 - w, 1); put(B.desk.x - 1.1, B.desk.z - .3, B.desk.x + 1.1, B.desk.z + .3, 1.1); put(B.x0 + w, 13.2, B.x0 + 1.05, 16, .9);
   for (const s of SOLID) if (s.kind === 'prop' && s.k === 'cafe' && s.x0 > B.x0 && s.x1 < B.x1 && s.z0 > 9 && s.z1 < B.z0) { const x = (s.x0 + s.x1) / 2; Object.assign(s, { k: 'planter', r: 2, x0: x - .85, x1: x + .85, z0: B.z0 - .85, z1: B.z0 - .25, h: .8 }); } }
-G.WAYS.push({ id: 'salon', x: SALON.door.x, z: SALON.z0 + .15, ax: 'z', r: 2, w: 1.15 });
-const where = Object.getOwnPropertyDescriptor(P, 'where').get; Object.defineProperty(P, 'where', { get() { const w = where.call(this); return w === 'town' && inside(SALON, this.p) ? 'salon' : w; } });
+G.WAYS.push({ id: 'style', x: STORE.door.x, z: STORE.z1 - .15, ax: 'z', r: 2.2, w: 1.15 }, { id: 'salon', x: SALON.door.x, z: SALON.z0 + .15, ax: 'z', r: 2, w: 1.15 });
+const where = Object.getOwnPropertyDescriptor(P, 'where').get; Object.defineProperty(P, 'where', { get() { const w = where.call(this); return w !== 'town' ? w : inside(SALON, this.p) ? 'salon' : inside(STORE, this.p) ? 'style' : w; } });
 G.TESTCASH = Math.ceil((G.TESTCASH + 2 * Object.values(ALL).reduce((a, o) => a + o.cost, 0)) / 1e4) * 1e4;
 
 /* ---------- the closet at home: in the corner by the back wall ---------- */
@@ -60,8 +59,8 @@ P.haircut = function (q) { if (!has(HAIR, q.hair) || !TINTS[q.tint] || !BEARDS.s
 const things = P.things; P.things = function () {
   const L = things.call(this), p = this.p, w = this.where; if (p.in) return L; const put = (id, x, z, y, text, act, o) => L.push({ id, x, z, y, text, act, ...o }), open = (menu, id) => () => this.ev.push({ k: 'open', menu, id });
   if (w === 'home') { const c = this.closetAt(); put('closet', c.x, c.z, 1.3, 'Your closet: change your look', open('closet')); }
-  if (w === 'shop' && p.x > WING.x0 - 1.5) { for (const q of RACKS) put('rack-' + q.id, q.x, q.z, 1.2, 'Look at the ' + KINDS[q.id].toLowerCase(), open('rack', q.id)); put('fit', FIT.x, FIT.z - .6, 1.4, 'Fitting room: try everything on', open('fit')); }
+  if (w === 'style') { for (const q of RACKS) put('rack-' + q.id, q.x, q.z, 1.2, 'Look at the ' + KINDS[q.id].toLowerCase(), open('rack', q.id)); RAILS.forEach((q, i) => put('rail-' + i, q.x, q.z, 1.2, 'Look at the ' + KINDS[q.id].toLowerCase(), open('rack', q.id))); put('fit', FIT.x, FIT.z - .6, 1.4, 'Fitting room: try everything on', open('fit')); }
   if (w === 'salon') SALON.chairs.forEach((c, i) => { if (i < 2) put('chair' + i, c.x, c.z, 1, 'Sit down for a haircut', open('salon', i)); }); return L;
 };
-Object.assign(G, { WEAR, KINDS, BARE, ALLWEAR: ALL, SKINS, EYES, BUILDS, HAIRS, TINTS, BEARDS, WING, RACKS, FIT, WTILL, SALON });
+Object.assign(G, { WEAR, KINDS, BARE, ALLWEAR: ALL, SKINS, EYES, BUILDS, HAIRS, TINTS, BEARDS, STORE, RACKS, RAILS, FIT, WTILL, SALON });
 })(typeof window === 'undefined' ? globalThis : window);
