@@ -24,11 +24,14 @@ Open `index.html` in a browser with 3D graphics (Chrome, Edge or Firefox). No bu
 
 **Lost dogs:** from the second day on a dog gets out of its garden once a day. Look for it in the pink circle on the map, walk up to it (it runs from people who run, and comes to people with food), and bring it home, on foot or in your car. Its people pay you and tell others about your diner.
 
+**Pets:** the animal shelter is across the street from the diner (purple on the map). Meet the dogs and cats at their pens, pick one, give it a name and take it home, on foot or in your car. A bigger home has room for more. Pet supplies are along the back wall of the supermarket: food, treats, bowls, beds, toys, a leash, a brush, a litter box and a scratching post. Take them out of the trunk near your building and carry them up. At home you feed, pet and brush your pets, clean the litter box and throw toys. Pets never get ill or run away, and happy ones make your home nicer. With a leash, your dog can come along.
+
 ## Files
 
 - `js/sim.js`: the rules, the town and the prices, without graphics
 - `js/market.js`: the supermarket's customers, cashier and self-checkout, without graphics
 - `js/dogs.js`: the lost dogs you can bring home, without graphics
+- `js/pets.js`: the shelter, your pets and what they need, without graphics
 - `js/streets.js`: traffic lights, cars, and people on the pavement and the crosswalks, without graphics
 - `js/world.js`: everything you see, made in code
 - `js/signals.js`: how the lanes, the traffic lights and the doors look
@@ -41,6 +44,8 @@ Open `index.html` in a browser with 3D graphics (Chrome, Edge or Firefox). No bu
 - `js/store.js`: how the supermarket's sections, tills and groceries look
 - `js/post.js`: soft shade in corners, the glow round lamps and neon, contrast (highest detail only)
 - `js/extra.js`: grass, leaves and the fronts of the machines
+- `js/petlooks.js`: the shelter's dogs and cats, and how they move
+- `js/shelter.js`: the shelter, the pet supplies, the leash and the toys
 - `js/wing.js`: the bigger dining room and kitchen you can build
 - `js/layout.js`: changing the diner's layout, seen from above
 - `js/main.js`: keys, screens and sound
