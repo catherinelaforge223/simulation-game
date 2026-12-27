@@ -28,12 +28,15 @@ The start screen has Continue game, New diner, Options, Quit game, and Quit game
 
 **Pets:** the animal shelter is across the street from the diner (purple on the map). Meet the dogs and cats at their pens, pick one, give it a name and take it home, on foot or in your car. A bigger home has room for more. Pet supplies are along the back wall of the supermarket: food, treats, bowls, beds, toys, a leash, a brush, a litter box and a scratching post. Take them out of the trunk near your building and carry them up. At home you feed, pet and brush your pets, clean the litter box and throw toys. Pets never get ill or run away, and happy ones make your home nicer. With a leash, your dog can come along.
 
+**Your looks:** the closet in your apartment changes what you wear, your skin, your eyes and your build. New aprons, shirts, pants, shoes, hats and glasses hang in the clothes corner of the supermarket. Try them on in the fitting room, where you see yourself from all sides, and pay only for what you keep. For a new haircut, hair colour or beard, sit down at Shear Joy, next to the animal shelter (pink on the map).
+
 ## Files
 
 - `js/sim.js`: the rules, the town and the prices, without graphics
 - `js/market.js`: the supermarket's customers, cashier and self-checkout, without graphics
 - `js/dogs.js`: the lost dogs you can bring home, without graphics
 - `js/pets.js`: the shelter, your pets and what they need, without graphics
+- `js/style.js`: clothes, haircuts, what they cost and what is yours, without graphics
 - `js/streets.js`: traffic lights, cars, and people on the pavement and the crosswalks, without graphics
 - `js/world.js`: everything you see, made in code
 - `js/signals.js`: how the lanes, the traffic lights and the doors look
@@ -48,6 +51,9 @@ The start screen has Continue game, New diner, Options, Quit game, and Quit game
 - `js/extra.js`: grass, leaves and the fronts of the machines
 - `js/petlooks.js`: the shelter's dogs and cats, and how they move
 - `js/shelter.js`: the shelter, the pet supplies, the leash and the toys
+- `js/looks.js`: how you look: your hair, your face and everything you can wear
+- `js/boutique.js`: the clothes corner, the fitting room, the hair salon and the closet
+- `js/dressing.js`: the screens where you choose clothes and haircuts
 - `js/wing.js`: the bigger dining room and kitchen you can build
 - `js/poster.js`: the picture behind the start screen
 - `js/layout.js`: changing the diner's layout, seen from above
