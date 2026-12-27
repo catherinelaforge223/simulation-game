@@ -2,7 +2,7 @@
 (function () {
 'use strict';
 const G = window.G, T3 = window.THREE, { Batch, BG, sign } = G.kit, K = G.KIND, { DINER: D, WESTS, HALF } = G, P = G.World.prototype, sin = Math.sin, cos = Math.cos, PI = Math.PI;
-const RED = '#c8372f', CREAM = '#f3e8d0', MINT = '#7fb8a8', STEEL = '#b9c0c1', CLAY = '#b0694d', X0 = D.x0, Z0 = D.z0, Z1 = D.z1, ZM = -18, AUTO = { [CREAM]: K.plaster, [MINT]: K.board, [STEEL]: K.metal, [CLAY]: K.tile, '#2f3336': K.tile, '#efe9dc': K.tile, '#2f6f73': K.tile, '#f4ecd8': K.tile, '#f6f1e4': K.panel, '#e8e2d4': K.stone, '#a9794c': K.wood, [RED]: K.car }, batch = () => { const b = new Batch(); b.auto = AUTO; return b; };
+const RED = '#c8372f', CREAM = '#f3e8d0', MINT = '#7fb8a8', STEEL = '#b9c0c1', CLAY = '#b0694d', X0 = D.x0, Z0 = D.z0, Z1 = D.z1, ZM = -18, AUTO = { [CREAM]: K.plaster, [MINT]: K.board, [STEEL]: K.metal, [CLAY]: K.quarry, '#2f3336': K.check, '#efe9dc': K.check, '#2f6f73': K.check, '#f4ecd8': K.check, '#f6f1e4': K.panel, '#e8e2d4': K.stone, '#a9794c': K.wood, [RED]: K.car }, batch = () => { const b = new Batch(); b.auto = AUTO; return b; };
 const board = (g, t, w, h, x, y, z, ry, o) => { const m = sign(t, w, h, o); m.position.set(x, y, z); m.rotation.y = ry; g.add(m); };
 
 /* everything on the old wall as meshes of its own, so it can be hidden */
@@ -17,7 +17,7 @@ function room(W, x1) { // from the old wall at X0 west to x1
   const g = new T3.Group(), b = batch(), gl = new Batch(), up = new Batch(), n = Math.round(X0 - x1), box = (...a) => b.box(...a), cyl = (...a) => b.cyl(...a), mid = (X0 + x1) / 2, L = Z1 - Z0, zc = (Z0 + Z1) / 2; up.auto = AUTO;
   for (const [a, c, e, f] of [[x1, Z0, X0, Z0 + .3], [x1, Z0 + .3, x1 + .3, Z1 - .3]]) { b.slab(a, c, e, f, 0, 1.15, MINT); b.slab(a, c, e, f, 1.15, 3.4, CREAM); } // back and end
   b.slab(x1, Z1 - .3, X0, Z1, 0, .9, RED); b.slab(x1, Z1 - .3, X0, Z1, 2.75, 3.4, CREAM); gl.slab(x1, Z1 - .18, X0, Z1 - .12, .9, 2.75, '#fff'); for (let x = X0; x >= x1 - .01; x -= 2) box(Math.max(x, x1 + .06), 1.8, Z1 - .15, .1, 1.9, .2, STEEL);
-  for (let i = 0; i < n; i++) for (let j = 0; j < 8; j++) { const q = (i + 1 + j) % 2, a = X0 - i - 1; b.slab(a, ZM + j, a + 1, ZM + j + 1, -.02, .03, q ? '#2f3336' : '#efe9dc'); up.slab(a, ZM + j, a + 1, ZM + j + 1, .03, .04, q ? '#2f6f73' : '#f4ecd8'); } b.slab(x1, Z0, X0, ZM, -.02, .03, CLAY); for (let i = 0; i < n; i++) b.slab(X0 - i - .01, Z0 + .3, X0 - i + .01, ZM, .03, .032, '#8d4f39');
+  for (let i = 0; i < n; i++) for (let j = 0; j < 8; j++) { const q = (i + 1 + j) % 2, a = X0 - i - 1; b.slab(a, ZM + j, a + 1, ZM + j + 1, -.02, .03, q ? '#2f3336' : '#efe9dc'); up.slab(a, ZM + j, a + 1, ZM + j + 1, .03, .04, q ? '#2f6f73' : '#f4ecd8'); } b.slab(x1, Z0, X0, ZM, -.02, .03, CLAY);
   b.slab(x1 + .3, Z0 + .3, X0 + .3, Z1 - .3, 3.36, 3.4, '#f6f1e4'); b.slab(x1 - .5, Z0 - .5, X0 - .5, Z1 + .9, 3.4, 3.75, '#e8e2d4'); b.slab(x1 - .52, Z1 + .85, X0 - .52, Z1 + .95, 3.38, 3.78, RED);
   // the beam and the posts where the wall was
   box(X0 + .15, 3.2, zc, .32, .34, L - .6, CREAM); box(X0 + .15, 3.02, zc, .34, .05, L - .6, RED); for (const z of [Z1 - .2, Z0 + .34]) { box(X0 + .15, 1.7, z, .32, 3.4, .42, CREAM); box(X0 + .15, 1.18, z, .34, .09, .44, RED); }

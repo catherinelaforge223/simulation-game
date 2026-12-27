@@ -39,6 +39,8 @@ Open `index.html` in a browser with 3D graphics (Chrome, Edge or Firefox). No bu
 - `js/finish.js`: the last layer of detail everywhere: pipes and meters, car parks, displays, trim
 - `js/kitchen.js`: the food warmer, the pie and salad case and the milkshake machine
 - `js/store.js`: how the supermarket's sections, tills and groceries look
+- `js/post.js`: soft shade in corners, the glow round lamps and neon, contrast (highest detail only)
+- `js/extra.js`: grass, leaves and the fronts of the machines
 - `js/wing.js`: the bigger dining room and kitchen you can build
 - `js/layout.js`: changing the diner's layout, seen from above
 - `js/main.js`: keys, screens and sound
