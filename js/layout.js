@@ -10,7 +10,7 @@ G.layout = (S, W, end) => {
   const cap = new T3.MeshBasicMaterial({ color: '#3a4a46' }); for (const s of SOLID) if ((s.kind === 'dwall' || s.kind === 'wing' && s.h > 1) && S.has(s.up)) { const m = new T3.Mesh(BOX, cap); m.scale.set(s.x1 - s.x0, .04, s.z1 - s.z0); m.position.set((s.x0 + s.x1) / 2, 1.96, (s.z0 + s.z1) / 2); marks.add(m); } // the walls are cut off here
   W.s.add(marks); W.top = true; const bar = document.createElement('div'); bar.id = 'lay'; bar.innerHTML = `<p id="laymsg" role="status"></p><div><select id="laysel" aria-label="Piece"><option value="">Choose a piece</option>${own.map(p => `<option value="${p.id}">${up1(p.name)}</option>`).join('')}</select><button data-l="turn">Turn <kbd>R</kbd></button><button data-l="undo">Undo</button><button data-l="std">Standard layout</button><button data-l="no">Cancel</button><button data-l="ok" class="go">Done</button></div>`; document.body.append(bar); $('hud').hidden = true;
 
-  const pose = id => L[id] || [PIECES[id].x0, PIECES[id].z0, 0], r3 = v => Math.round(v * 1000) / 1000;
+  const pose = id => L[id] || G.usual(PIECES[id]), r3 = v => Math.round(v * 1000) / 1000;
   const inside = (id, x, z, r) => { const p = PIECES[id], b = G.boxAt({ x: 0, z: 0, r }, p.box); const X = r3(clamp(x, S.west + .3 - b.x0, D.x1 - .3 - b.x1)); return [X, r3(clamp(z, D.z0 + .3 - b.z0, D.z1 - .3 - b.z1)), r]; };
   const put = (id, x, z, r) => { L[id] = inside(id, x, z, r); }, keep = () => { back.push(JSON.stringify(L)); if (back.length > 200) back.shift(); sure = false; };
   const check = quick => { bad = S.problems(L, quick); W.place(); paint(); };

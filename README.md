@@ -20,13 +20,17 @@ The start screen has Continue game, New diner, Options, Quit game, and Quit game
 
 **Test mode:** press New diner and choose "Open with test money", or turn it on in the pause menu. You get enough to buy everything twice, and nothing needs stars or guests first.
 
-**The office board** in the diner is where you buy tables and machines, build a bigger diner on the empty lot next door (two steps, dining room and kitchen), hire up to four waiters, four cooks and three hostesses, and set your prices. Waiters take orders, serve and clear up, but the till is yours: guests wait in line until you ring them up. Guests wait as long as it takes. Everything a table ordered goes on together, each thing on its own machine, up to eight on one. Food never burns. High prices bring in fewer of them.
+**The office board** in the diner is where you buy tables and machines, build a bigger diner on the empty lot next door (two steps, dining room and kitchen), hire up to four waiters, four cooks and three hostesses, and set your prices. Waiters take orders, pour coffee and soda, cut the pie, serve and clear up, but the till is yours: guests wait in line until you ring them up. Guests wait as long as it takes. Everything a table ordered goes on together, each thing on its own machine, up to eight on one. Food never burns. High prices bring in fewer of them.
 
 **Today's special:** under Special on the office board you pick an entree, a side, a drink and a dessert from your own menu and sell them together for one price. It is written on the board on the wall and under the menu. A new special brings more guests that day.
 
 **The computer** next to the office board orders groceries at the market's prices, for a $15 delivery fee per order. A courier brings them inside the kitchen door after about half an hour. What you put away goes back on the menu at once, even while the diner is open.
 
-**Tickets** at the top of the screen: red is ordered, blue is ready in the pass, green is picked up.
+**The waitress station** stands at the end of the counter: the coffee machine, the soda fountain and the pie warmer. Waitresses get those themselves. Milkshakes and sundaes are the cook's, and come over the pass. Pies are baked whole, eight slices each, and carried to the warmer. When a kind has run out, a ticket for the waitresses shows which pie they need, and the cook bakes a new one. Pie that is left keeps until the next day.
+
+**Guests** all order an entree and a drink. Some want a side with it, and some a dessert.
+
+**Tickets** at the top of the screen: red is ordered, blue is ready, green is picked up.
 
 **Lost dogs:** from the second day on a dog gets out of its garden once a day. Look for it in the pink circle on the map, walk up to it (it runs from people who run, and comes to people with food), and bring it home, on foot or in your car. Its people pay you and tell others about your diner.
 
@@ -50,7 +54,9 @@ The start screen has Continue game, New diner, Options, Quit game, and Quit game
 - `js/yards.js`: gardens, the gas station and the dogs
 - `js/detail.js`: the small things: labels, price tags, posters, what lies about in the diner, the supermarket and at home
 - `js/finish.js`: the last layer of detail everywhere: pipes and meters, car parks, displays, trim
-- `js/kitchen.js`: the food warmer, the pie and salad case and the milkshake machine
+- `js/kitchen.js`: the food warmer, the salad case and the milkshake machine
+- `js/station.js`: the rules of the waitress station and the whole pies
+- `js/pies.js`: how the pies and the waitress station look
 - `js/counter.js`: how the computer, the special's board, the courier and the delivered bags look
 - `js/store.js`: how the supermarket's sections, tills and groceries look
 - `js/post.js`: soft shade in corners, the glow round lamps and neon, contrast (highest detail only)

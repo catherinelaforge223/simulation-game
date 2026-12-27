@@ -1,5 +1,6 @@
 /* The streets: traffic lights, the cars that drive round town and the people who walk there. No graphics, so it also runs in Node.
    Cars keep to the right, wait at red, take the left lane to turn left and let people on a crossing go first.
+   When your car stands in the way they wait a moment, and then go round it.
    People walk round the blocks and only cross on the crosswalks, when the walking man is lit. */
 (function (root) {
 'use strict';
@@ -14,17 +15,23 @@ function light(i, j, t) { if (PLAIN(i, j)) return [{ left: 'red', go: 'green', w
 const DIR = [[1, 0], [0, 1], [-1, 0], [0, -1]], MID = 2.4, OUT = 3.3, STOP = 10.2, TURN = { R: { u: 6.3, r: 3, end: 6.3, v: 4.2 }, L: { u: 5.2, r: 8.5, end: 8.5, v: 5 } }; // right of DIR[d] is DIR[d + 1]
 const GONE = (i, j) => i === 2 && j === 1, /* the street that became park: along VR[i], from HR[j] to the next */ PLAIN = (i, j) => i === 2 && j === 2, /* so nothing crosses there any more */ link = (i, j, d) => { const a = i + DIR[d][0], b = j + DIR[d][1]; return a >= 0 && b >= 0 && a < VR.length && b < HR.length && !(d % 2 && GONE(i, Math.min(j, b))); }, len = d => d % 2 ? 70 : 80, ease = k => (k = clamp(k, 0, 1), k * k * (3 - 2 * k));
 const lane = (c, u) => { const L = len(c.d), k = u < L / 2 ? 1 - ease((u - 17) / 7) : ease((u - L + 27) / 9); return MID + ((u < L / 2 || c.turn !== 'L' ? OUT : 0) - MID) * k; }; // near a crossing the road has a lane more
-function put(c) { // where a car is
+function put(c) { track(c); c.lx = c.x; c.lz = c.z; c.lh = c.h; if (c.off) { c.x -= Math.cos(c.h) * c.off; c.z += Math.sin(c.h) * c.off; } } // where a car is. off = how far to the right of its lane it is, going round something
+function track(c) { // its place in the lane
   const [a, b] = DIR[c.d], [e, f] = DIR[(c.d + 1) % 4]; if (c.arc === null) { const o = lane(c, c.u), s = (lane(c, c.u + .4) - lane(c, c.u - .4)) / .8; c.x = VR[c.i] + a * c.u + e * o; c.z = HR[c.j] + b * c.u + f * o; c.h = Math.atan2(a + e * s, b + f * s); return; }
   const T = TURN[c.turn], q = c.arc / T.r, s = c.turn === 'R' ? 1 : -1, l = -T.u + Math.sin(q) * T.r, o = (s > 0 ? OUT : 0) + s * T.r * (1 - Math.cos(q)); c.x = VR[c.i + a] + a * l + e * o; c.z = HR[c.j + b] + b * l + f * o; c.h = Math.atan2(a, b) - s * q;
 }
 function choose(c) { const i = c.i + DIR[c.d][0], j = c.j + DIR[c.d][1], O = [['S', 0, .4], ['R', 1, .3], ['L', 3, .3]].filter(([, k]) => { return link(i, j, (c.d + k) % 4); }); let r = Math.random() * O.reduce((a, o) => a + o[2], 0); c.turn = (O.find(o => (r -= o[2]) <= 0) || O[0])[0]; }
 function next(c) { const k = { S: 0, R: 1, L: 3 }[c.turn]; c.i += DIR[c.d][0]; c.j += DIR[c.d][1]; c.d = (c.d + k) % 4; choose(c); }
-function makeCars(n) { const E = []; for (let i = 0; i < VR.length; i++) for (let j = 0; j < HR.length; j++) for (let d = 0; d < 4; d++) if (link(i, j, d)) E.push([i, j, d]); return Array.from({ length: n }, (_, k) => { const [i, j, d] = E[k * 13 % E.length], c = { i, j, d, u: 26 + k * 7 % 16, arc: null, v: 0, wait: 0, x: 0, z: 0, h: 0, tone: k }; choose(c); put(c); return c; }); }
+function makeCars(n) { const E = []; for (let i = 0; i < VR.length; i++) for (let j = 0; j < HR.length; j++) for (let d = 0; d < 4; d++) if (link(i, j, d)) E.push([i, j, d]); return Array.from({ length: n }, (_, k) => { const [i, j, d] = E[k * 13 % E.length], c = { i, j, d, u: 26 + k * 7 % 16, arc: null, v: 0, wait: 0, off: 0, to: 0, held: 0, x: 0, z: 0, h: 0, tone: k }; choose(c); put(c); return c; }); }
+function round(c, car, cars, t, dt, blocked) { // your car is in the way: wait, unless it is only a red light, and then pass it on the side that has the most room
+  const s = Math.sin(c.lh), k = Math.cos(c.lh), x = car.x - c.lx, z = car.z - c.lz, f = x * s + z * k, l = z * s - x * k, a = car.h - c.lh, need = 1.3 + Math.abs(Math.cos(a)) * .95 + Math.abs(Math.sin(a)) * 2.2;
+  if (f < -6.5 || f > 14 || Math.abs(l) > need + .2) { c.to = 0; c.held = 0; } else if (blocked) { const L = len(c.d), red = Math.cos(a) > .5 && c.arc === null && L - c.u < 34 && light(c.i + DIR[c.d][0], c.j + DIR[c.d][1], t)[c.d % 2][c.turn === 'L' ? 'left' : 'go'] !== 'green'; if (c.v < .3 && !red) c.held += dt; /* after 20 seconds it squeezes past, whatever is there */ if (!c.to && c.held > 5) { const to = l > 0 ? l - need : l + need, free = !cars.some(o => { if (o === c) return false; const p = o.x - c.lx, q = o.z - c.lz, e = p * s + q * k; return e > -2 && e < 24 && o.v > .3 && Math.cos(o.h - c.lh) < -.4 && Math.abs(q * s - p * k - to) < 2.2; }); if (free || c.held > 12) c.to = to; } }
+  if (c.off !== c.to) { const d = c.to - c.off; c.off += clamp(d, -1.4 * dt, 1.4 * dt); }
+}
 function drive(cars, dt, t, me, car, walkers) { // me = you on foot, or null. car = yours
   const cross = walkers.filter(w => w.cross); for (const c of cars) {
     const s = Math.sin(c.h), k = Math.cos(c.h), L = len(c.d), T = TURN[c.turn], [a, b] = DIR[c.d], ni = c.i + a, nj = c.j + b, turned = DIR[(c.d + { S: 0, R: 1, L: 3 }[c.turn]) % 4]; let gap = 99, top = 9, soft = 99; const see = (o, far, wide) => { const x = o.x - c.x, z = o.z - c.z, f = x * s + z * k; return f > 0 && f < far && Math.abs(x * k - z * s) < wide ? f : 0; }; let f;
-    if (f = see(car, 14, 2)) gap = Math.min(gap, f - 5.6); if (me && (f = see(me, 10, 1.6))) gap = Math.min(gap, f - 3.8); for (const w of cross) if (f = see(w, 7, 1.7)) gap = Math.min(gap, f - 3.6);
+    if ((f = see(car, 14, 2)) && c.held < 20) gap = Math.min(gap, f - 5.6); round(c, car, cars, t, dt, f); if (me && (f = see(me, 10, 1.6))) gap = Math.min(gap, f - 3.8); for (const w of cross) if (f = see(w, 7, 1.7)) gap = Math.min(gap, f - 3.6);
     for (const o of cars) if (o !== c) { const same = Math.cos(o.h - c.h); if (same > .5) { if (f = see(o, 26, 1.6)) gap = Math.min(gap, f - 5.8); } else if (same > -.4 && (f = see(o, 9, 1.9))) soft = Math.min(soft, f - 5); }
     if (soft < 1) { c.wait += dt; if (c.wait > 4) soft = 99; } else c.wait = Math.max(0, c.wait - dt * .7); gap = Math.min(gap, soft);
     const line = L - STOP - c.u; if (c.arc === null && line > -.3) { const now = light(ni, nj, t)[c.d % 2][c.turn === 'L' ? 'left' : 'go'], full = line < 6 && cars.some(o => o !== c && o.v < 1.5 && hyp(o.x - VR[ni] - turned[0] * 11, o.z - HR[nj] - turned[1] * 11) < 4.4 && Math.cos(o.h - Math.atan2(turned[0], turned[1])) > .5); if (now === 'red' || now === 'yellow' && line > c.v * c.v / 11 || full) gap = Math.min(gap, line); }
