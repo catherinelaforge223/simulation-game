@@ -6,7 +6,7 @@ A diner game in the browser. Take orders, cook, serve and clean up, drive to the
 
 Open `index.html` in a browser with 3D graphics (Chrome, Edge or Firefox). No build step, no internet needed. The game saves in the browser.
 
-The start screen has Continue game, New diner, Options, Quit game, and Quit game & return to server (the page one folder up, where the server lists its games). A browser only lets a page close its own tab when that tab was opened by another page. Everywhere else, Quit game says how to close it.
+The start screen has Continue game, Load game, New diner, Options, Quit game, and Quit game & return to server (the page one folder up, where the server lists its games). A browser only lets a page close its own tab when that tab was opened by another page. Everywhere else, Quit game says how to close it.
 
 | Key | What it does |
 | --- | --- |
@@ -17,6 +17,8 @@ The start screen has Continue game, New diner, Options, Quit game, and Quit game
 | Shift | Run |
 | Space | Handbrake |
 | Esc or P | Pause |
+
+**Saves:** there is room for eight diners. New diner starts one in a free place, and Load game lists them all to play, copy or delete. In the pause menu you can save a copy, so you can go back to that moment later. A copy stays the way it is until you play it.
 
 **Test mode:** press New diner and choose "Open with test money", or turn it on in the pause menu. You get enough to buy everything twice, and nothing needs stars or guests first.
 
@@ -50,6 +52,12 @@ The start screen has Continue game, New diner, Options, Quit game, and Quit game
 
 **Pets:** the animal shelter is across the street from the diner (purple on the map). Meet the dogs and cats at their pens, pick one, give it a name and take it home, on foot or in your car. A bigger home has room for more. Pet supplies are along the back wall of the supermarket: food, treats, bowls, beds, toys, a leash, a brush, a litter box and a scratching post. Take them out of the trunk near your building and carry them up. At home you feed, pet and brush your pets, clean the litter box and throw toys. Pets never get ill or run away, and happy ones make your home nicer. With a leash, your dog can come along.
 
+**Paws & Play** is the pet day care, in the east on Main Street. A dog costs $12 a day and a cat $9, and with "every day" on, the van fetches them when you leave home. They get food, water and play in the garden, where you can visit them, and are brought back in the evening.
+
+**Petal & Stem and Mud & Fire** are the flower shop and the pottery, next to the farm stand. Buy a vase in any color and pattern, or sit down at the wheel and shape your own. Pots stand on the shelf or the window sill at home. Flowers go in them, make your home nicer until they droop, and cost less in their season.
+
+**Windows and mirrors:** the window at home looks out over the real town, higher up in a better apartment, and the mirrors in your closet, the fitting room and the hair salon show you.
+
 **Your looks:** the closet in your apartment changes what you wear, your skin, your eyes and your build. New aprons, shirts, pants, shoes, hats and glasses hang at Hem & Haw, the clothing store on the east side of town (teal on the map). Try them on in the fitting room, where you see yourself from all sides, and pay only for what you keep. For a new haircut, hair colour or beard, sit down at Shear Joy, next to the animal shelter (pink on the map).
 
 ## Files
@@ -62,6 +70,8 @@ The start screen has Continue game, New diner, Options, Quit game, and Quit game
 - `js/style.js`: clothes, haircuts, what they cost and what is yours, without graphics
 - `js/days.js`: the calendar, the dishes of the seasons, the meals of the day and the regulars, without graphics. `js/seasons.js`: snow, leaves and lights
 - `js/trade.js`: the bakery, the farm stand, the farmers market and the phone orders, without graphics. `js/places.js`: how they look
+- `js/shops.js`: the pet day care, the flower shop and the pottery, without graphics. `js/shoplooks.js`: how they look. `js/pots.js`: pots and flowers. `js/potscreen.js`: their screens, with the potter's wheel
+- `js/glass.js`: the view out of the window at home, and the mirrors
 - `js/lift.js`: the lobby, the elevator and the hall to your apartment, without graphics. `js/lobby.js`: how they look
 - `js/streets.js`: traffic lights, cars, and people on the pavement and the crosswalks, without graphics
 - `js/world.js`: everything you see, made in code
