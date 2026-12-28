@@ -26,6 +26,18 @@ The start screen has Continue game, New diner, Options, Quit game, and Quit game
 
 **The computer** next to the office board orders groceries at the market's prices, for a $15 delivery fee per order. A courier brings them inside the kitchen door after about half an hour. What you put away goes back on the menu at once, even while the diner is open.
 
+**Regulars:** eight people find your diner as it gets known, each with a name, a favorite dish, a favorite seat and a time of day. Serve what they like and chat once a day (Q). The better they know you, the more they tip. The office board has a page about them.
+
+**Breakfast, lunch and dinner:** guests want eggs and pancakes until 11:00, burgers and salads until 16:00, and steak, chicken and pizza after that. There is a rush at noon, and bigger parties at dinner. A dish at the right time of day gets a bigger tip.
+
+**The bakery and the farm stand** are in the east, on Main Street. Park at the door: what you buy goes in the trunk. Fresh bread, vegetables, milk and eggs make a plate that earns a bigger tip, and a boxed pie goes straight into the pie warmer.
+
+**The farmers market** is in the park every Saturday from 8:00 to 16:00. It is cheaper than the supermarket, and one stall has rare finds that change every week.
+
+**Phone orders:** from day 2 the phone in the kitchen rings now and then. Answer it, cook the order, pack it in the bag on the counter and drive it to the house on the map before it gets cold.
+
+**Seasons** last a week each: spring blossom, summer, autumn leaves, and snow with holiday lights. Each has one dish of its own, and the farm stand has what goes in it.
+
 **Your apartment** is upstairs in Cedar Court (blue on the map). Walk in through the lobby, step into the elevator and press E. Your own door is at the other end of the hall.
 
 **The waitress station** stands at the end of the counter: the coffee machine, the soda fountain and the pie warmer. Waitresses get those themselves. Milkshakes and sundaes are the cook's, and come over the pass. Pies are baked whole, eight slices each, and carried to the warmer. When a kind has run out, a ticket for the waitresses shows which pie they need, and the cook bakes a new one. Pie that is left keeps until the next day.
@@ -48,6 +60,8 @@ The start screen has Continue game, New diner, Options, Quit game, and Quit game
 - `js/dogs.js`: the lost dogs you can bring home, without graphics
 - `js/pets.js`: the shelter, your pets and what they need, without graphics
 - `js/style.js`: clothes, haircuts, what they cost and what is yours, without graphics
+- `js/days.js`: the calendar, the dishes of the seasons, the meals of the day and the regulars, without graphics. `js/seasons.js`: snow, leaves and lights
+- `js/trade.js`: the bakery, the farm stand, the farmers market and the phone orders, without graphics. `js/places.js`: how they look
 - `js/lift.js`: the lobby, the elevator and the hall to your apartment, without graphics. `js/lobby.js`: how they look
 - `js/streets.js`: traffic lights, cars, and people on the pavement and the crosswalks, without graphics
 - `js/world.js`: everything you see, made in code
