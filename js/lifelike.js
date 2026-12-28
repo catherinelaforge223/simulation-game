@@ -1,14 +1,14 @@
 /* Everybody in town, lifelike: you, the guests, the staff and the shopkeepers. people.js makes them, wardrobe.js dresses them. If their pictures can't be loaded, the simple figures from world.js and looks.js stay. */
 (function () {
 'use strict';
-const G = window.G, T3 = window.THREE, PP = window.PP; if (!PP || !window.PEOPLE) return; const Old = G.Person, OldMe = G.Me, P = G.World.prototype, SIZE = [1024, 768, 512, 512], NEAR = [4.5, 3.4, 0, 0]; let R = null;
+const G = window.G, T3 = window.THREE, PP = window.PP; if (!PP || !window.PEOPLE) return; const Old = G.Person, OldMe = G.Me, P = G.World.prototype, SIZE = [1024, 768, 512, 512], NEAR = [4.5, 3.4, 0, 0], BEST = [3, 1.7, 0, 0]; /* BEST: closer than this (metres) they get pores and real strands of hair */ let R = null;
 PP.Batch = G.kit.Batch; PP.HATS = G.HATS; PP.specs = (b, id, c, d, y) => G.specsOn(b, id, c, d, y);
 G.people = lv => { oldReg[0] = G.regPics; G.regPics = regPics; /* places.js comes after this file */ return PP.load(SIZE[lv] || 512).catch(e => { console.warn('the simple figures are used', e); PP.map = null; }); };
 const H = PP.Human.prototype; H.menus = Old.prototype.menus; const free = H.free; H.free = function () { free.call(this); if (this.card) this.card.geometry.dispose(); };
 const tall = t => .97 + Math.abs(Math.sin(t * 77.7) * 999) % 1 * .06;
 G.Person = function (tone, job, like) { if (!PP.map) return new Old(tone, job); const h = new PP.Human(PP.cast(tone, job, like)); h.g.scale.setScalar(tall(tone)); return h; }; G.Person.prototype = H;
 G.Me = function (M, o = {}) { if (!PP.map) return new OldMe(M, o); return new PP.Human({ ...PP.outfit(M, G), off: 1.3, doll: o.doll }); }; G.Me.prototype = H;
-const detail = P.detail; P.detail = function (l) { PP.near = NEAR[l]; this.crowd.lv = l; return detail.call(this, l); };
+const detail = P.detail; P.detail = function (l) { PP.near = NEAR[l]; PP.best = BEST[l]; this.crowd.lv = l; return detail.call(this, l); };
 const frame = P.frame; P.frame = function (...a) { PP.tick(this.cam); return frame.apply(this, a); };
 /* people in the street: the ones near you are lifelike, further away the simple shapes from town.js do, in the same colours */
 const NR = [24, 15, 9, 6], MANY = [16, 10, 5, 3], C = G.Crowd.prototype, cf = C.frame;
