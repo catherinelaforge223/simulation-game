@@ -90,7 +90,7 @@ class Me {
   }
 }
 for (const k of ['free', 'face', 'pose']) Me.prototype[k] = G.Person.prototype[k]; const pose = Me.prototype.pose; Me.prototype.pose = function (...a) { pose.apply(this, a); if (!a[2]) this.b.position.y += this.lift; };
-G.Me = Me; G.hatOn = (b, id, y, c, d) => HATS[id](b, y, c, d); G.specsOn = (b, id, c, d) => specs(b, id, c, d, 0);
+G.HATS = HATS; G.Me = Me; G.hatOn = (b, id, y, c, d) => HATS[id](b, y, c, d); G.specsOn = (b, id, c, d, y = 0) => specs(b, id, c, d, y);
 
 /* ---------- small pictures: each thing on somebody who wears it, close up ---------- */
 const VIEW = { apron: [1.02, .5, .25], shirt: [1.22, .38, .3], pants: [.62, .5, .35], shoes: [.09, .21, .75], hat: [1.76, .24, .4], eyes: [1.72, .15, .25], hair: [1.67, .27, .5], beard: [1.66, .21, .35], face: [1.68, .24, .3] };

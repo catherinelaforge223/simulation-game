@@ -91,6 +91,10 @@ The start screen has Continue game, Load game, New diner, Options, Quit game, an
 - `js/petlooks.js`: the shelter's dogs and cats, and how they move
 - `js/shelter.js`: the shelter, the pet supplies, the leash and the toys
 - `js/looks.js`: how you look: your hair, your face and everything you can wear
+- `js/people.js`: lifelike people: their bodies, clothes, hair, and how they walk, sit and look around
+- `js/people-data.js`: their shapes and pictures (large). Made with MakeHuman and its community clothes and hair, all CC0 (free for any use)
+- `js/wardrobe.js`: which clothes, hair, face and age everybody gets, and the regulars' looks
+- `js/lifelike.js`: puts the lifelike people in the game. If they can't be loaded, the simple figures are used
 - `js/east.js`: the car parks, the park's new piece, and the empty lots on the east side, where new places can go
 - `js/boutique.js`: the clothing store, the fitting room, the hair salon and the closet
 - `js/dressing.js`: the screens where you choose clothes and haircuts
