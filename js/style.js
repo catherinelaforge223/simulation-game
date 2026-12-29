@@ -13,6 +13,41 @@ const WEAR = {
   shoes: [it('work', 'Work shoes', 0, ['#2a2422', '#14110f']), it('sneak', 'Sneakers', 30, ['#f4f1ea', '#c8372f'], ['#2b3033', '#f4f1ea'], ['#4a7fb0', '#f4f1ea'], ['#e58aa8', '#f4f1ea']), it('sandal', 'Sandals', 16, ['#8a5a38', '#c9a077'], ['#2b3033', '#4a4d52']), it('clog', 'Kitchen clogs', 24, ['#f4f1ea', '#dcd3c0'], ['#6f9d4c', '#557a38'], ['#e8743a', '#b9552a']), it('high', 'High-tops', 48, ['#c8372f', '#f4f1ea'], ['#22262a', '#f4f1ea'], ['#f2c338', '#f4f1ea']), it('boot', 'Leather boots', 70, ['#6b4630', '#2a1d16'], ['#22201f', '#14110f'], ['#a9713f', '#4a2f1c']), it('skate', 'Roller skates', 95, ['#f4f1ea', '#c8372f'], ['#e58aa8', '#2f7d7a'], ['#22262a', '#e0a83a']), it('gold', 'Golden sneakers', 250, ['#d9a62c', '#fff6e0'], ['#c3c9cc', '#ffffff'])],
   hat: [it('diner', 'Diner cap', 0, ['#c8483c', '#f7efe0']), it('paper', 'Paper hat', 8, ['#fbfaf5', '#c8372f'], ['#fbfaf5', '#2f6f73']), it('ball', 'Baseball cap', 18, ['#2f4a72', '#f4f1ea'], ['#22262a', '#c8372f'], ['#6f9d4c', '#f4ead2'], ['#f4f1ea', '#c8372f']), it('beanie', 'Woolly hat', 20, ['#c98a2c', '#e6d3a8'], ['#3f6a72', '#e9e2d0'], ['#8a2630', '#e9e2d0']), it('band', 'Bandana', 14, ['#c8372f', '#ffffff'], ['#2f4a72', '#ffffff'], ['#22262a', '#ffffff']), it('bow', 'Hair bow', 15, ['#e0506a', '#c8372f'], ['#f2c338', '#c98a2c'], ['#5a8ac8', '#3f6a9a']), it('straw', 'Straw hat', 32, ['#e2c37c', '#c8372f'], ['#e2c37c', '#2f4a72']), it('beret', 'Beret', 36, ['#22262a', '#22262a'], ['#8a2630', '#8a2630'], ['#e6dcc6', '#e6dcc6']), it('chef', "Chef's hat", 40, ['#ffffff', '#ece8dd']), it('cowboy', 'Cowboy hat', 75, ['#a9713f', '#4a2f1c'], ['#22201f', '#c9a24a'], ['#f2ede0', '#8a5a38']), it('top', 'Top hat', 150, ['#1b1d22', '#8a2630'], ['#5a2f7a', '#e0b13e']), it('crown', 'Golden crown', 400, ['#e0b13e', '#c8372f'], ['#c3c9cc', '#4a7fb0'])],
   eyes: [it('round', 'Round glasses', 22, ['#22262a', ''], ['#b98a3a', ''], ['#8a2630', '']), it('square', 'Square glasses', 22, ['#22262a', ''], ['#6b4630', ''], ['#2f7d7a', '']), it('cat', 'Cat-eye glasses', 30, ['#c8372f', ''], ['#22262a', ''], ['#4a7fb0', '']), it('sun', 'Sunglasses', 38, ['#1b1d22', '#1b1d22'], ['#b98a3a', '#3a2a1a']), it('heart', 'Heart glasses', 45, ['#e0506a', '#7a1f38'], ['#8b68b3', '#3a2456'])] };
+/* ---------- secondhand: only at Second Chances, the thrift store. as = the shape it is cut like, fine = how its cloth differs, rare = one of these at a time, a different one each week ---------- */
+const old = (kind, id, name, cost, as, c, o) => WEAR[kind].push({ ...it(id, name, cost, ...c), t: 1, as, ...o });
+old('apron', 'quilt', 'Patchwork apron', 14, 'check', [['#8a5a7a', '#e8c86a'], ['#4f7a8a', '#e07a5a']]);
+old('apron', 'granny', "Grandma's rose apron", 12, 'flower', [['#e9e2c8', '#8a2a44'], ['#cfe0c8', '#b4506a']]);
+old('apron', 'deli', 'Old deli apron', 9, 'stripe', [['#6b6250', '#e8dfc6'], ['#5c6f55', '#ece3cc']]);
+old('apron', 'carhop', '1950s carhop apron', 95, 'sunny', [['#7fd0c8', '#ff8fb0'], ['#ff8fb0', '#fff6e0']], { rare: 1 });
+old('apron', 'saddle', "Saddle maker's apron", 120, 'leather', [['#a4622e', '#e0b13e']], { rare: 1 });
+old('shirt', 'tour', 'Faded tour T-shirt', 8, 'print', [['#3a3740', '#c9a8d8'], ['#7a6a5a', '#f0d890']]);
+old('shirt', 'cardi', "Grandpa's striped cardigan", 16, 'knit', [['#8a7a4a', '#4a3a24'], ['#6a4a5a', '#d8c8a8']], { fine: { pat: 1, plain: 1 } });
+old('shirt', 'bloom', 'Seventies flower shirt', 18, 'button', [['#c8762c', '#f4e4b0'], ['#4a7a6a', '#f2c0a0']], { fine: { pat: 3 } });
+old('shirt', 'wind', 'Neon windbreaker', 22, 'varsity', [['#18b8b0', '#ff4fa0'], ['#8a3fd0', '#c8f040']]);
+old('shirt', 'biker', 'Vintage leather jacket', 140, 'denim', [['#3a251c', '#d8c8a8'], ['#17161a', '#c8372f']], { rare: 1, fine: { rough: .3, plain: 1 } });
+old('shirt', 'tweed', 'Tweed plaid blazer', 110, 'denim', [['#7a6a48', '#3f4a32'], ['#5a5660', '#8a2a34']], { rare: 1, fine: { pat: 2 } });
+old('shirt', 'velvet', 'Velvet smoking jacket', 165, 'tux', [['#4a1f5a', '#f0d890'], ['#0f4a44', '#f0d890']], { rare: 1 });
+old('pants', 'cords', 'Corduroys', 11, 'khaki', [['#9a5a2c', '#9a5a2c'], ['#5a4a6a', '#5a4a6a']]);
+old('pants', 'track', 'Retro track pants', 13, 'sweat', [['#1f4a8a', '#f2c338'], ['#7a1f2c', '#f4f1ea']]);
+old('pants', 'punk', 'Punk tartan trousers', 24, 'plaid', [['#b4232c', '#17161a'], ['#c8a020', '#17161a']]);
+old('pants', 'flares', 'Seventies flares', 70, 'jeans', [['#4f78b0', '#e0a040'], ['#a8486a', '#f0d890']], { rare: 1, fine: { wide: .16 } });
+old('pants', 'meadow', 'Meadow print skirt', 65, 'skirt', [['#3f6a4a', '#f2d0d8'], ['#2f3a6a', '#f4e4b0']], { rare: 1, fine: { pat: 3 } });
+old('shoes', 'canvas', 'Scuffed high-tops', 10, 'high', [['#6f7a5a', '#e8dfc6'], ['#8a5a7a', '#e8dfc6']]);
+old('shoes', 'loafer', 'Penny loafers', 14, 'work', [['#5a2418', '#2a120c'], ['#2a3a2c', '#141c16']]);
+old('shoes', 'jelly', 'Jelly sandals', 7, 'sandal', [['#ff6fb0', '#c8407a'], ['#40c8d8', '#2090a0']]);
+old('shoes', 'disco', 'Silver disco sneakers', 90, 'gold', [['#cfd8e8', '#ff8fe0']], { rare: 1 });
+old('shoes', 'rodeo', 'Cherry western boots', 105, 'boot', [['#8a1420', '#3a0a10'], ['#e8e0d0', '#8a6a4a']], { rare: 1 });
+old('hat', 'trucker', 'Old trucker cap', 6, 'ball', [['#e8702a', '#f4ead2'], ['#3f6a4a', '#f4ead2']]);
+old('hat', 'bobble', 'Hand-knit bobble hat', 9, 'beanie', [['#8b68b3', '#f2c338'], ['#c8486a', '#8fc0a9']]);
+old('hat', 'sunday', 'Sunday-best straw hat', 15, 'straw', [['#c9a86a', '#8b3f66'], ['#e8dcc0', '#3f7a5a']]);
+old('hat', 'painter', "A painter's old beret", 45, 'beret', [['#3f7a5a', '#3f7a5a'], ['#c8762c', '#c8762c']], { rare: 1 });
+old('hat', 'magic', "Magician's top hat", 100, 'top', [['#1a1430', '#c3c9ff'], ['#0f3a34', '#f2c338']], { rare: 1 });
+old('hat', 'prom', 'Prom queen tiara', 85, 'crown', [['#d8dce8', '#ff6fb0'], ['#d8dce8', '#7a5ad0']], { rare: 1 });
+old('eyes', 'tort', 'Tortoiseshell glasses', 9, 'round', [['#8a5220', ''], ['#4a3018', '']]);
+old('eyes', 'clerk', 'Old clerk glasses', 8, 'square', [['#9a9270', ''], ['#5a6a5a', '']]);
+old('eyes', 'jackie', 'Big seventies shades', 16, 'sun', [['#c8762c', '#6a3a14'], ['#e8e0d0', '#3a4a2a']]);
+old('eyes', 'jewel', 'Jewelled cat-eyes', 60, 'cat', [['#40c8b0', ''], ['#c8a0ff', '']], { rare: 1 });
+old('eyes', 'rosy', 'Rose-tinted shades', 55, 'sun', [['#e0b13e', '#e86a8a']], { rare: 1 });
 const KINDS = { apron: 'Aprons', shirt: 'Shirts', pants: 'Pants', shoes: 'Shoes', hat: 'Hats', eyes: 'Glasses' }, BARE = { apron: 'No apron', hat: 'No hat', eyes: 'No glasses' }; // you always wear a shirt, pants and shoes
 const ALL = {}; for (const k in WEAR) for (const o of WEAR[k]) { o.kind = k; ALL[k + '.' + o.id] = o; }
 const SKINS = ['#f6d7ba', '#f0c9a4', '#dba67c', '#c68e63', '#b67d55', '#8a5a3b', '#6e4730', '#4f3222'], EYES = ['#4a3222', '#7a5a2c', '#4f7a48', '#3f6a8a', '#6d7680', '#2a1d16'], BUILDS = ['Slim', 'Medium', 'Broad'];
@@ -29,8 +64,19 @@ const SALON = { x0: -65, x1: -51, z0: 12 + G.BACK, z1: 21 + G.BACK, h: 4.3, door
 { const w = .3, B = SALON, D = B.door.x, put = (x0, z0, x1, z1, h) => SOLID.push({ kind: 'salon', x0, z0, x1, z1, h }), old = SOLID.find(s => s.kind === 'house' && s.x0 === B.x0 && s.z0 === 12); Object.assign(old, { kind: 'salon', shop: 0, z0: B.z1 - w, z1: B.z1, h: B.h }); put(B.x0, B.z0, B.x0 + w, B.z1, B.h); put(B.x1 - w, B.z0, B.x1, B.z1, B.h); put(B.x0, B.z0, D - 1.1, B.z0 + w, 1); put(D + 1.1, B.z0, B.x1, B.z0 + w, 1);
   for (const c of B.chairs) put(c.x - .36, c.z - .36, c.x + .36, c.z + .36, 1); put(B.x0 + w, B.z1 - .85, B.x1 - w, B.z1 - w, 1); put(B.desk.x - 1.1, B.desk.z - .3, B.desk.x + 1.1, B.desk.z + .3, 1.1); put(B.x0 + w, B.z0 + 1.2, B.x0 + 1.05, B.z0 + 4, .9);
   for (const s of SOLID) if (s.kind === 'prop' && s.k === 'cafe' && s.x0 > B.x0 && s.x1 < B.x1 && s.z0 > 9 && s.z1 < B.z0) { const x = (s.x0 + s.x1) / 2; Object.assign(s, { k: 'planter', r: 2, x0: x - .85, x1: x + .85, z0: B.z0 - .85, z1: B.z0 - .25, h: .8 }); } }
+/* the thrift store: the empty shop next door to the Paper Crane. The building stays, the ground floor is a real room now */
+const THRIFT = { x0: 73, x1: 91, z0: -26, z1: -12, h: 3.5, door: { x: 82, z: -12 } };
+const TRACKS = [{ id: 'apron', x: 75.6, z: -25.15, w: 3, r: 0 }, { id: 'shirt', x: 79.4, z: -25.15, w: 3, r: 0 }, { id: 'pants', x: 83.2, z: -25.15, w: 3, r: 0 }, { id: 'shoes', x: 77.6, z: -20.1, w: 1.9, r: 0 }, { id: 'hat', x: 84.6, z: -20.1, w: 1.7, r: 0 }, { id: 'eyes', x: 73.95, z: -20.4, w: 1.3, r: 1 }], TRAILS = [{ id: 'shirt', x: 76.2, z: -15.8 }, { id: 'pants', x: 85.4, z: -18.2 }], TFIT = { x: 89.5, z: -24.45, x0: 88.2 }, TTILL = { x: 88.6, z: -15.6 };
+{ const s = SOLID.find(s => s.kind === 'house' && s.x0 === THRIFT.x0 && s.z0 === THRIFT.z0); s.open = 1; s.up = 'never'; s.sign = 'Second Chances';
+  const { x0, x1, z0, z1, h, door: D } = THRIFT, w = .3, put = (a, b, c, d, y = h) => SOLID.push({ kind: 'place', x0: a, z0: b, x1: c, z1: d, h: y }); put(x0, z0, x0 + w, z1); put(x1 - w, z0, x1, z1); put(x0, z0, x1, z0 + w); put(x0, z1 - w, D.x - .86, z1); put(D.x + .86, z1 - w, x1, z1);
+  for (const q of TRACKS) { const a = q.r ? .32 : q.w / 2, e = q.r ? q.w / 2 : q.z < -24 ? .38 : .45; put(q.x - a, q.z - e, q.x + a, q.z + e, 1.5); } for (const q of TRAILS) put(q.x - .5, q.z - .5, q.x + .5, q.z + .5, 1.3); put(TTILL.x - .9, TTILL.z - .3, TTILL.x + .9, TTILL.z + .3, 1.1); put(TFIT.x0 - .05, z0 + w, TFIT.x0 + .05, z0 + 1, 2.2); put(TFIT.x0 - .05, z0 + 2.85, x1 - w, z0 + 2.95, 2.2);
+  for (const q of SOLID.filter(q => q.kind === 'prop' && q.x1 > x0 && q.x0 < x1 && q.z1 > z1 && q.z0 < -9)) Object.assign(q, { kind: 'gone', k: '', x0: 9e3, x1: 9e3, z0: 9e3, z1: 9e3 }); }
+G.WAYS.push({ id: 'thrift', x: THRIFT.door.x, z: THRIFT.z1 - .15, ax: 'z', r: 2, w: 1 });
+/* what a shop has out today: the clothing store has everything new, the thrift store its own things and one rare find of each kind, new every week */
+G.rareNow = (kind, day) => { const L = WEAR[kind].filter(o => o.rare); return L[Math.floor((day - 1) / 7) % L.length]; };
+G.stockOf = (shop, kind, day) => shop === 'thrift' ? WEAR[kind].filter(o => o.t && (!o.rare || o === G.rareNow(kind, day))) : WEAR[kind].filter(o => !o.t);
 G.WAYS.push({ id: 'style', x: STORE.door.x, z: STORE.z1 - .15, ax: 'z', r: 2.2, w: 1.15 }, { id: 'salon', x: SALON.door.x, z: SALON.z0 + .15, ax: 'z', r: 2, w: 1.15 });
-const where = Object.getOwnPropertyDescriptor(P, 'where').get; Object.defineProperty(P, 'where', { get() { const w = where.call(this); return w !== 'town' ? w : inside(SALON, this.p) ? 'salon' : inside(STORE, this.p) ? 'style' : w; } });
+const where = Object.getOwnPropertyDescriptor(P, 'where').get; Object.defineProperty(P, 'where', { get() { const w = where.call(this); return w !== 'town' ? w : inside(SALON, this.p) ? 'salon' : inside(STORE, this.p) ? 'style' : inside(THRIFT, this.p) ? 'thrift' : w; } });
 G.TESTCASH = Math.ceil((G.TESTCASH + 2 * Object.values(ALL).reduce((a, o) => a + o.cost, 0)) / 1e4) * 1e4;
 
 /* ---------- the closet at home: in the corner by the back wall ---------- */
@@ -60,7 +106,8 @@ const things = P.things; P.things = function () {
   const L = things.call(this), p = this.p, w = this.where; if (p.in) return L; const put = (id, x, z, y, text, act, o) => L.push({ id, x, z, y, text, act, ...o }), open = (menu, id) => () => this.ev.push({ k: 'open', menu, id });
   if (w === 'home') { const c = this.closetAt(); put('closet', c.x, c.z, 1.3, 'Your closet: change your look', open('closet')); }
   if (w === 'style') { for (const q of RACKS) put('rack-' + q.id, q.x, q.z, 1.2, 'Look at the ' + KINDS[q.id].toLowerCase(), open('rack', q.id)); RAILS.forEach((q, i) => put('rail-' + i, q.x, q.z, 1.2, 'Look at the ' + KINDS[q.id].toLowerCase(), open('rack', q.id))); put('fit', FIT.x, FIT.z - .6, 1.4, 'Fitting room: try everything on', open('fit')); }
+  if (w === 'thrift') { const see = (id, q) => put(id, q.x, q.z, 1.2, 'Dig through the secondhand ' + KINDS[q.id].toLowerCase(), open('track', q.id)); for (const q of TRACKS) see('track-' + q.id, q); TRAILS.forEach((q, i) => see('trail-' + i, q)); put('tfit', TFIT.x, TFIT.z - .6, 1.4, 'Fitting room: try on the secondhand finds', open('tfit')); }
   if (w === 'salon') SALON.chairs.forEach((c, i) => { if (i < 2) put('chair' + i, c.x, c.z, 1, 'Sit down for a haircut', open('salon', i)); }); return L;
 };
-Object.assign(G, { WEAR, KINDS, BARE, ALLWEAR: ALL, SKINS, EYES, BUILDS, HAIRS, TINTS, BEARDS, STORE, RACKS, RAILS, FIT, WTILL, SALON });
+Object.assign(G, { WEAR, KINDS, BARE, ALLWEAR: ALL, SKINS, EYES, BUILDS, HAIRS, TINTS, BEARDS, STORE, RACKS, RAILS, FIT, WTILL, SALON, THRIFT, TRACKS, TRAILS, TFIT, TTILL });
 })(typeof window === 'undefined' ? globalThis : window);

@@ -44,7 +44,7 @@ function specs(b, id, c, d, y) { b.kind(0); const e = .0435, z = .131, Y = y + .
 /* ---------- the figure ---------- */
 class Me {
   constructor(M, o = {}) { // M = how you look, o = smile
-    const W = M.wear, skin = o.doll || SKINS[M.skin], tint = TINTS[M.tint].c, wide = [.93, 1, 1.13][M.build], w = k => { const v = W[k]; return v ? [v[0], ...ALLWEAR[k + '.' + v[0]].c[v[1]]] : [null]; }, [S, sc, s2] = w('shirt'), [L, lc, l2] = w('pants'), [Z, zc, z2] = w('shoes'), [A, ac, a2] = w('apron'), [H, hc, h2] = w('hat'), [E, ec, e2] = w('eyes');
+    const W = M.wear, skin = o.doll || SKINS[M.skin], tint = TINTS[M.tint].c, wide = [.93, 1, 1.13][M.build], w = k => { const v = W[k]; if (!v) return [null]; const o = ALLWEAR[k + '.' + v[0]]; return [o.as || v[0], ...o.c[v[1]]]; }, [S, sc, s2] = w('shirt'), [L, lc, l2] = w('pants'), [Z, zc, z2] = w('shoes'), [A, ac, a2] = w('apron'), [H, hc, h2] = w('hat'), [E, ec, e2] = w('eyes');
     const g = this.g = new T3.Group(); this.b = new T3.Group(); this.b.position.y = .86; g.add(this.b); this.off = 1.3; const put = (b, x, y, z, p) => { const m = b.mesh(); m.position.set(x, y, z); p.add(m); return m; }, X = wide, tuck = !['hoodie', 'knit', 'denim', 'varsity', 'hawaii', 'bowl', 'tux'].includes(S), bareLeg = L === 'shorts' || L === 'skirt';
     { const b = new Batch(), rnd = (y, h, c, a = .2, d = .135) => b.put(CG, 0, y, 0, a * X, h, d * X, c), box = (x, y, z, ww, h, d, c, ...r) => b.box(x * X, y, z * X, ww * X, h, d, c, ...r), dk = dim(sc, .78);
       b.kind(F); rnd(.293, .53, sc); b.put(SG, 0, .55, 0, .216 * X, .108, .15 * X, sc); b.put(SG, 0, .04, 0, .195 * X, .1, .137 * X, lc); b.kind(0).put(SG, 0, .622, .012, .07, .035, .068, skin); b.kind(F);

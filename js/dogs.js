@@ -5,7 +5,7 @@
 const G = root.G, { DOGS, LOTS, loopAt, wrap, DISH } = G, P = G.Sim.prototype, hyp = Math.hypot, rnd = Math.random, abs = Math.abs, SMALL = ['corgi', 'dachshund'];
 const LIVES = [0, 2, 8, 3, 4, 5]; // which house with a garden each of the first six dogs lives in
 const KIND = { golden: 'golden retriever', dalmatian: 'dalmatian', husky: 'husky', corgi: 'corgi', collie: 'collie', dachshund: 'dachshund' };
-const PLACES = [['the park', 0, 35], ['your diner', -80, -14], ['the supermarket', 80, 46], ['the gas station', 55, 50], ['your apartment', -80, 56], ['the shops in the middle of town', 0, -18], ['the shops in the east', 80, -18], ['the houses in the north', 0, -60], ['the houses in the northwest', -85, -60], ['the houses in the northeast', 85, -60], ['the clothing store', 140, 40], ['the empty lots in the east', 165, -30], ['the empty lots in the east', 172, 35]];
+const PLACES = [['the park', 0, 35], ['your diner', -80, -14], ['the supermarket', 80, 46], ['the gas station', 171, 47.5], ['your apartment', -80, 56], ['the shops in the middle of town', 0, -18], ['the shops in the east', 80, -18], ['the houses in the north', 0, -60], ['the houses in the northwest', -85, -60], ['the houses in the northeast', 85, -60], ['the clothing store', 140, 40], ['the empty lots in the east', 165, -30], ['the empty lots in the east', 172, 35]];
 const door = i => { const l = LOTS[LIVES[i]]; return { x: l.door, z: l.h.z0 }; }, place = (x, z) => PLACES.reduce((a, b) => hyp(b[1] - x, b[2] - z) < hyp(a[1] - x, a[2] - z) ? b : a)[0], at = (L, q) => { const [x, z, h] = loopAt(L, q, 0); return { x, z, h }; };
 const food = h => h.k === 'plate' && DISH[h.dish] && !DISH[h.dish].drink;
 

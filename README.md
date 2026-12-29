@@ -48,6 +48,8 @@ The start screen has Continue game, Load game, New diner, Options, Quit game, an
 
 **Guests** all order an entree and a drink. Some want a side with it, and some a dessert.
 
+**Clocking in:** the time clock is on the wall just inside the kitchen door. Press E to clock in or out. The order tickets only show while you are clocked in, and going to bed clocks you out.
+
 **Tickets** at the top of the screen: red is ordered, blue is ready, green is picked up.
 
 **Lost dogs:** from the second day on a dog gets out of its garden once a day. Look for it in the pink circle on the map, walk up to it (it runs from people who run, and comes to people with food), and bring it home, on foot or in your car. Its people pay you and tell others about your diner.
@@ -59,6 +61,20 @@ The start screen has Continue game, Load game, New diner, Options, Quit game, an
 **Petal & Stem and Mud & Fire** are the flower shop and the pottery, next to the farm stand. Buy a vase in any color and pattern, or sit down at the wheel and shape your own. Pots stand on the shelf or the window sill at home. Flowers go in them, make your home nicer until they droop, and cost less in their season.
 
 **The Paper Crane** is the bookstore with a cafe, on the corner by the train. Take books off the shelves, pay for them, and read them in the cafe or at home, where they stand on the shelf. Order at the bar, pick it up, sit down and enjoy it: a drink or a cake helps you for the rest of the day.
+
+**Second Chances** is the thrift store next door to the Paper Crane. It has the same sections as the clothing store, all secondhand things you cannot get anywhere else, and one rare find in each, different every week. Try things on in its fitting room.
+
+**Needle Drop** is the record store past the thrift store. Buy records, band posters for the wall above your bed, and a record player, then walk up to the player at home to put a record on. The bands are made up and the music is made by the game.
+
+**The gas station** is at the east end of town, past the Care building, with room to drive in one side and out the other. Walk into Dottie's Mart for drinks, snacks and odds and ends, and press **B** any time to use what is in your bag. A fuel can gets you going if you run dry.
+
+**Spare Time Lanes** is across the side street from the bookstore: ten-pin bowling, a food bar, Mole Bonk, Star Catcher and a prize claw. Prizes you win (one in about twelve is a golden trophy) stand on a shelf under your posters, and you can look through your collection there.
+
+**Full menu:** every dish is on the menu from the start in every mode, and the oven is already in. Seasonal dishes appear in their season. New games start with a pack of each ingredient.
+
+**Hard mode:** choose "Start on hard mode" under New diner. The diner is not yours: you begin in the studio with $60 and rent to pay. You are paid and the rent is due once a week: five shifts make $300, and the studio is $100. The diner runs itself for other people, so you can go there to eat and pay for your meal. Ask about a job at Greenleaf Market, The Paper Crane, Dottie's Mart or Spare Time Lanes, then work up to five shifts a week, one a day: stock shelves, mop up, check customers out and, at the bookstore, help them find books. Bigger homes and furniture only need money.
+
+**Delivery orders:** hire a delivery driver (with a cook in the kitchen) and the phone starts ringing while the diner is open. A cashier answers it and works the till. With no cashier, answer it at the till yourself. The kitchen packs the order, the driver takes it out, and you are paid when it arrives.
 
 **Windows and mirrors:** the window at home looks out over the real town, higher up in a better apartment, and the mirrors in your closet, the fitting room and the hair salon show you.
 
@@ -87,7 +103,13 @@ The start screen has Continue game, Load game, New diner, Options, Quit game, an
 - `js/signals.js`: how the lanes, the traffic lights and the doors look
 - `js/carry.js`: shopping carts, baskets, and your car with its trunk
 - `js/town.js`, `js/city.js`: houses, streets, people and the big city around you
-- `js/yards.js`: gardens, the gas station and the dogs
+- `js/yards.js`: gardens, the gas station forecourt and the dogs
+- `js/records.js`, `js/recordlooks.js`: the record store
+- `js/mart.js`, `js/martlooks.js`: the shop at the gas station and your bag
+- `js/bowl.js`, `js/bowllooks.js`: the bowling alley and arcade
+- `js/jobs.js`, `js/jobslooks.js`: hard mode and its jobs
+- `js/fullmenu.js`: the whole menu from the start
+- `js/delivery.js`: delivery orders, the cashier and the driver
 - `js/detail.js`: the small things: labels, price tags, posters, what lies about in the diner, the supermarket and at home
 - `js/finish.js`: the last layer of detail everywhere: pipes and meters, car parks, displays, trim
 - `js/kitchen.js`: the food warmer, the pizza warmer, the salad case and the milkshake machine
@@ -112,4 +134,4 @@ The start screen has Continue game, Load game, New diner, Options, Quit game, an
 - `js/layout.js`: changing the diner's layout, seen from above
 - `js/main.js`: keys, screens and sound
 - `vendor/three.min.js`: three.js 0.160.0 (MIT licence)
-- `tests/`: `node tests/sim.cjs` plays the rules with a bot, `node tests/page.cjs` plays the page in a real browser (needs Playwright)
+- `tests/`: `node tests/sim.cjs` plays the rules with a bot, `node tests/new.cjs` checks the shops, deliveries, hard mode and the full menu, `node tests/page.cjs` plays the page in a real browser (needs Playwright)
