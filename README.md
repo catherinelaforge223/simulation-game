@@ -22,7 +22,9 @@ The start screen has Continue game, Load game, New diner, Options, Quit game, an
 
 **Test mode:** press New diner and choose "Open with test money", or turn it on in the pause menu. You get enough to buy everything twice, and nothing needs stars or guests first.
 
-**The office board** in the diner is where you buy tables and machines, build a bigger diner on the empty lot next door (two steps, dining room and kitchen), hire up to four waiters, four cooks and three hostesses, and set your prices. Waiters take orders, pour coffee and soda, cut the pie, serve and clear up, but the till is yours: guests wait in line until you ring them up. Guests wait as long as it takes. Everything a table ordered goes on together, each thing on its own machine, up to eight on one. Food never burns. High prices bring in fewer of them.
+**The office board** in the diner is where you buy tables and machines, build a bigger diner on the empty lot next door (two steps, dining room and kitchen), hire up to four waiters, four cooks and three hostesses, and set your prices. Waiters take orders, pour coffee and soda, cut the pie, serve and clear up, but the till is yours while you are at it: guests wait in line until you ring them up. Guests wait as long as it takes. Everything a table ordered goes on together, each thing on its own machine, up to eight on one. Food never burns. High prices bring in fewer of them.
+
+**A diner that runs itself:** once you have a cook, your staff open at 7:00, work the till and order the groceries, even when you are out or asleep. They always leave you $40. Press Q at the sign by the door to run it yourself, or to let them. Then you can come in as a guest: ask for a table, order from the menu and eat. It is on the house, and a main dish makes every guest tip $1 more that day.
 
 **Today's special:** under Special on the office board you pick an entree, a side, a drink and a dessert from your own menu and sell them together for one price. It is written on the board on the wall and under the menu. A new special brings more guests that day.
 
@@ -56,9 +58,13 @@ The start screen has Continue game, Load game, New diner, Options, Quit game, an
 
 **Petal & Stem and Mud & Fire** are the flower shop and the pottery, next to the farm stand. Buy a vase in any color and pattern, or sit down at the wheel and shape your own. Pots stand on the shelf or the window sill at home. Flowers go in them, make your home nicer until they droop, and cost less in their season.
 
+**The Paper Crane** is the bookstore with a cafe, on the corner by the train. Take books off the shelves, pay for them, and read them in the cafe or at home, where they stand on the shelf. Order at the bar, pick it up, sit down and enjoy it: a drink or a cake helps you for the rest of the day.
+
 **Windows and mirrors:** the window at home looks out over the real town, higher up in a better apartment, and the mirrors in your closet, the fitting room and the hair salon show you.
 
 **Your looks:** the closet in your apartment changes what you wear, your skin, your eyes and your build. New aprons, shirts, pants, shoes, hats and glasses hang at Hem & Haw, the clothing store on the east side of town (teal on the map). Try them on in the fitting room, where you see yourself from all sides, and pay only for what you keep. For a new haircut, hair colour or beard, sit down at Shear Joy, next to the animal shelter (pink on the map).
+
+`HANDOFF.md` is for whoever works on the game next.
 
 ## Files
 
@@ -71,6 +77,9 @@ The start screen has Continue game, Load game, New diner, Options, Quit game, an
 - `js/days.js`: the calendar, the dishes of the seasons, the meals of the day and the regulars, without graphics. `js/seasons.js`: snow, leaves and lights
 - `js/trade.js`: the bakery, the farm stand, the farmers market and the phone orders, without graphics. `js/places.js`: how they look
 - `js/shops.js`: the pet day care, the flower shop and the pottery, without graphics. `js/shoplooks.js`: how they look. `js/pots.js`: pots and flowers. `js/potscreen.js`: their screens, with the potter's wheel
+- `js/books.js`: the bookstore and its cafe, without graphics. `js/booklooks.js`: how they look. `js/bookscreen.js`: their screens
+- `js/ownplace.js`: the diner that runs itself, and you as a guest in it, without graphics. `js/ownscreen.js`: your menu card
+- `js/carparks.js`: the ways in and out of the car parks
 - `js/glass.js`: the view out of the window at home, and the mirrors
 - `js/lift.js`: the lobby, the elevator and the hall to your apartment, without graphics. `js/lobby.js`: how they look
 - `js/streets.js`: traffic lights, cars, and people on the pavement and the crosswalks, without graphics

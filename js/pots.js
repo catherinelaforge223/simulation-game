@@ -44,9 +44,9 @@ G.potShotEnd = () => { if (R) { R.r.dispose(); R.r.forceContextLoss(); R = null;
 
 /* ---------- at home: the shelf by the door, and what stands about ---------- */
 const frame = P.frame; P.frame = function (S, dt, look, view) {
-  if (S.where === 'home') { const s = S.s, k = s.home + s.furn.join() + s.day + JSON.stringify(s.pots); if (k !== this.potK || this.potHome !== this.home) { this.potK = k; this.potHome = this.home; if (this.potG) { this.potG.removeFromParent(); G.potFree(this.potG); } const g = this.potG = new T3.Group(); this.home.add(g);
+  if (S.where === 'home') { const s = S.s, k = s.home + s.furn.join() + s.day + JSON.stringify(s.pots) + Object.keys(s.books).join(); if (k !== this.potK || this.potHome !== this.home) { this.potK = k; this.potHome = this.home; if (this.potG) { this.potG.removeFromParent(); G.potFree(this.potG); } const g = this.potG = new T3.Group(); this.home.add(g);
     if (s.pots.length) { const A = S.shelfAt(), z = HOMEZ + HOMES[s.home].d / 2, b = new Batch(), W = ['#8a5a38', '#b98a58', '#7a5239', '#5a3626'][s.home]; b.kind(K.wood); for (const y of [1.2, 1.86]) { b.box(A.x, y - .018, z - .15, A.w + .06, .036, .3, W); for (const e of [-1, 1]) { b.box(A.x + e * (A.w / 2 - .12), y - .1, z - .12, .03, .13, .2, W); b.box(A.x + e * (A.w / 2 - .12), y - .1, z - .02, .04, .24, .03, W); } } g.add(b.mesh()); }
-    for (const q of S.potSpots()) { const p = s.pots.find(p => p.at === q.id); if (!p) continue; const m = G.potFull(p, p.fl && S.bloomLeft(p) <= 0); m.position.set(q.x, q.y, q.z); m.rotation.y = q.id.charCodeAt(1) * 1.3; g.add(m); } if (this.plain) g.traverse(o => { if (o.material) o.material = this.plain(o.material); }); this.envV = null; } }
+    G.homeBooks(g, S); for (const q of S.potSpots()) { const p = s.pots.find(p => p.at === q.id); if (!p) continue; const m = G.potFull(p, p.fl && S.bloomLeft(p) <= 0); m.position.set(q.x, q.y, q.z); m.rotation.y = q.id.charCodeAt(1) * 1.3; g.add(m); } if (this.plain) g.traverse(o => { if (o.material) o.material = this.plain(o.material); }); this.envV = null; } }
   return frame.call(this, S, dt, look, view);
 };
 void BLOOMS;

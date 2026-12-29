@@ -1,0 +1,95 @@
+# Corner Plate: handoff
+
+For whoever works on this game next, a person or an AI. `README.md` says what the game is and what every file does. This file says how it fits together, how to change it safely, and what is still open.
+
+## In one minute
+
+- A first-person diner game in the browser: three.js and plain JavaScript. No build step, no packages, no network.
+- **It must keep working when somebody double-clicks `index.html`.** So no `fetch`, no `import`, no files loaded while playing. Anything new is a `<script>` in `index.html`.
+- Everything is original. The art is made in code, except people and pets, whose shapes and pictures are in `js/people-data.js` and `js/animals-data.js`.
+- Saves are in the browser (`localStorage`), eight places. **Old saves must always load.**
+
+## How it is put together
+
+**The rules** run without graphics, also in Node: `sim.js` first, then `streets`, `market`, `orders`, `station`, `dogs`, `pets`, `style`, `lift`, `days`, `trade`, `shops`, `books` and `ownplace`. They all add to one class, `G.Sim`. The usual pattern is to keep the old function and wrap it:
+
+```js
+const save = P.save; P.save = function () { /* something extra */ return save.call(this); };
+```
+
+**The looks** read the rules and never change them: `world.js` (class `G.World`) and everything after it. **`main.js`** has the keys, screens, sound and the loop.
+
+| Name | What it is |
+| --- | --- |
+| `G.ui.S` | the running game (`Sim`). `S.s` is what gets saved, `S.p` is you, `S.guests`, `S.staff`, `S.st` (machines), `S.car` |
+| `G.ui.W` | the world you see. `W.cam`, `W.r` (renderer), `W.lv` (detail 0 best to 3 simplest) |
+| `S.things()` | everything you can press E on now: `put(id, x, z, y, text, act, alt, options)` |
+| `S.use(id)` | does it, which is how the tests play |
+| `S.ev` | what just happened. The page turns it into sound, notes and open menus: `{ k: 'open', menu, id }` |
+| `G.potscreens(...)` | the menus of the shops: `has(menu)` and `open(menu)` |
+
+Units are metres. Turning 0 looks to +z. x runs west to east, and the diner is near (-80, -16). A day starts at 7:00. `S.s.min` is minutes since midnight.
+
+**Drawing in code:** a `Batch` collects boxes, cylinders and balls into one mesh: `b.kind(K.wood).box(x, y, z, w, h, d, color)`, and `b.at(x, z, turn)` moves the origin. `sign(text, w, h, options)` makes a sign.
+
+### How to add something
+
+- **A dish, upgrade or grocery:** a line in `DISH`, `UPS` or `ITEMS` in `sim.js`.
+- **Something that gets saved:** a default in `newState` (`sim.js`), and check it in `G.load`. Never trust a value from a save.
+- **A shop you can walk into:** a rules file and a looks file. `books.js`, `booklooks.js` and `bookscreen.js` are the newest example.
+- **A new rules file:** a script in `index.html` *and* a `require` at the end of `sim.js`.
+
+## Things that went wrong before
+
+- **Lamps.** Every lamp makes the whole picture slower. Three shared lamps stand in for the nearest ones. **A new room's group must be in the list in `indoor()` in `world.js`**, or the game stutters when it is shown.
+- **Detail levels.** With few frames a second the game shows less by itself. `W.warm()` draws everything once at the start at every level, so nothing has to be prepared later.
+- **Speed near the diner** matters most. Merge small things into one mesh instead of adding many.
+- **Layout.** Players move the furniture, so never use a fixed spot inside the diner. Ask `PIECES`, `SEATS`, `STATIONS` or `S.route(...)`. If a wall or piece stays where it was, the player gets an invisible wall.
+- **Guests who left** still walk down the street for a while. Use `S.stillIn()` for who is really in the diner, not `S.guests.length`.
+- **You can be a guest too** (`g.you`, `S.mine`). Code that loops over the guests has to skip you where you play for yourself.
+- **Groceries** can be in your hands, paid for, in the trunk, inside the kitchen door or on their way. `S.whereIs(k)` knows. They must never get lost.
+- **Line ends:** some files have Windows line ends and some don't. Keep each file as it is.
+
+## Testing
+
+```
+node tests/sim.cjs
+PLAYWRIGHT=<path to the playwright package> node tests/page.cjs <folder for pictures>
+```
+
+- `sim.cjs` plays the rules in under a minute. `page.cjs` plays the real page in Chromium for a few minutes and saves pictures. Run it alone: it also measures speed, and a busy computer makes it fail.
+- "cars stop behind yours", "pets walk about and never jump" and "the hostess walks guests to their table" can fail by chance, because the town is random. Run those again before you look for a bug.
+- Also open `index.html` by double-clicking it, and look at what you changed.
+- Add a check for everything you add, and one for every bug you fix.
+
+## Working together
+
+- All work is on `main`. **Ask in the game's Discord channel before every commit, every push and every update of the live game**, and wait for a yes.
+- No change log. The commit message says in plain words what the player gets.
+- This repository is public: no names, e-mail addresses, passwords or server addresses in files or commits.
+- The live game is a plain copy of `index.html`, `style.css`, `js/` and `vendor/`. Make a backup first, copy `index.html` last, and check the live page afterwards.
+
+## Licences
+
+- three.js 0.160.0: MIT.
+- People: made with MakeHuman and community clothes and hair that are CC0. Only add pieces that are CC0. Nothing made with MetaHuman may go in here.
+
+## Where it stands
+
+**Done:** the diner with cooking, serving, till, staff, layout and two extensions. The town with a supermarket, bakery, farm stand, Saturday market, gas station, clothing store, hair salon, animal shelter, pet day care, flower shop, pottery and bookstore with a cafe. Four homes with furniture, lost dogs, your own pets, phone orders, regulars, seasons and lifelike people and pets.
+
+**The newest part:**
+- Car parks have marked entrances and exits.
+- The Paper Crane, a bookstore with a cafe.
+- With a cook, the diner runs without you: the staff open at 7:00, work the till and order groceries (always leaving $40). Q at the sign by the door switches that off.
+- You can sit down in your own diner, order and eat.
+- A new walk: arms and legs swing in time, and the feet don't slide.
+- What you carry is saved, and the shopping list says where things are.
+
+**Ideas, none of them promised to be next:**
+- People: hairline, parting, curls, pigtails, collars and apron straps, long hair under the paper hat.
+- Clothes: the shirt that shows through the apron on the start screen, the hood of the hoodie, the gap under the beret.
+- The hostess walking ahead of the guests she seats.
+- A cashier you can hire. A longer line at the till: now only six places show.
+- The hair salon on its own lot, a raised train track over the park, street lamps on the dark outer streets.
+- Closing the game from the server's game list with Quit.

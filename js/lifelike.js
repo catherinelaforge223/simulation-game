@@ -6,7 +6,7 @@ PP.Batch = G.kit.Batch; PP.HATS = G.HATS; PP.specs = (b, id, c, d, y) => G.specs
 G.people = lv => { oldReg[0] = G.regPics; G.regPics = regPics; /* places.js comes after this file */ return PP.load(SIZE[lv] || 512).catch(e => { console.warn('the simple figures are used', e); PP.map = null; }); };
 const H = PP.Human.prototype; H.menus = Old.prototype.menus; const free = H.free; H.free = function () { free.call(this); if (this.card) this.card.geometry.dispose(); };
 const tall = t => .97 + Math.abs(Math.sin(t * 77.7) * 999) % 1 * .06;
-G.Person = function (tone, job, like) { if (!PP.map) return new Old(tone, job); const h = new PP.Human(PP.cast(tone, job, like)); h.g.scale.setScalar(tall(tone)); return h; }; G.Person.prototype = H;
+G.Person = function (tone, job, like) { if (!PP.map) return new Old(tone, job); const h = new PP.Human(PP.cast(tone, job, like)); h.g.scale.setScalar(tall(tone)); { const r = k => Math.abs(Math.sin(tone * 12.9 + k * 78.2) * 43758.5) % 1; h.off = r(3) * 40; h.own = [.95 + r(4) * .1, .75 + r(5) * .5, .7 + r(6) * .7]; } /* nobody walks quite like somebody else */ return h; }; G.Person.prototype = H;
 G.Me = function (M, o = {}) { if (!PP.map) return new OldMe(M, o); return new PP.Human({ ...PP.outfit(M, G), off: 1.3, doll: o.doll }); }; G.Me.prototype = H;
 const detail = P.detail; P.detail = function (l) { PP.near = NEAR[l]; PP.best = BEST[l]; this.crowd.lv = l; return detail.call(this, l); };
 const frame = P.frame; P.frame = function (...a) { PP.tick(this.cam); return frame.apply(this, a); };
