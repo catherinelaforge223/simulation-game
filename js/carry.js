@@ -1,7 +1,7 @@
-/* Shopping carts, baskets, and your own car with a trunk that opens. What you put in them is in sim.js. */
+/* Shopping carts, baskets, and what lies in the trunk of your car (the car itself is in mycar.js). What you put in them is in sim.js. */
 (function () {
 'use strict';
-const G = window.G, T3 = window.THREE, { Batch, carMesh, side, arch, CAR, BG } = G.kit, K = G.KIND, P = G.World.prototype, PI = Math.PI, STEEL = '#c6cccc', RED = '#c8372f';
+const G = window.G, T3 = window.THREE, { Batch } = G.kit, K = G.KIND, P = G.World.prototype, PI = Math.PI, STEEL = '#c6cccc', RED = '#c8372f';
 
 /* ---------- a cart and a basket, the handle towards -z ---------- */
 const cart = b => { // what is in it lies from y .5
@@ -23,16 +23,6 @@ const bagged = (W, g, L, k) => { g.clear(); G.bags(W, L).forEach((m, i) => { con
 let paper = null; G.emptyBag = () => { if (!paper) { const b = new Batch(); bagMesh(b); paper = b.mesh(); } const g = new T3.Group(); g.add(paper.clone()); return g; };
 G.basketMesh = () => { const b = new Batch(); basket(b); return b.mesh(); };
 
-/* ---------- your car: the back is a real trunk under a lid with the rear window in it ---------- */
-const rear = arch(-1.36).reverse().map(([z, y], i) => i === 0 ? [z, y] : i === 1 ? [-1.36, .76, -1.76, .76] : [z, y, -.96, .76]), nose = arch(1.36).reverse().map(([z, y], i) => i === 0 ? [z, y] : i === 1 ? [1.36, .76, .96, .76] : [z, y, 1.76, .76]);
-const MINE = { front: side([[2.12, .34], [2.14, .62], [2.02, .82, 2.14, .8], [.95, .93], [-.86, .93], [-.86, .34], ...nose], 1.84), wing: side([[-.84, .93], [-1.75, .93], [-2.1, .84, -2.08, .92], [-2.12, .34], ...rear], .19, .05), cab: side([[1.05, .9], [.32, 1.42], [-.84, 1.42], [-.84, .9]], 1.6, .1),
-  glass: [side([[-.84, .9], [-.84, 1.42], [-1.0, 1.42], [-1.72, .9]], .05, .015), side([[-.84, .9], [-.84, 1.45], [-1.85, 1.45], [-2.04, .9]], .05, .015)] };
-G.myCar = estate => {
-  const e = estate ? 1 : 0, col = '#d9a13a', dark = '#24282b', g = carMesh(col, estate, b => { const one = (q, x, c, k) => b.kind(k).put(q, x, 0, 0, 1, 1, 1, c); one(MINE.front, 0, col, K.car); one(MINE.cab, 0, '#1b2429', K.glass); one(CAR.roof[e], 0, col, K.car); for (const s of [-1, 1]) { one(MINE.wing, s * .825, col, K.car); one(MINE.glass[e], s * .765, '#1b2429', K.glass); b.kind(K.cloth).box(s * .715, .66, -1.47, .02, .5, 1.24, dark); } b.kind(K.cloth).box(0, .47, -1.47, 1.42, .05, 1.24, '#34393c'); b.box(0, .92, -.88, 1.42, .9, .03, dark); b.kind(K.car).box(0, .62, -2.09, 1.5, .42, .06, col); b.kind(K.rubber).box(0, .835, -2.075, 1.44, .025, .07, '#17191b'); });
-  const lid = g.lid = new T3.Group(), b = new Batch(), chrome = '#cfd3d2'; lid.position.set(0, e ? 1.49 : 1.455, e ? -1.86 : -1.0); const pane = (z0, y0, z1, y1) => { const l = Math.hypot(z1 - z0, y1 - y0), a = -Math.atan2(y0 - y1, z0 - z1), m = (z0 + z1) / 2, y = (y0 + y1) / 2; b.kind(K.glass).box(0, y, m, 1.36, .035, l, '#1b2429', 0, a); b.kind(K.car); for (const s of [-1, 1]) b.box(s * .715, y, m, .1, .055, l + .03, col, 0, a); b.box(0, y0, z0, 1.5, .05, .1, col, 0, a); b.box(0, y1, z1, 1.5, .055, .09, col, 0, a); };
-  if (e) { pane(-.02, -.02, -.17, -.5); b.box(0, -.575, -.215, 1.44, .14, .07, col); } else { pane(-.02, -.02, -.72, -.49); b.box(0, -.545, -.9, 1.44, .05, .36, col, 0, -.17); b.box(0, -.605, -1.085, 1.44, .1, .05, col); } b.kind(K.metal).box(0, e ? -.6 : -.6, e ? -.26 : -1.12, .3, .035, .02, chrome); lid.add(b.mesh()); g.add(lid); g.load = new T3.Group(); g.add(g.load); g.up = 0; return g;
-};
-
 /* ---------- the row of carts by the door ---------- */
 const shop = P.shop; P.shop = function () { shop.call(this); const b = new Batch(); for (let i = 0; i < 8; i++) { b.at(86.9 + i * .31, 44.5, -PI / 2); cart(b); } for (let i = 0; i < 7; i++) { b.at(77, 44.9, 0, .03 + i * .075); basket(b, i < 6); } b.at(); b.kind(K.metal); for (const z of [43.96, 45.04]) { b.box(88, .5, z, 3.4, .05, .05, '#8d9698'); for (const x of [86.35, 88, 89.65]) b.box(x, .25, z, .05, .5, .05, '#8d9698'); } this.mart.add(b.mesh()); const s = G.kit.sign('CARTS', 1.3, .34, { bg: '#2e6b4f', fg: '#fff', font: '800 {}px sans-serif' }), t = G.kit.sign('BASKETS', 1, .26, { bg: '#2e6b4f', fg: '#fff', font: '800 {}px sans-serif' }); s.position.set(88, 2.1, 45.55); s.rotation.y = PI; t.position.set(77, 1.62, 45.55); t.rotation.y = PI; this.mart.add(s, t); };
 
@@ -44,7 +34,7 @@ P.carryNow = function (S, dt) {
   if (M && s.wagon) { const g = s.wagon === 'cart' ? C : B; set(g, all, s.wagon); this.s.add(g); g.visible = true; g.scale.setScalar(1); if (g === C) g.position.set(M.x + 1, 0, M.z - .86); else g.position.set(M.x + .41, .86, M.z); g.rotation.set(0, 0, 0); this.near = undefined; }
   else if (s.wagon === 'cart' && !p.in && !this.top) { const q = S.ahead(); set(C, all, 'cart'); C.visible = true; this.near = this.near === undefined ? q.d : this.near + (q.d - this.near) * Math.min(1, dt * 12); C.position.set(p.x + Math.sin(p.yaw) * this.near, 0, p.z + Math.cos(p.yaw) * this.near); C.rotation.y = p.yaw; } else this.near = undefined;
   if (s.wagon === 'basket' && !M && !p.in && !this.top) { set(B, all, 'basket'); this.wag.inHand.add(B); B.visible = true; const w = p.moving ? Math.sin(S.t * p.moving * 2.6) * .012 : 0; B.position.set(.06, -.62 + w, -.78); B.rotation.set(0, .12, 0); B.scale.setScalar(1); }
-  const c = this.car; c.up += Math.max(-dt * 2.2, Math.min(dt * 2.2, (S.lid ? 1 : 0) - c.up)); const u = c.up * c.up * (3 - 2 * c.up); c.lid.rotation.x = u * (c.estate ? 1.72 : 1.22); c.load.visible = c.up > .02; if (c.load.visible) { const k = s.trunk.join(); if (c.key !== k) { c.key = k; bagged(this, c.load, s.trunk.slice(0, 72), 'trunk'); } }
+  const c = this.car; c.up += Math.max(-dt * 2.2, Math.min(dt * 2.2, (S.lid ? 1 : 0) - c.up)); const u = c.up * c.up * (3 - 2 * c.up); c.lid.rotation.x = u * 1.72; c.load.visible = c.up > .02; if (c.load.visible) { const k = s.trunk.join(); if (c.key !== k) { c.key = k; bagged(this, c.load, s.trunk.slice(0, 72), 'trunk'); } }
 };
 const frame = P.frame; P.frame = function (S, dt, look, view) { this.carryNow(S, dt); return frame.call(this, S, dt, look, view); };
 })();

@@ -103,7 +103,8 @@ The start screen has Continue game, Load game, New diner, Options, Quit game, an
 - `js/streets.js`: traffic lights, cars, and people on the pavement and the crosswalks, without graphics
 - `js/world.js`: everything you see, made in code
 - `js/signals.js`: how the lanes, the traffic lights and the doors look
-- `js/carry.js`: shopping carts, baskets, and your car with its trunk
+- `js/carry.js`: shopping carts, baskets and what is in the trunk
+- `js/mycar.js`: your own car, a hatchback (the estate with the van upgrade)
 - `js/town.js`, `js/city.js`: houses, streets, people and the big city around you
 - `js/yards.js`: gardens, the gas station forecourt and the dogs
 - `js/records.js`, `js/recordlooks.js`: the record store
