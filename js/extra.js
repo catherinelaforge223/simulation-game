@@ -32,7 +32,7 @@ const decor = P.decor; P.decor = function () {
     this.mach[i].add(b.mesh());
   });
   // the back of the menu board, seen from the kitchen: planks, a clock for the orders and house rules
-  const g = this.pg.counter.in, b = new Batch(); b.kind(K.wood).box(-80, 2.62, -18.235, 5.02, 1.37, .03, '#7a5236'); for (let k = 0; k < 5; k++) b.box(-80, 2.08 + k * .27, -18.256, 5, .235, .014, k % 2 ? '#93653f' : '#a0714a'); for (const e of [-2.44, 0, 2.44]) b.box(-80 + e, 2.62, -18.27, .1, 1.37, .025, '#6b452c'); g.add(b.mesh());
-  [[['WASH YOUR HANDS', 'SMILE', 'TASTE EVERYTHING'], 1.5, .8, -81.3, '#f7f2e6', '#2f5a4c'], [['HOT PLATES!', 'SAY "BEHIND"'], 1.5, .6, -78.7, '#c8372f', '#fff6e0']].forEach(([t, w, h, x, bg, fg]) => { const m = sign(t, w, h, { bg, fg, edge: fg, font: '800 {}px sans-serif' }); m.position.set(x, 2.62, -18.29); m.rotation.y = PI; g.add(m); });
+  const g = this.pg.counter.in, b = new Batch(); b.kind(K.wood).box(-81.2, 2.775, -18.235, 7.42, 1.07, .03, '#7a5236'); for (let k = 0; k < 5; k++) b.box(-81.2, 2.355 + k * .21, -18.256, 7.4, .18, .014, k % 2 ? '#93653f' : '#a0714a'); for (const e of [-3.64, 0, 3.64]) b.box(-81.2 + e, 2.775, -18.27, .1, 1.07, .025, '#6b452c'); g.add(b.mesh());
+  [[['WASH YOUR HANDS', 'SMILE', 'TASTE EVERYTHING'], 1.5, .8, -83, '#f7f2e6', '#2f5a4c'], [['HOT PLATES!', 'SAY "BEHIND"'], 1.5, .6, -79.4, '#c8372f', '#fff6e0']].forEach(([t, w, h, x, bg, fg]) => { const m = sign(t, w, h, { bg, fg, edge: fg, font: '800 {}px sans-serif' }); m.position.set(x, 2.775, -18.29); m.rotation.y = PI; g.add(m); });
 };
 })();

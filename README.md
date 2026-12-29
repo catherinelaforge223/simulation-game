@@ -70,6 +70,8 @@ The start screen has Continue game, Load game, New diner, Options, Quit game, an
 
 **Spare Time Lanes** is across the side street from the bookstore: ten-pin bowling, a food bar, Mole Bonk, Star Catcher and a prize claw. Prizes you win (one in about twelve is a golden trophy) stand on a shelf under your posters, and you can look through your collection there.
 
+**Copper Pot Kitchens** is the narrow brick shop next to the bowling alley. On the right are better machines for the diner: they cook faster, use less electricity, waste less or please your guests. On the left are appliances for your kitchen at home. They stand on your own counter, add comfort, and with the kettle, the espresso machine or the mixer you can make something that helps you for the rest of the day.
+
 **Full menu:** every dish is on the menu from the start in every mode, and the oven is already in. Seasonal dishes appear in their season. New games start with a pack of each ingredient.
 
 **Hard mode:** choose "Start on hard mode" under New diner. The diner is not yours: you begin in the studio with $60 and rent to pay. You are paid and the rent is due once a week: five shifts make $300, and the studio is $100. The diner runs itself for other people, so you can go there to eat and pay for your meal. Ask about a job at Greenleaf Market, The Paper Crane, Dottie's Mart or Spare Time Lanes, then work up to five shifts a week, one a day: stock shelves, mop up, check customers out and, at the bookstore, help them find books. Bigger homes and furniture only need money.
@@ -107,6 +109,7 @@ The start screen has Continue game, Load game, New diner, Options, Quit game, an
 - `js/records.js`, `js/recordlooks.js`: the record store
 - `js/mart.js`, `js/martlooks.js`: the shop at the gas station and your bag
 - `js/bowl.js`, `js/bowllooks.js`: the bowling alley and arcade
+- `js/cookshop.js`, `js/cookshoplooks.js`: the kitchen shop, and what you bought there at home and in the diner
 - `js/jobs.js`, `js/jobslooks.js`: hard mode and its jobs
 - `js/fullmenu.js`: the whole menu from the start
 - `js/delivery.js`: delivery orders, the cashier and the driver
