@@ -179,6 +179,7 @@ function clay(b, g) {
 }
 const beam3 = (b, x0, y0, z0, x1, y1, z1) => b.kind(K.metal).box((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, .025, .025, Math.hypot(y1 - y0, z1 - z0), IRON, 0, Math.atan2(y0 - y1, z1 - z0));
 
+G.kit.walls = { at, pic, name, plaque, win, trough, lamp, awning, door, crate, box, disc, gable, lean }; // styleout.js too
 const decor = P.decor; P.decor = function () {
   decor.call(this); const g = this.eastOut = new T3.Group(), b = new Batch(), gl = new Batch(); b.auto = null; bakery(b, g); farm(b, g, this); care(b, g); bloom(b, g, gl); clay(b, g); for (const m of b.split(40, 240)) g.add(m); const m = gl.mesh(CLEAR); m.castShadow = m.receiveShadow = false; m.renderOrder = 2; g.add(m); this.out.add(g);
 };
