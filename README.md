@@ -36,6 +36,8 @@ The start screen has Continue game, Load game, New diner, Options, Quit game, an
 
 **Breakfast, lunch and dinner:** guests want eggs and pancakes until 11:00, burgers and salads until 16:00, and steak, chicken and pizza after that. There is a rush at noon, and bigger parties at dinner. A dish at the right time of day gets a bigger tip.
 
+**Bake it yourself** at Sunny Crust, the bakery in the east of Main Street. Choose a recipe in the book, hold **E** or the mouse button to pour every ingredient into the bowl, stir and knead with the mouse, shape it, let it rise, bake it until it is golden, and put the icing on. There are breads, sweets, and two things for every season. Rosa pays you for what you make, or you talk to her at the counter and buy the whole bakery.
+
 **The bakery and the farm stand** are in the east, on Main Street. Park at the door: what you buy goes in the trunk. Fresh bread, vegetables, milk and eggs make a plate that earns a bigger tip, and a boxed pie goes straight into the pie warmer.
 
 **The farmers market** is in the park every Saturday from 8:00 to 16:00. It is cheaper than the supermarket, and one stall has rare finds that change every week.
@@ -99,6 +101,7 @@ The start screen has Continue game, Load game, New diner, Options, Quit game, an
 - `js/shops.js`: the pet day care, the flower shop and the pottery, without graphics. `js/shoplooks.js`: how they look. `js/pots.js`: pots and flowers. `js/potscreen.js`: their screens, with the potter's wheel
 - `js/books.js`: the bookstore and its cafe, without graphics. `js/booklooks.js`: how they look. `js/bookscreen.js`: their screens
 - `js/bookshop.js`, `js/bookshoplooks.js`, `js/bookshopscreen.js`: the bookstore as a shop: the people in it, and running it when it is yours: the rules, how it looks and the screens
+- `js/bakery.js`, `js/bakerylooks.js`, `js/bakeryscreen.js`: the kitchen of the bakery: the recipes, every step of baking, and running the place when it is yours: the rules, how it looks and the screens
 - `js/ownplace.js`: the diner that runs itself, and you as a guest in it, without graphics. `js/ownscreen.js`: your menu card
 - `js/carparks.js`: the ways in and out of the car parks
 - `js/glass.js`: the view out of the window at home, and the mirrors
