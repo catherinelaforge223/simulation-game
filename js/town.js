@@ -23,7 +23,9 @@ class Boards { // all the names over the shops on one picture, in one mesh
 }
 const facing = s => { if (s.f !== undefined) return s.f; const n = v => Math.min(...HR.map(q => Math.abs(q - v))); return n(s.z0) < n(s.z1) ? 2 : 0; };
 const W3 = G.World.prototype;
+G.faceOut = facing;
 function building(b, s, signs, i) {
+  if (!s.shop && s.h <= 8.6) return G.houseOut(b, s, i, LEAF); // the houses people live in: houseout.js
   const f = facing(s), x = (s.x0 + s.x1) / 2, z = (s.z0 + s.z1) / 2, W = f % 2 ? s.z1 - s.z0 : s.x1 - s.x0, D = f % 2 ? s.x1 - s.x0 : s.z1 - s.z0, H = s.h, M = G.mainOf && G.mainOf(s) /* Main Street's shops: mainstreet.js */, [kind, col, trim] = M ? M.wall : PAL[(s.tone + (s.shop ? 0 : i)) % 6], flat = s.shop || H > 8.6, R = k => h1(i + 3, k), door = DOOR[R(1) * 6 | 0]; b.at(x, z, f * PI / 2);
   const wall = (face, u, y, o, w, h, d, c, k) => { b.kind(k); if (face === 0) b.box(u, y, D / 2 + o, w, h, d, c); else if (face === 1) b.box(W / 2 + o, y, -u, d, h, w, c); else if (face === 2) b.box(-u, y, -D / 2 - o, w, h, d, c); else b.box(-W / 2 - o, y, u, d, h, w, c); };
   const O = s.open; if (M) M.body(b, W, D, H, kind, col); else if (O) { /* you can walk in: walls round the ground floor, the rest of the house on top of them */ const y = 3.5, w = .3, F = D / 2; b.kind(kind).box(0, (H + y) / 2, 0, W, H - y, D, col); b.box(0, y / 2, -F + w / 2, W, y, w, col); for (const e of [-1, 1]) b.box(e * (W / 2 - w / 2), y / 2, 0, w, y, D, col); b.kind(K.stone).box(0, .22, -F - .04, W + .16, .44, .08, '#a29b8e'); for (const e of [-1, 1]) { b.box(e * (W / 2 + .04), .22, 0, .08, .44, D + .16, '#a29b8e'); b.box(e * (W / 4 + .43), .22, F + .04, W / 2 - .78, .44, .08, '#a29b8e'); } } else { b.kind(kind).box(0, H / 2, 0, W, H, D, col); b.kind(K.stone).box(0, .22, 0, W + .16, .44, D + .16, '#a29b8e'); } if (kind === K.board) for (const [a, e] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) b.kind(0).box(a * W / 2, H / 2, e * D / 2, .2, H, .2, trim);

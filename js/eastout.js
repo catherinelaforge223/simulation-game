@@ -23,7 +23,7 @@ const blooms = (b, x, y, z, r, n, C, s = 0) => { for (let k = 0; k < n; k++) { c
 const trough = (b, u0, u1, y, z, c, C, s = 0) => { box(b, K.board, c, u0, u1, y - .22, y, z - .15, z + .15); box(b, 0, CREAM, u0 - .03, u1 + .03, y - .03, y + .01, z - .18, z + .18); const n = Math.round((u1 - u0) / .15); for (let k = 0; k < n; k++) { const u = u0 + (k + .5) * (u1 - u0) / n; b.kind(K.leaf).ball(u, y + .06, z + sin(k * 3 + s) * .05, .11, PLANT[k % 3], .12); if (k % 3 === 0) b.ball(u, y - .08, z + .16, .07, PLANT[1], .16, .05); b.kind(K.cloth).ball(u, y + .18 + h1(k, s) * .08, z + sin(k * 5 + s) * .09, .052, C[(k * 2 + s) % C.length]); } };
 /* a window in a wall that has none: a frame, a pane that lights up at night, bars, a sill, shutters if there is a colour for them */
 function win(b, u, y, w, h, o = {}) {
-  const c = o.c || CREAM, r = w / 2; box(b, 0, c, u - r - .09, u + r + .09, y - .06, y + h + (o.arch ? 0 : .09), 0, .07); box(b, K.lit, '#a9c6cb', u - r, u + r, y, y + h, .05, .09); if (o.arch) { b.kind(0).put(HALF, u, y + h, .035, r + .09, .07, r + .09, c, 0, -PI / 2); b.kind(K.lit).put(HALF, u, y + h, .07, r, .04, r, '#a9c6cb', 0, -PI / 2); if (o.arch !== 1) b.kind(K.stone).put(ring(r + .17, .07, PI), u, y + h, .05, 1, 1, .8, o.arch); }
+  const c = o.c || CREAM, r = w / 2; box(b, 0, c, u - r - .09, u + r + .09, y - .06, y + h + (o.arch ? 0 : .09), 0, .07); box(b, (o.g || K.lit), (o.gc || '#a9c6cb'), u - r, u + r, y, y + h, .05, .09); if (o.arch) { b.kind(0).put(HALF, u, y + h, .035, r + .09, .07, r + .09, c, 0, -PI / 2); b.kind((o.g || K.lit)).put(HALF, u, y + h, .07, r, .04, r, (o.gc || '#a9c6cb'), 0, -PI / 2); if (o.arch !== 1) b.kind(K.stone).put(ring(r + .17, .07, PI), u, y + h, .05, 1, 1, .8, o.arch); }
   const t = h + (o.arch ? r : 0); box(b, 0, c, u - .025, u + .025, y, y + t, .08, .115); for (let k = 1; k < 3; k++) box(b, 0, c, u - r, u + r, y + h * k / (o.arch ? 2 : 3) - .02, y + h * k / (o.arch ? 2 : 3) + .02, .08, .11); box(b, K.stone, o.sill || STONE, u - r - .16, u + r + .16, y - .14, y - .05, 0, .2);
   if (o.sh) for (const e of [-1, 1]) { const a = u + e * (r + .1 + w * .24); box(b, K.board, o.sh, a - w * .23, a + w * .23, y - .04, y + h + .06, 0, .06); for (let k = 0; k < Math.round(h / .13); k++) b.kind(0).box(a, y + .06 + k * .13, .065, w * .36, .035, .02, o.sh, 0, .5); }
 }
@@ -179,7 +179,7 @@ function clay(b, g) {
 }
 const beam3 = (b, x0, y0, z0, x1, y1, z1) => b.kind(K.metal).box((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, .025, .025, Math.hypot(y1 - y0, z1 - z0), IRON, 0, Math.atan2(y0 - y1, z1 - z0));
 
-G.kit.walls = { at, pic, name, plaque, win, trough, lamp, awning, door, crate, box, disc, gable, lean }; // styleout.js too
+G.kit.walls = { at, pic, name, plaque, win, trough, lamp, awning, door, crate, box, disc, gable, lean, slope }; // styleout.js too
 const decor = P.decor; P.decor = function () {
   decor.call(this); const g = this.eastOut = new T3.Group(), b = new Batch(), gl = new Batch(); b.auto = null; bakery(b, g); farm(b, g, this); care(b, g); bloom(b, g, gl); clay(b, g); for (const m of b.split(40, 240)) g.add(m); const m = gl.mesh(CLEAR); m.castShadow = m.receiveShadow = false; m.renderOrder = 2; g.add(m); this.out.add(g);
 };
