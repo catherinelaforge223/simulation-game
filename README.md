@@ -6,7 +6,7 @@ A diner game in the browser. Take orders, cook, serve and clean up, drive to the
 
 Open `index.html` in a browser with 3D graphics (Chrome, Edge or Firefox). No build step, no internet needed. The game saves in the browser.
 
-The start screen has Continue game, Load game, New diner, Options, Quit game, and Quit game & return to server (the page one folder up, where the server lists its games). A browser only lets a page close its own tab when that tab was opened by another page. Everywhere else, Quit game says how to close it.
+The start screen has Continue game, Load game, New game, Options, Quit game, and Quit game & return to server (the page one folder up, where the server lists its games). A browser only lets a page close its own tab when that tab was opened by another page. Everywhere else, Quit game says how to close it.
 
 | Key | What it does |
 | --- | --- |
@@ -18,9 +18,11 @@ The start screen has Continue game, Load game, New diner, Options, Quit game, an
 | Space | Handbrake |
 | Esc or P | Pause |
 
-**Saves:** there is room for eight diners. New diner starts one in a free place, and Load game lists them all to play, copy or delete. In the pause menu you can save a copy, so you can go back to that moment later. A copy stays the way it is until you play it.
+**A new game:** you start with $40,000 and choose your first business: the diner, the bowling alley, the bookstore, the bakery or the supermarket. Each costs $35,000, so $5,000 is left. The others are for sale: look for the red sign in the window and ask at the till or the desk. While the diner belongs to somebody else it runs by itself, and you can eat there. In hard mode you can save up and buy it too.
 
-**Test mode:** press New diner and choose "Open with test money", or turn it on in the pause menu. You get enough to buy everything twice, and nothing needs stars or guests first.
+**Saves:** there is room for eight games. New game starts one in a free place, and Load game lists them all to play, copy or delete. In the pause menu you can save a copy, so you can go back to that moment later. A copy stays the way it is until you play it.
+
+**Test mode:** press New game and choose "Start with test money", or turn it on in the pause menu. You get enough to buy everything twice, and nothing needs stars or guests first.
 
 **The office board** in the diner is where you buy tables and machines, build a bigger diner on the empty lot next door (two steps, dining room and kitchen), hire up to four waiters, four cooks and three hostesses, and set your prices. Waiters take orders, pour coffee and soda, cut the pie, serve and clear up, but the till is yours while you are at it: guests wait in line until you ring them up. Guests wait as long as it takes. Everything a table ordered goes on together, each thing on its own machine, up to eight on one. Food never burns. High prices bring in fewer of them.
 
@@ -80,7 +82,7 @@ The start screen has Continue game, Load game, New diner, Options, Quit game, an
 
 **Full menu:** every dish is on the menu from the start in every mode, and the oven is already in. Seasonal dishes appear in their season. New games start with a pack of each ingredient.
 
-**Hard mode:** choose "Start on hard mode" under New diner. The diner is not yours: you begin in the studio with $60 and rent to pay. You are paid and the rent is due once a week: five shifts make $300, and the studio is $100. The diner runs itself for other people, so you can go there to eat and pay for your meal. Ask about a job at Greenleaf Market, The Paper Crane, Dottie's Mart or Spare Time Lanes, then work up to five shifts a week, one a day: stock shelves, mop up, check customers out and, at the bookstore, help them find books. Bigger homes and furniture only need money.
+**Hard mode:** choose "Start on hard mode" under New game. The diner is not yours yet: you begin in the studio with $60 and rent to pay. You are paid and the rent is due once a week: five shifts make $300, and the studio is $100. The diner runs itself for other people, so you can go there to eat and pay for your meal. Ask about a job at Greenleaf Market, The Paper Crane, Dottie's Mart or Spare Time Lanes, then work up to five shifts a week, one a day: stock shelves, mop up, check customers out and, at the bookstore, help them find books. Bigger homes and furniture only need money.
 
 **Delivery orders:** hire a delivery driver (with a cook in the kitchen) and the phone starts ringing while the diner is open. A cashier answers it and works the till. With no cashier, answer it at the till yourself. The kitchen packs the order, the driver takes it out, and you are paid when it arrives.
 
@@ -134,6 +136,7 @@ The start screen has Continue game, Load game, New diner, Options, Quit game, an
 - `js/bowl.js`, `js/bowllooks.js`: the bowling alley and arcade: how balls roll and pins fall, and the room
 - `js/alley.js`, `js/alleylooks.js`, `js/alleyscreen.js`: the bowling game, the people on the lanes and the alley as your own business: the rules, how it looks and the screens
 - `js/cookshop.js`, `js/cookshoplooks.js`: the kitchen shop, and what you bought there at home and in the diner
+- `js/start.js`: the money and the business you begin with, and buying the diner. `js/dinerlooks.js`: the inside of the diner, richer, and the screen where you buy it
 - `js/jobs.js`, `js/jobslooks.js`: hard mode and its jobs
 - `js/fullmenu.js`: the whole menu from the start
 - `js/delivery.js`: delivery orders, the cashier and the driver

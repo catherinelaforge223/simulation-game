@@ -3,7 +3,7 @@
 (function (root) {
 'use strict';
 const G = root.G, { ALLEY, LANES, FOUL, SHOEDESK, BALLRACKS, BALLRACKZ, BOWL, clamp, wrap } = G, { roll, score, turn, BALLS, HERTZ, SPOT } = BOWL, P = G.Sim.prototype, hyp = Math.hypot, rnd = Math.random, own = (T, k) => Object.prototype.hasOwnProperty.call(T, k), ALL = () => Array(10).fill(true);
-const COST = 25000; // what the alley costs
+const COST = 35000; // what the alley costs
 const OPENS = 600, SHUTS = 1440, PRICE = 8, TOP = 20, SWEEP = 2.6, STUCK = 3; // 10:00 to midnight, the usual price of a game, the highest one, seconds the machine needs, how often you pull at a stuck pin
 const STAFF = { clerk: { name: 'Desk clerk', wage: 60, text: 'Checks guests in, so the alley also earns money while you are away.' }, tech: { name: 'Mechanic', wage: 50, text: 'Frees stuck pins and oils the lanes.' }, cook: { name: 'Snack cook', wage: 45, text: 'Sells food to people while they bowl.' } };
 const UPS = { lane4: { name: 'Reopen lane 4', cost: 2500, text: 'Room for one more group.' }, lane5: { name: 'Reopen lane 5', cost: 3500, need: 'lane4', text: 'And one more.' }, balls: { name: 'New bowling balls', cost: 900, text: 'Guests enjoy their game more.' }, seats: { name: 'Soft seats', cost: 1400, text: 'Guests enjoy waiting for their turn.' }, grill: { name: 'A bigger grill', cost: 1800, text: 'With a snack cook: guests spend more on food.' }, games: { name: 'New arcade games', cost: 1600, text: 'Guests spend twice as much at the machines.' } };

@@ -3,7 +3,7 @@
 (function (root) {
 'use strict';
 const G = root.G, { BOOKS, SOLID, clamp, wrap } = G, P = G.Sim.prototype, hyp = Math.hypot, rnd = Math.random, own = (T, k) => Object.prototype.hasOwnProperty.call(T, k), pick = L => L[Math.floor(rnd() * L.length)], PI = Math.PI;
-const COST = 30000; // what the store costs
+const COST = 35000; // what the store costs
 const OPENS = 540, SHUTS = 1200, BOX = 12, ROOM = 24, MORE = 40, VAN = 25, MOSTBOX = 24, HANDFUL = 3; // 9:00 to 20:00, books in a box, on a shelf, on a bigger one, minutes until the van comes, boxes that fit in the corner, books you put away at once
 /* price: what people think is right. row: the aisle you stand in, spot: where people look at the shelf, face: which way */
 const GENRE = {

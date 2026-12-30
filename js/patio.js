@@ -90,7 +90,7 @@ const dinerThings = P.dinerThings; P.dinerThings = function (put, box, plate) {
   put('patio', w + SIGN.x, SIGN.z, 1.1, this.cold ? 'Too cold to sit outside. The patio opens again in spring' : this.patioOn ? 'Close the patio' : 'Open the patio', this.cold ? null : () => { S.patio = !this.patioOn; this.fx('sign', w + SIGN.x, SIGN.z); this.say(S.patio ? 'The patio is open. Dogs are welcome.' : 'The patio is closed. Guests out there can finish.'); this.save(); }, null, { r: 2 });
   if (!box && !plate) put('bowls', w + BOWLS.x, BOWLS.z, .5, n > 95 ? 'The dog bowls are full of fresh water' : 'Fill the dog bowls (' + n + '% left)', n > 95 ? null : () => { this.bowlsFill(); this.say('Fresh water for the dogs.'); this.save(); }, null, { r: 2.2 });
   for (const d of this.pups) if (hyp(d.x - this.p.x, d.z - this.p.z) < 3) put('pup' + d.i, d.x, d.z, .45, 'Pet ' + d.name + ' the ' + (A[d.breed] || d.breed), () => this.petPup(d), null, { r: 2 });
-  if (this.has('host') && !S.hard && this.canDine()) for (const i of this.mySpots()) if (SEATS[i].out) put('sit' + i, SEATS[i].x, SEATS[i].z, .7, 'Sit down as a guest', () => this.takeSeat(i), null, { r: 1.7 }); // out here you pick your own table
+  if (this.has('host') && !S.theirs && this.canDine()) for (const i of this.mySpots()) if (SEATS[i].out) put('sit' + i, SEATS[i].x, SEATS[i].z, .7, 'Sit down as a guest', () => this.takeSeat(i), null, { r: 1.7 }); // out here you pick your own table
 };
 P.petPup = function (d) { d.pet = 2.6; this.fx('woof', d.x, d.z, { small: small(d) }); if (!d.loved) { d.loved = 1; this.say(d.name + ' likes you.'); } };
 

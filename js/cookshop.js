@@ -26,9 +26,9 @@ const FORDINER = k => KIT[k].cat === 'diner' || KIT[k].cat === 'tool', LESS = 10
 G.TESTCASH = Math.ceil((G.TESTCASH + 2 * Object.values(KIT).reduce((a, o) => a + o.price, 0)) / 1e4) * 1e4;
 
 Object.defineProperty(P, 'kit', { get() { return this.s.kit || (this.s.kit = []); } });
-P.hasKit = function (k) { return this.kit.includes(k) && !(this.s.hard && FORDINER(k)); };
+P.hasKit = function (k) { return this.kit.includes(k) && !(this.s.theirs && FORDINER(k)); };
 P.noKit = function (k) { // why you can't buy it, or null
-  if (!own(KIT, k)) return 'There is no such thing'; const I = KIT[k], S = this.s; if (this.kit.includes(k)) return 'You have that one already'; if (S.hard && FORDINER(k)) return 'The diner is not yours'; if (I.need && !this.has(I.need)) return 'You need an oven in the diner first'; return S.cash < I.price ? 'You need $' + Math.ceil(I.price - S.cash) + ' more' : null;
+  if (!own(KIT, k)) return 'There is no such thing'; const I = KIT[k], S = this.s; if (this.kit.includes(k)) return 'You have that one already'; if (S.theirs && FORDINER(k)) return 'The diner is not yours'; if (I.need && !this.has(I.need)) return 'You need an oven in the diner first'; return S.cash < I.price ? 'You need $' + Math.ceil(I.price - S.cash) + ' more' : null;
 };
 P.buyKit = function (k) {
   const no = this.noKit(k); if (no) return no; const I = KIT[k], S = this.s; S.cash -= I.price; S.log.other += I.price; this.kit.push(k); this.homeWalls(); this.fx('cash', this.p.x, this.p.z, { n: -I.price });

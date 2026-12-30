@@ -3,7 +3,7 @@
 (function (root) {
 'use strict';
 const G = root.G, { ITEMS, SHELVES, SELF, SOLID, PACE, clamp, wrap } = G, P = G.Sim.prototype, hyp = Math.hypot, rnd = Math.random, own = (T, k) => Object.prototype.hasOwnProperty.call(T, k), low = id => ITEMS[id].name.toLowerCase();
-const COST = 40000, OPENS = 420, SHUTS = 1320, BOX = 12, ROOM = 24, MORE = 40, VAN = 25, FAST = 8, MOSTBOX = 40, HANDFUL = 4, PATIENCE = 90; // 7:00 to 22:00, packs in a box, on a shelf, on a deeper one, minutes until the truck comes
+const COST = 35000, OPENS = 420, SHUTS = 1320, BOX = 12, ROOM = 24, MORE = 40, VAN = 25, FAST = 8, MOSTBOX = 40, HANDFUL = 4, PATIENCE = 90; // 7:00 to 22:00, packs in a box, on a shelf, on a deeper one, minutes until the truck comes
 const GOODS = SHELVES.map(q => q.id), WHOLE = Object.fromEntries(GOODS.map(k => [k, Math.max(1, Math.round(ITEMS[k].price * .66 * BOX))])), PALLET = { x: 91.6, z: 43.95 };
 SOLID.push({ kind: 'bay', x0: PALLET.x - .72, x1: PALLET.x + .72, z0: PALLET.z - .5, z1: PALLET.z + .5, h: .6 });
 const STAFF = { till: { name: 'Cashier', wage: 75, text: 'Works the till, so the market also earns money while you are away.' }, stock: { name: 'Stock clerk', wage: 70, text: 'Orders what runs low and fills the shelves.' }, clean: { name: 'Cleaner', wage: 45, text: 'Mops up what people spill, so nobody slips and nobody grumbles.' } };

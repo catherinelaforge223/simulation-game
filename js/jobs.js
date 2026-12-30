@@ -18,7 +18,7 @@ const JOB = {
 for (const k in JOB) JOB[k].id = k;
 const order = () => [0, 1, 2].sort(() => rnd() - .5); // the answers come in any order
 
-G.hardState = name => Object.assign(G.newState(name), { hard: 1, cash: 60, hints: 99, work: { job: {}, day: 0, owed: 0, n: 0 }, ups: STAFF.slice() });
+G.hardState = name => Object.assign(G.newState(name), { hard: 1, theirs: 1, cash: 60, hints: 99, work: { job: {}, day: 0, owed: 0, n: 0 }, ups: STAFF.slice() });
 const STAFF = ['cook', 'waiter']; // in hard mode the diner is somebody else's, and these two run it
 const work = S => S.work || (S.work = { job: {}, day: 0, owed: 0, n: 0 });
 P.jobOf = function (k) { const W = work(this.s).job; return W[k] || (W[k] = { hired: 0, tried: 0, shifts: 0 }); };
@@ -67,34 +67,34 @@ const things = P.things; P.things = function () {
 };
 const step = P.step; P.step = function (dt, inp) { step.call(this, dt, inp); const Q = this.shift; if (!Q) return; const out = this.p.in || this.where !== JOB[Q.k].where; Q.away = out ? (Q.away || 0) + dt : 0; if (Q.away > 4) this.endShift(); };
 const sleep = P.sleep; P.sleep = function (...a) {
-  if (!this.s.hard) return sleep.apply(this, a); if (this.shift) this.endShift(); const day = this.s.day, open = this.s.open, n = this.ev.length; this.s.open = false; const r = sleep.apply(this, a), S = this.s; if (S.day === day) { S.open = open; return r; }
-  const e = this.ev.slice(n).find(e => e.k === 'night'); if (!e) return r; const q = e.sum, W = work(S), due = day % 7 === 0, rent = due ? WEEKRENT[S.home] : 0, pay = due ? W.owed : 0; S.cash += q.rent + q.wages + q.upkeep - rent + pay; if (due) { W.owed = 0; W.n = 0; }
-  Object.assign(q, { hard: 1, rent, pay, wages: 0, upkeep: 0, tips: 0, food: 0, served: 0, lost: 0, cash: S.cash, net: pay - rent - q.other + (q.alley || 0) + (q.crane || 0) + (q.crust || 0) + (q.grocer || 0), left: 7 - day % 7, owed: W.owed, gift: q.gift }); const h = S.history[S.history.length - 1]; if (h) h.net = q.net; this.save(); return r;
+  if (!this.s.hard && !this.s.theirs) return sleep.apply(this, a); const theirs = this.s.theirs; if (this.shift) this.endShift(); const day = this.s.day, open = this.s.open, n = this.ev.length; this.s.open = false; const r = sleep.apply(this, a), S = this.s; if (S.day === day) { S.open = open; return r; }
+  const e = this.ev.slice(n).find(e => e.k === 'night'); if (!e) return r; const q = e.sum, W = work(S), due = day % 7 === 0, rent = !S.hard ? q.rent : due ? WEEKRENT[S.home] : 0, pay = due ? W.owed : 0, back = theirs ? q.wages + q.upkeep : 0; S.cash += q.rent + back - rent + pay; q.net += q.rent + back - rent + pay; if (due) { W.owed = 0; W.n = 0; }
+  Object.assign(q, { rent, cash: S.cash }); if (S.hard) Object.assign(q, { hard: 1, pay, left: 7 - day % 7, owed: W.owed }); if (theirs) Object.assign(q, { theirs: 1, wages: 0, upkeep: 0, in: 0, tips: 0, served: 0, lost: 0 }); const h = S.history[S.history.length - 1]; if (h) h.net = q.net; this.save(); return r;
 };
 /* the diner: cooks and serves other people by itself. You go there to eat, and you pay for it */
 const manage = P.manage; P.manage = function () {
-  const S = this.s; if (!S.hard) return manage.call(this); for (const d of S.menu) for (const k in G.DISH[d].use) S.stock[k] = 60; const open = S.min >= 420 && S.min < 1260; if (open && !S.open) this.next = Math.min(this.next, 3); S.open = open; this.count();
+  const S = this.s; if (!S.theirs) return manage.call(this); for (const d of S.menu) for (const k in G.DISH[d].use) S.stock[k] = 60; const open = S.min >= 420 && S.min < 1260; if (open && !S.open) this.next = Math.min(this.next, 3); S.open = open; this.count();
 };
-const arrive = P.arrive; P.arrive = function (n) { if (!this.s.hard || this.dirty[0]) return arrive.call(this, n); this.dirty[0] = 1; try { return arrive.call(this, n); } finally { delete this.dirty[0]; } }; // the first stool is kept for you
+const arrive = P.arrive; P.arrive = function (n) { if (!this.s.theirs || this.dirty[0]) return arrive.call(this, n); this.dirty[0] = 1; try { return arrive.call(this, n); } finally { delete this.dirty[0]; } }; // the first stool is kept for you
 const payup = P.payup; P.payup = function (g) { // other people's money goes in somebody else's till
-  const S = this.s; if (!S.hard) return payup.call(this, g); const cash = S.cash, log = { ...S.log, stars: S.log.stars.slice() }, served = S.served, n = this.ev.length; payup.call(this, g); S.cash = cash; S.log = log; S.served = served; this.ev = this.ev.filter((e, i) => i < n || !(e.k === 'fx' && e.fx === 'cash') && e.k !== 'say');
+  const S = this.s; if (!S.theirs) return payup.call(this, g); const cash = S.cash, log = { ...S.log, stars: S.log.stars.slice() }, served = S.served, n = this.ev.length; payup.call(this, g); S.cash = cash; S.log = log; S.served = served; this.ev = this.ev.filter((e, i) => i < n || !(e.k === 'fx' && e.fx === 'cash') && e.k !== 'say');
 };
 P.mealCost = function (L) { return L.reduce((a, d) => a + this.ask(d), 0); };
-const myPick = P.myPick; P.myPick = function (d) { const g = this.mine; if (this.s.hard && g && !g.pick.includes(d) && this.s.menu.includes(d)) { const c = this.mealCost([...g.pick, d]); if (c > this.s.cash) return 'You need $' + Math.ceil(c - this.s.cash) + ' more'; } return myPick.call(this, d); };
+const myPick = P.myPick; P.myPick = function (d) { const g = this.mine; if (this.s.theirs && g && !g.pick.includes(d) && this.s.menu.includes(d)) { const c = this.mealCost([...g.pick, d]); if (c > this.s.cash) return 'You need $' + Math.ceil(c - this.s.cash) + ' more'; } return myPick.call(this, d); };
 const takeOrder = P.order; P.order = function (g) {
-  const S = this.s; if (!S.hard || !g.you) return takeOrder.call(this, g); if (this.mealCost(g.pick) > S.cash) { this.say('You cannot pay for all that any more. Choose again.'); g.pick = []; g.state = 'sit'; return; }
+  const S = this.s; if (!S.theirs || !g.you) return takeOrder.call(this, g); if (this.mealCost(g.pick) > S.cash) { this.say('You cannot pay for all that any more. Choose again.'); g.pick = []; g.state = 'sit'; return; }
   takeOrder.call(this, g); const c = this.mealCost((g.items || []).map(o => o.dish)); if (!c) return; S.cash -= c; S.log.other += c; this.fx('cash', g.x, g.z, { n: -c }); this.say('You paid $' + c + '.'); this.save();
 };
-const bite = P.bite; P.bite = function () { const n = this.ev.length; bite.call(this); if (this.s.hard) for (const e of this.ev.slice(n)) if (e.k === 'say') e.t = e.t.replace(', and it was on the house', '').replace(' It was on the house.', '').replace('Your staff are proud of it. ', 'You feel as good as before. '); };
-const dinerThings = P.dinerThings; P.dinerThings = function (put, box, plate) { if (!this.s.hard) return dinerThings.call(this, put, box, plate); dinerThings.call(this, (id, ...a) => { if (/^(myseat|table|sit\d)/.test(id)) put(id, ...a); }, box, plate); };
-const why = P.why; P.why = function (kind, id) { const S = this.s; if (!S.hard || kind !== 'home' && kind !== 'furn') return why.call(this, kind, id); const t = S.test; S.test = true; try { return why.call(this, kind, id); } finally { S.test = t; } }; // no stars or guests to earn: money is enough
+const bite = P.bite; P.bite = function () { const n = this.ev.length; bite.call(this); if (this.s.theirs) for (const e of this.ev.slice(n)) if (e.k === 'say') e.t = e.t.replace(', and it was on the house', '').replace(' It was on the house.', '').replace('Your staff are proud of it. ', 'You feel as good as before. '); };
+const dinerThings = P.dinerThings; P.dinerThings = function (put, box, plate) { if (!this.s.theirs) return dinerThings.call(this, put, box, plate); dinerThings.call(this, (id, ...a) => { if (/^(myseat|table|sit\d)/.test(id)) put(id, ...a); }, box, plate); };
+const why = P.why; P.why = function (kind, id) { const S = this.s; if (!S.hard && !S.theirs && !(S.start && S.start !== 'diner') || kind !== 'home' && kind !== 'furn') return why.call(this, kind, id); const t = S.test; S.test = true; try { return why.call(this, kind, id); } finally { S.test = t; } }; // no stars or guests to earn: money is enough
 const load = G.load; G.load = t => {
-  const n = load(t); if (!n) return n; delete n.hard; delete n.work; let o; try { o = JSON.parse(t); } catch (e) { return n; } if (!o.hard) return n;
+  const n = load(t); if (!n) return n; delete n.hard; delete n.work; delete n.theirs; let o; try { o = JSON.parse(t); } catch (e) { return n; } if (o.theirs === 1 || o.hard && o.theirs !== 0) Object.assign(n, { theirs: 1, hints: 99, open: false, clocked: false, auto: true, ups: [...new Set([...n.ups, ...STAFF])] }); if (!o.hard) return n; if (!n.theirs) n.theirs = 0;
   const num = v => Number.isInteger(v) && v >= 0 && v < 1e6 ? v : 0, W = o.work && typeof o.work === 'object' ? o.work : {}, J = W.job && typeof W.job === 'object' ? W.job : {};
-  Object.assign(n, { hard: 1, hints: 99, open: false, clocked: false, work: { job: {}, day: num(W.day), owed: num(W.owed), n: num(W.n) }, auto: true, ups: [...new Set([...n.ups, ...STAFF])] }); for (const k in JOB) if (J[k] && typeof J[k] === 'object') n.work.job[k] = { hired: J[k].hired ? 1 : 0, tried: num(J[k].tried), shifts: num(J[k].shifts) }; return n;
+  Object.assign(n, { hard: 1, work: { job: {}, day: num(W.day), owed: num(W.owed), n: num(W.n) } }); for (const k in JOB) if (J[k] && typeof J[k] === 'object') n.work.job[k] = { hired: J[k].hired ? 1 : 0, tried: num(J[k].tried), shifts: num(J[k].shifts) }; return n;
 };
-const ringPhone = P.ringPhone; P.ringPhone = function () { if (!this.s.hard) return ringPhone.call(this); }; // phone orders are the owner's business
-const say = P.say; P.say = function (t, ...a) { if (this.s.hard && /noon rush|Lunch guests|Dinner time/.test(t)) return; return say.call(this, this.s.hard ? t.replace(/your diner/g, 'the diner') : t, ...a); };
+const ringPhone = P.ringPhone; P.ringPhone = function () { if (!this.s.theirs) return ringPhone.call(this); }; // phone orders are the owner's business
+const say = P.say; P.say = function (t, ...a) { if (this.s.theirs && /noon rush|Lunch guests|Dinner time/.test(t)) return; return say.call(this, this.s.theirs ? t.replace(/your diner/g, 'the diner') : t, ...a); };
 Object.assign(G, { JOB, JOBTASKS: TASKS, WEEKRENT });
 if (typeof module !== 'undefined') module.exports = G;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -3,7 +3,7 @@
 (function (root) {
 'use strict';
 const G = root.G, { BAKERY, SOLID, STANDS, ITEMS, clamp, wrap, inside } = G, P = G.Sim.prototype, hyp = Math.hypot, rnd = Math.random, PI = Math.PI, own = (T, k) => Object.prototype.hasOwnProperty.call(T, k), pick = L => L[Math.floor(rnd() * L.length)];
-const COST = 30000, OPENS = 420, SHUTS = 1140, VAN = 25, FULL = 24, MOREFULL = 40, MOSTBOX = 20, SHARE = .5; // 7:00 to 19:00, minutes until the van comes, pieces of one kind in the case, what Rosa pays you
+const COST = 35000, OPENS = 420, SHUTS = 1140, VAN = 25, FULL = 24, MOREFULL = 40, MOSTBOX = 20, SHARE = .5; // 7:00 to 19:00, minutes until the van comes, pieces of one kind in the case, what Rosa pays you
 
 /* ---------- the room. The window on the street stays, beside it is a door now ---------- */
 const DOORX = 146.3, HATCH = 145.2, BAKE = { ...BAKERY, door: { x: DOORX, z: BAKERY.z0 }, hatch: HATCH, till: { x: 148.1, z: 18.05 }, bowl: { x: 138.45, z: 17.65 }, book: { x: 138.4, z: 15.7 }, bench: { x: 141.7, z: 18.7 }, proof: { x: 140, z: 22 }, table: { x: 144.2, z: 22.05 }, oven: { x: 149.1, z: 21.6 }, box: { x: 142.1, z: 22 }, shelf: { x: 150.2, z: 20 } };
