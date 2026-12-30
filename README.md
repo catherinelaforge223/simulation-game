@@ -113,6 +113,7 @@ The start screen has Continue game, Load game, New diner, Options, Quit game, an
 - `js/marketout.js`: the supermarket from the outside
 - `js/shelterout.js`: the animal shelter from the outside
 - `js/mainstreet.js`: the shops on Main Street from the outside
+- `js/gasout.js`: the gas station from the outside
 - `js/court.js`: the apartment building you live in, from the outside
 - `js/strings.js`: where the strings of lights hang over the streets, without graphics
 - `js/yards.js`: gardens, the gas station forecourt and the dogs

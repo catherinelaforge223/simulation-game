@@ -8,8 +8,7 @@ function room(W) {
   // outside
   b.kind(K.wall).slab(x0, z0, x1, z0 + .28, 0, H, CREAM); b.slab(x0, z0, x0 + .28, z1, 0, H, CREAM); b.slab(x1 - .28, z0, x1, z1, 0, H, CREAM);
   for (const [a, e] of [[x0 + .28, D - .86], [D + .86, x1 - .28]]) { b.slab(a, z1 - .28, e, z1, 0, .6, TEAL); for (let i = 0; i <= 5; i++) b.kind(0).box(a + (e - a) * i / 5, 1.75, z1 - .14, .09, 2.3, .14, CREAM); gl.slab(a, z1 - .15, e, z1 - .12, .6, 2.9, '#fff'); b.kind(K.wall); }
-  b.slab(x0 + .28, z1 - .28, x1 - .28, z1, 2.9, H, CREAM); b.kind(0).slab(x0 - .25, z0 - .25, x1 + .25, z1 + .25, H - .75, H + .1, RED); b.slab(x0 - .27, z0 - .27, x1 + .27, z1 + .27, H - .86, H - .75, TEAL); b.kind(K.road).slab(x0, z0, x1, z1, H + .1, H + .16, '#7d7a73'); b.kind(K.metal).box(x0 + 4, H + .6, z0 + 2.5, 1.8, 1, 1.4, '#a9adaa');
-  const s = sign("DOTTIE'S MART", 6, .66, { bg: RED, fg: '#fff6e0' }); s.position.set(mid, H - .34, z1 + .28); g.add(s);
+  b.slab(x0 + .28, z1 - .28, x1 - .28, z1, 2.9, H, CREAM); // the roof, the name and all that is outside: gasout.js
   // floor, walls, lights
   b.kind(K.stone).slab(x0 + .28, Z, X, z1 - .28, -.02, .03, '#dcd7c8'); for (let x = x0 + 1; x < X; x += 1) b.kind(0).slab(x, Z, x + .012, z1 - .3, .03, .0315, '#b4ae9e'); b.kind(K.panel).slab(x0 + .28, Z, X, z1 - .28, H - .95, H - .9, '#f2f1ea'); b.kind(K.bulb); for (const x of [165, 171, 177]) b.box(x, H - .97, 41.2, 1.8, .04, .4, '#fffbe8');
   for (const x of [166, 176]) { const l = new T3.PointLight('#f4f6ff', 15, 16, 1.5); l.position.set(x, 2.8, 41.5); g.add(l); }
