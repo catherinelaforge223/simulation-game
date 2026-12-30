@@ -115,5 +115,6 @@ function roadside(b, g) {
 }
 let oval, tri; const HALF2 = () => oval || (oval = new T3.CylinderGeometry(1, 1, 1, 48)), TRI = () => tri || (tri = (() => { const s = new T3.Shape(); s.moveTo(-1.1, .45); s.lineTo(1.1, .45); s.lineTo(0, -1); const g = new T3.ExtrudeGeometry(s, { depth: 1, bevelEnabled: false }); g.translate(0, 0, -.5); g.rotateY(PI / 2); return g; })());
 
+Object.assign(G.kit, { plate, tube, picture, words, letters, script, board, rocks, ring }); // eastout.js too
 const decor = P.decor; P.decor = function () { decor.call(this); const g = this.gasOut = new T3.Group(), b = new Batch(); b.auto = null; roof(b, g); pumps(b, g); shop(b, g); roadside(b, g); for (const m of b.split(40, 120)) g.add(m); this.out.add(g); };
 })();

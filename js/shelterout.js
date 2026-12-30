@@ -92,5 +92,6 @@ function build(g) {
     for (const s of [-1, 1]) { const m = picture(1.8, 2.2, 520, .5, (q, w, h) => { q.fillStyle = PLUM; q.beginPath(); q.moveTo(0, h); q.lineTo(0, h * .34); q.lineTo(w / 2, 0); q.lineTo(w, h * .34); q.lineTo(w, h); q.fill(); dog(q, w * .34, h * .47, h * .15); cat(q, w * .67, h * .49, h * .14, '#e2904a', '#b9642a'); bone(q, w / 2, h * .79, w * .92, h * .24, '#fdf6e6'); write(q, 'HAPPY TAILS', w / 2, h * .795, h * .09, PLUM, w * .7); }); m.position.set(x + s * .137, 3.58, z); m.rotation.y = s * PI / 2; g.add(m); const n = board('ADOPT A FRIEND', 1.42, .32, { bg: CREAM, fg: DEEP, font: '800 {}px "Trebuchet MS", sans-serif' }, .4); n.position.set(x + s * .104, 2.12, z); n.rotation.y = s * PI / 2; g.add(n); } }
   g.add(p.mesh(PLASTIC)); for (const m of b.split(40, 120)) g.add(m);
 }
+G.kit.PETS = { dog, cat }; // eastout.js too
 const decor = P.decor; P.decor = function () { decor.call(this); const g = this.pawsOut = new T3.Group(); build(g); this.out.add(g); };
 })();
