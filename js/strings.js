@@ -1,0 +1,14 @@
+/* Where the strings of lights hang: slim posts along the kerbs, one side after the other, with a string from each post to the next across the road.
+   The rules only (the posts are solid), so it also runs in Node. city.js draws them. */
+(function (root) {
+'use strict';
+const G = root.G, { SOLID, VR, HR, STREETS } = G, KERB = 7.25, MASTS = [], STRINGS = [];
+const DOORS = [[-80, 62], [-80, -7], [-80, 7], [80, 62]], free = (x, z) => !DOORS.some(d => Math.abs(x - d[0]) < 5 && Math.abs(z - d[1]) < 3) && !SOLID.some(s => { const m = s.kind === 'tree' ? Math.min(2.6, (s.r || 1.6) * .95) : s.k === 'pole' || s.kind === 'lamp' ? 1 : .45; return x > s.x0 - m && x < s.x1 + m && z > s.z0 - m && z < s.z1 + m; }) && !(G.GATES || []).some(q => x > q.box[0] - .8 && x < q.box[2] + .8 && z > q.box[1] - .8 && z < q.box[3] + .8);
+const street = (from, to, at) => { // from one crossing to the next. A post that finds no room moves along the kerb a little
+  const a = from + 15, L = to - 15 - a, n = Math.max(1, Math.round(L / 11.5)); let last = -1;
+  for (let k = 0; k <= n; k++) { const u = a + L * k / n, s = k % 2 ? 1 : -1; let p = null; for (let d = 0; d <= 5.2 && !p; d += .4) for (const e of d ? [d, -d] : [0]) { const q = at(u + e, s * KERB); if (free(...q)) { p = q; break; } } if (!p) { last = -1; continue; } const i = MASTS.push(p) - 1; if (last >= 0) STRINGS.push([last, i]); last = i; }
+};
+VR.forEach((x, i) => HR.forEach((z, j) => { if (i + 1 < VR.length && STREETS.link(i, j, 0)) street(x, VR[i + 1], (u, v) => [u, z + v]); if (j + 1 < HR.length && STREETS.link(i, j, 1)) street(z, HR[j + 1], (u, v) => [x + v, u]); }));
+for (const [x, z] of MASTS) SOLID.push({ kind: 'prop', k: 'mast', x0: x - .08, x1: x + .08, z0: z - .08, z1: z + .08, h: 6.4, r: 0 });
+Object.assign(G, { MASTS, STRINGS });
+})(typeof window === 'undefined' ? global : window);
