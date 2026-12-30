@@ -69,7 +69,7 @@ const step = P.step; P.step = function (dt, inp) { step.call(this, dt, inp); con
 const sleep = P.sleep; P.sleep = function (...a) {
   if (!this.s.hard) return sleep.apply(this, a); if (this.shift) this.endShift(); const day = this.s.day, open = this.s.open, n = this.ev.length; this.s.open = false; const r = sleep.apply(this, a), S = this.s; if (S.day === day) { S.open = open; return r; }
   const e = this.ev.slice(n).find(e => e.k === 'night'); if (!e) return r; const q = e.sum, W = work(S), due = day % 7 === 0, rent = due ? WEEKRENT[S.home] : 0, pay = due ? W.owed : 0; S.cash += q.rent + q.wages + q.upkeep - rent + pay; if (due) { W.owed = 0; W.n = 0; }
-  Object.assign(q, { hard: 1, rent, pay, wages: 0, upkeep: 0, tips: 0, food: 0, served: 0, lost: 0, cash: S.cash, net: pay - rent - q.other + (q.alley || 0), left: 7 - day % 7, owed: W.owed, gift: q.gift }); const h = S.history[S.history.length - 1]; if (h) h.net = q.net; this.save(); return r;
+  Object.assign(q, { hard: 1, rent, pay, wages: 0, upkeep: 0, tips: 0, food: 0, served: 0, lost: 0, cash: S.cash, net: pay - rent - q.other + (q.alley || 0) + (q.crane || 0), left: 7 - day % 7, owed: W.owed, gift: q.gift }); const h = S.history[S.history.length - 1]; if (h) h.net = q.net; this.save(); return r;
 };
 /* the diner: cooks and serves other people by itself. You go there to eat, and you pay for it */
 const manage = P.manage; P.manage = function () {

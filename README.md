@@ -62,7 +62,7 @@ The start screen has Continue game, Load game, New diner, Options, Quit game, an
 
 **Petal & Stem and Mud & Fire** are the flower shop and the pottery, next to the farm stand. Buy a vase in any color and pattern, or sit down at the wheel and shape your own. Pots stand on the shelf or the window sill at home. Flowers go in them, make your home nicer until they droop, and cost less in their season.
 
-**The Paper Crane** is the bookstore with a cafe, on the corner by the train. Take books off the shelves, pay for them, and read them in the cafe or at home, where they stand on the shelf. Order at the bar, pick it up, sit down and enjoy it: a drink or a cake helps you for the rest of the day.
+**The Paper Crane** is the bookstore with a cafe, on the corner by the train. Take books off the shelves, pay for them, and read them in the cafe or at home, where they stand on the shelf. Order at the bar, pick it up, sit down and enjoy it: a drink or a cake helps you for the rest of the day. You can also buy the store (**Q** at the counter) and run it: order boxes of books, carry them to the right shelf, set the prices, help people who cannot decide, work the till, and hire people who do all that.
 
 **Second Chances** is the thrift store next door to the Paper Crane. It has the same sections as the clothing store, all secondhand things you cannot get anywhere else, and one rare find in each, different every week. Try things on in its fitting room.
 
@@ -98,6 +98,7 @@ The start screen has Continue game, Load game, New diner, Options, Quit game, an
 - `js/trade.js`: the bakery, the farm stand, the farmers market and the phone orders, without graphics. `js/places.js`: how they look
 - `js/shops.js`: the pet day care, the flower shop and the pottery, without graphics. `js/shoplooks.js`: how they look. `js/pots.js`: pots and flowers. `js/potscreen.js`: their screens, with the potter's wheel
 - `js/books.js`: the bookstore and its cafe, without graphics. `js/booklooks.js`: how they look. `js/bookscreen.js`: their screens
+- `js/bookshop.js`, `js/bookshoplooks.js`, `js/bookshopscreen.js`: the bookstore as a shop: the people in it, and running it when it is yours: the rules, how it looks and the screens
 - `js/ownplace.js`: the diner that runs itself, and you as a guest in it, without graphics. `js/ownscreen.js`: your menu card
 - `js/carparks.js`: the ways in and out of the car parks
 - `js/glass.js`: the view out of the window at home, and the mirrors
