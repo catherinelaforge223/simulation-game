@@ -28,6 +28,8 @@ const cell = k => [k % 4 * 256 + 2, (k >> 2) * 256 + 2, k % 4 * 256 + 254, (k >>
 const GLASS = new T3.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uN: SURF.u.night }, vertexShader: 'varying vec3 p,m;void main(){vec4 w=modelMatrix*vec4(position,1.);p=w.xyz;m=normal;gl_Position=projectionMatrix*viewMatrix*w;}',
   fragmentShader: 'uniform float uN;varying vec3 p,m;void main(){vec3 v=normalize(p-cameraPosition),n=normalize(m),r=reflect(v,n);float f=pow(1.-abs(dot(v,n)),2.5);vec3 c=mix(vec3(.72,.82,.9),vec3(.3,.52,.8),clamp(r.y*1.4,0.,1.));float s=smoothstep(.35,.5,fract((p.x+p.z)*.23+p.y*.31))*smoothstep(.75,.6,fract((p.x+p.z)*.23+p.y*.31));gl_FragColor=vec4(c*(1.-uN*.9),(.13+.09*s+.62*f)*(1.-uN*.6));\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' });
 
+Object.assign(G.kit, { paintRooms: paint, roomCell: cell, PANES: GLASS }); // Main Street has them too
+
 /* ---------- the building ---------- */
 let more = null;
 G.court = function (b, s) {
