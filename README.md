@@ -30,6 +30,8 @@ The start screen has Continue game, Load game, New diner, Options, Quit game, an
 
 **The computer** next to the office board orders groceries at the market's prices, for a $15 delivery fee per order. A courier brings them inside the kitchen door after about half an hour. What you put away goes back on the menu at once, even while the diner is open.
 
+**The patio** is beside the diner, with five tables under umbrellas and a door from the dining room, and it moves along when you build on. Guests may bring their dogs. They come out there while you or your staff can serve them, and leave the money on the table. Pet the dogs and keep their bowls full (by the little garden at the back) for better tips. The board at the gate closes the patio, and in winter it is closed.
+
 **Regulars:** eight people find your diner as it gets known, each with a name, a favorite dish, a favorite seat and a time of day. Serve what they like and chat once a day (Q). The better they know you, the more they tip. The office board has a page about them.
 
 **Breakfast, lunch and dinner:** guests want eggs and pancakes until 11:00, burgers and salads until 16:00, and steak, chicken and pizza after that. There is a rush at noon, and bigger parties at dinner. A dish at the right time of day gets a bigger tip.
@@ -107,6 +109,7 @@ The start screen has Continue game, Load game, New diner, Options, Quit game, an
 - `js/mycar.js`: all the cars. Yours is the full model (the estate with the van upgrade), the others share lighter ones
 - `js/town.js`, `js/city.js`: houses, streets, people and the big city around you
 - `js/dinerout.js`: the diner from the outside, in its three sizes
+- `js/patio.js`: the tables outside, the guests' dogs and their bowls, without graphics. `js/patiolooks.js`: how they look
 - `js/marketout.js`: the supermarket from the outside
 - `js/court.js`: the apartment building you live in, from the outside
 - `js/strings.js`: where the strings of lights hang over the streets, without graphics

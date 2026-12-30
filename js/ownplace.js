@@ -45,7 +45,7 @@ const sleep = P.sleep; P.sleep = function (out) { // the staff finish the evenin
 
 /* ---------- you as a guest. You are one of the guests, but nobody draws you and you do not pay ---------- */
 Object.defineProperty(P, 'mine', { get() { return this.guests.find(g => g.you) || null; } });
-P.canDine = function () { return this.runs && this.s.open && this.where === 'diner' && !this.p.in && !this.p.hands.length && !this.mine; };
+P.canDine = function () { return this.runs && this.s.open && (this.where === 'diner' || this.onPatio) && !this.p.in && !this.p.hands.length && !this.mine; };
 P.newMine = function (seat) { const p = this.p, id = this.id++, g = { id, pid: id, size: 1, first: true, you: 1, seat, x: p.x, z: p.z, h: p.yaw, far: -80, state: 'in', tone: 1, t: 0, walk: 0, path: [], pick: [], at: this.t }; this.guests.push(g); return g; };
 P.mySpots = function () { return this.spots([{ id: -1 }]); };
 P.askTable = function () { const L = this.mySpots(), b = L.filter(i => SEATS[i].t >= 0), i = b.length > 1 || !L.length ? b[0] : L[0]; if (i === undefined) return this.say('Every table is taken. Try again in a moment.'); const g = this.newMine(i); g.desk = 2; this.say('One moment, somebody will show you to your seat.'); };
@@ -77,7 +77,7 @@ const news = P.tradeNews; P.tradeNews = function () { const g = this.mine; if (g
 const step = P.step; P.step = function (dt, inp) {
   step.call(this, dt, inp); const p = this.p; if (this.runs) { this.porchT = this.s.porch.length ? (this.porchT || 0) + dt : 0; if ((this.manT = (this.manT || 0) + dt) > 2) { this.manT = 0; this.manage(); } }
   const g = this.mine; if (!g) { if (p.sit && p.sit.own) p.sit.own = 0; return; } if (g.desk === 3 && this.staff.every(w => w.k !== 'host')) g.desk = 0; if (g.path.length) { g.path = []; g.t = 0; } if (g.state === 'in') { g.x = p.x; g.z = p.z; }
-  const sit = p.sit && p.sit.own; g.away = sit ? 0 : (g.away || 0) + dt; if (!sit && (this.where !== 'diner' || p.in || g.state === 'sit' || g.state === 'wait' || g.away > 90)) this.leaveSeat();
+  const sit = p.sit && p.sit.own; g.away = sit ? 0 : (g.away || 0) + dt; if (!sit && (this.where !== 'diner' && !this.onPatio || p.in || g.state === 'sit' || g.state === 'wait' || g.away > 90)) this.leaveSeat();
 };
 
 /* ---------- where your groceries are. A tick on the list only stays while they are really somewhere, and what you carry is saved too ---------- */
