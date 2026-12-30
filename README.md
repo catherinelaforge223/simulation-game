@@ -116,6 +116,7 @@ The start screen has Continue game, Load game, New diner, Options, Quit game, an
 - `js/gasout.js`: the gas station from the outside
 - `js/eastout.js`: the bakery, the farm stand, the pet day care, the flower shop and the pottery from the outside
 - `js/styleout.js`: the clothing store from the outside
+- `js/salonout.js`: the hair salon from the outside
 - `js/court.js`: the apartment building you live in, from the outside
 - `js/strings.js`: where the strings of lights hang over the streets, without graphics
 - `js/yards.js`: gardens, the gas station forecourt and the dogs
