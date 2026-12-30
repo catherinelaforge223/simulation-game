@@ -1,7 +1,8 @@
 /* The car parks: every one has a way in and a way out, with a dropped kerb, arrows and signs. Where they are is in shops.js (GATES). */
 (function () {
 'use strict';
-const G = window.G, { sign } = G.kit, K = G.KIND, { GATES, PAWS, SALON } = G, P = G.World.prototype, PI = Math.PI, ASPH = '#707374', LINE = '#f0ede2', STONE = '#a8a294', WALK = '#c3bcae', CONC = '#aba598';
+const G = window.G, { sign } = G.kit, K = G.KIND, { GATES, PLACES, AREAS, PAWS, SALON } = G, P = G.World.prototype, PI = Math.PI, ASPH = '#707374', LINE = '#f0ede2', STONE = '#a8a294', WALK = '#c3bcae', CONC = '#aba598';
+const paved = G.paved; G.paved = (x, z) => paved(x, z) || AREAS.some(q => x > q[0] - .5 && x < q[2] + .5 && z > q[1] - .5 && z < q[3]);
 const F = '800 {}px sans-serif', GREEN = { bg: '#2f7a4a', fg: '#fff', edge: '#fff', font: F }, BLUE = { bg: '#2f62a8', fg: '#fff', edge: '#fff', font: F }, RED = { bg: '#c0322c', fg: '#fff', edge: '#fff', font: F };
 /* a way in or out. Here +z goes from the street into the car park, so who drives in keeps to -x */
 function gate(b, g, q) {
@@ -21,10 +22,17 @@ const city = P.city; P.city = function (b, g) {
   for (const [B, xs] of [[PAWS, [[-87.6, -81.6], [-78.4, -72.4]]], [SALON, [[-58.6, -52.7]]]]) { const D = B.door.x; b.kind(K.road).slab(B.x0, 9, B.x1, 14.9, -.03, .014, ASPH); b.kind(K.pave).slab(B.x0, 14.9, B.x1, B.z0, -.03, .03, '#c3bcae'); b.kind(K.stone).slab(B.x0, 14.84, B.x1, 14.98, -.03, .05, STONE); for (const [p, q] of xs) { b.kind(K.paint).box((p + q) / 2, .021, 12.4, q - p, .01, .12, LINE); for (const x of [p, q]) bay(x, 13.6, 2.4); } if (B === PAWS) for (let z = 9.7; z < 14.8; z += 1.05) b.kind(K.paint).box(D, .019, z, 2.1, .01, .55, LINE);
     b.kind(K.leaf); for (const x of [B.x0, B.x1]) for (let z = 9.9; z < 14; z += 1.1) if (x !== SALON.x0) b.ball(x + (x === B.x0 ? -.45 : .45), .3, z, .5, '#5c8f46', .42); post((GATES.find(q => q.n === (B === PAWS ? 'shelter' : 'salon') && q.t === 'in').u + D) / 2, 9.3, ['P', B === PAWS ? 'HAPPY TAILS' : 'SHEAR JOY'], 1.15, .8, BLUE); }
   // the big ones reached over the pavement: lay the pavement through again
-  for (const [x0, x1, z0, z1] of [[-69.5, -49.05, -9.4, -7.1], [64, 96, 60.6, 62.9], [-92, -66, 60.6, 62.9], [130.5, 149.5, 60.6, 62.9]]) b.kind(K.pave).slab(x0, z0, x1, z1, -.03, .017, WALK);
+  for (const [x0, x1, z0, z1] of [[-69.5, -49.05, -9.4, -7.1], [49.05, 96, 60.6, 62.9], [-92, -49.05, 60.6, 62.9], [130.5, 149.5, 60.6, 62.9]]) b.kind(K.pave).slab(x0, z0, x1, z1, -.03, .017, WALK);
   b.kind(K.road).slab(-49.1, -16.4, -46.7, -10.8, -.03, .017, ASPH);
-  for (const x of [-84.5, -81.3, -78.1, -74.9]) bay(x, 56.3, 3.4);
-  edge(b, 'diner', -9.4, -1, -69.5, -49.05); edge(b, 'shelter', 9, 1, PAWS.x0, PAWS.x1); edge(b, 'salon', 9, 1, SALON.x0, SALON.x1); edge(b, 'shop', 60.6, -1, 64, 96); edge(b, 'home', 60.6, -1, -92, -66); edge(b, 'store', 60.6, -1, 130.5, 149.5);
+  // the supermarket and your apartment building: the asphalt beside the building, places with room to turn, hedges, a crossing to the door
+  b.kind(K.road).slab(49.2, 37.4, 64, 63.2, -.03, .012, ASPH); b.slab(-67.7, 35.6, -66, 63.2, -.03, .012, ASPH); b.slab(-66, 35.6, -49.1, 63.2, -.03, .012, ASPH); b.kind(K.pave).slab(64, 46, 96, 47.8, -.03, .03, WALK); b.kind(K.stone).slab(64, 47.76, 96, 47.88, -.03, .05, STONE);
+  const drawn = new Set(); for (const q of PLACES) { const al = q.a % 2; for (const e of [-1.55, 1.55]) { const x = al ? q.x : q.x + e, z = al ? q.z + e : q.z, k = x.toFixed(1) + ',' + z.toFixed(1); if (drawn.has(k)) continue; drawn.add(k); b.kind(K.paint).box(x, .021, z, al ? 5.2 : .12, .01, al ? .12 : 5.2, LINE); } }
+  for (const [x0, x1] of [[-89.3, -83.3], [-76.5, -70.5]]) { for (const x of [x0, x1]) bay(x, 55.6, 2.3); b.kind(K.paint).box((x0 + x1) / 2, .021, 56.75, x1 - x0, .01, .12, LINE); } // two along the front, beside the door
+  for (let z = 48.5; z < 59; z += 1.05) b.kind(K.paint).box(80, .02, z, 3.4, .01, .55, LINE); for (let z = 55; z < 60; z += 1.05) b.box(-80, .02, z, 2.6, .01, .55, LINE);
+  const hedge = (x0, z0, x1, z1) => { const L = Math.max(x1 - x0, z1 - z0), al = x1 - x0 > z1 - z0; b.kind(K.stone).slab(x0 - (al ? 0 : .3), z0 - (al ? .3 : 0), x1 + (al ? 0 : .3), z1 + (al ? .3 : 0), 0, .12, STONE); b.kind(K.leaf); for (let u = .35; u < L; u += .62) b.ball(al ? x0 + u : x0, .42, al ? z0 : z0 + u, .36, u * 7 % 2 > 1 ? '#5c8f46' : '#699b50', .4, .32); };
+  hedge(-67.65, 36.2, -67.65, 52.6); hedge(-67.3, 35.75, -49.4, 35.75); hedge(-49.3, 36.4, -49.3, 42.2); hedge(-49.3, 43.1, -49.3, 53.1); hedge(-49.3, 54.1, -49.3, 59.8); hedge(49.35, 38, 49.35, 47.1); hedge(49.35, 48.1, 49.35, 59.8); hedge(49.7, 37.5, 63.1, 37.5); hedge(63.4, 38, 63.4, 41.5); hedge(63.4, 42.5, 63.4, 47.2);
+  post(-74, 60.2, ['P', 'CEDAR COURT'], 1.15, .8, BLUE); post(72, 60.2, ['P', 'GREENLEAF'], 1.15, .8, BLUE);
+  edge(b, 'diner', -9.4, -1, -69.5, -49.05); edge(b, 'shelter', 9, 1, PAWS.x0, PAWS.x1); edge(b, 'salon', 9, 1, SALON.x0, SALON.x1); edge(b, 'shop', 60.6, -1, 49.1, 96); edge(b, 'home', 60.6, -1, -92, -49.1); edge(b, 'store', 60.6, -1, 130.5, 149.5);
   for (const [n, z, s, x0, x1] of [['bakery', 9, 1, 129.6, 136.4], ['farm', -9, -1, 129.6, 136.4], ['care', 9, 1, 153.6, 160.4], ['bloom', -9, -1, 150.4, 156.9], ['clay', -9, -1, 171.6, 178.1]]) edge(b, n, z, s, x0, x1);
   for (const q of GATES) gate(b, g, q); b.at();
 };

@@ -163,7 +163,7 @@ const DOGS = [{ name: 'Biscuit', breed: 'golden', box: [-109.6, -42.4, -94.2, -2
   { name: 'Maple', breed: 'corgi', loop: [0, 0], d: 40, dir: 1, v: 1.25 }, { name: 'Shadow', breed: 'lab', loop: [0, 1], d: 60, dir: -1, v: 1.35 }, { name: 'Clover', breed: 'golden', loop: [1, 1], d: 20, dir: 1, v: 1.2 }, { name: 'Domino', breed: 'dalmatian', loop: [2, 0], o: .3, d: 150, dir: -1, v: 1.4 }, { name: 'Peanut', breed: 'dachshund', loop: [1, 0], o: .3, d: 130, dir: 1, v: 1 }];
 const loopAt = ([i, j], q, o) => { const x0 = VR[i] + STREETS.EDGE, x1 = VR[i + 1] - STREETS.EDGE, z0 = HR[j] + STREETS.EDGE, z1 = HR[j + 1] - STREETS.EDGE, w = x1 - x0, d = z1 - z0, len = 2 * (w + d); q = (q % len + len) % len; if (q < w) return [x0 + q, z0 + o, Math.PI / 2]; if ((q -= w) < d) return [x1 - o, z0 + q, 0]; if ((q -= d) < w) return [x1 - q, z1 - o, -Math.PI / 2]; return [x0 + o, z1 - (q - w), Math.PI]; };
 const dogBlocked = (x, z) => SOLID.some(s => x > s.x0 - .35 && x < s.x1 + .35 && z > s.z0 - .35 && z < s.z1 + .35);
-const HOME_DOOR = { x: -80, z: 53.6 }, CARS0 = { diner: [-60, -21, Math.PI], home: [-86, 58, Math.PI / 2] };
+const HOME_DOOR = { x: -80, z: 53.6 }, CARS0 = { diner: [-60, -21, Math.PI], home: [-86.3, 55.7, Math.PI / 2] };
 
 /* ---------- a new game ---------- */
 /* Everything that stands in the diner is a piece: where its middle is, which way it is turned (r quarter turns) and the room it takes up (x0, z0, x1, z1 from the middle).
