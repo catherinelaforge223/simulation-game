@@ -49,7 +49,7 @@ const sleep = P.sleep; P.sleep = function (...a) { // the fridge that uses less
   S.cash += LESS; e.sum.upkeep -= LESS; e.sum.net += LESS; e.sum.cash = S.cash; if (h) h.net = e.sum.net; S.best = Math.max(S.best, e.sum.net); this.save(); return r;
 };
 const comfort = Object.getOwnPropertyDescriptor(P, 'comfort').get; Object.defineProperty(P, 'comfort', { get() { return comfort.call(this) + this.kit.reduce((a, k) => a + (KIT[k].cosy || 0), 0); } });
-const homeFurn = P.homeFurn; P.homeFurn = function () { const L = homeFurn.call(this); if (this.kit.includes('hfridge')) { const f = L.find(f => f.k === 'kitchen'); L.push({ k: 'hfridge', x: f.x, z: f.z - 1.66, w: .68, d: .66, solid: 1 }); } return L; }; // next to the counter
+const homeFurn = P.homeFurn; P.homeFurn = function () { const L = homeFurn.call(this); if (this.kit.includes('hfridge')) { const f = L.find(f => f.k === 'kitchen'); L.push({ k: 'hfridge', x: f.x, z: f.z - 1.66, w: .68, d: .66, solid: 1 }); const c = L.find(f => f.k === 'catbed'); if (c && this.s.home === 0) { c.x += .62; c.z -= .6; } else if (c && this.s.home === 1) c.z -= .1; /* the cat's bed makes room */ } return L; }; // next to the counter
 const load = G.load; G.load = t => { const n = load(t); if (!n) return n; n.kit = []; let o; try { o = JSON.parse(t); } catch (e) { return n; } if (Array.isArray(o.kit)) n.kit = [...new Set(o.kit)].filter(k => typeof k === 'string' && own(KIT, k)); return n; };
 
 /* ---------- what you can point at ---------- */

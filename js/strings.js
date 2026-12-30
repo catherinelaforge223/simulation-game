@@ -10,5 +10,7 @@ const street = (from, to, at) => { // from one crossing to the next. A post that
 };
 VR.forEach((x, i) => HR.forEach((z, j) => { if (i + 1 < VR.length && STREETS.link(i, j, 0)) street(x, VR[i + 1], (u, v) => [u, z + v]); if (j + 1 < HR.length && STREETS.link(i, j, 1)) street(z, HR[j + 1], (u, v) => [x + v, u]); }));
 for (const [x, z] of MASTS) SOLID.push({ kind: 'prop', k: 'mast', x0: x - .08, x1: x + .08, z0: z - .08, z1: z + .08, h: 6.4, r: 0 });
-Object.assign(G, { MASTS, STRINGS });
+const DSIGN = [-70.2, -10.35]; SOLID.push({ kind: 'prop', k: 'dsign', x0: DSIGN[0] - .3, x1: DSIGN[0] + .3, z0: DSIGN[1] - .3, z1: DSIGN[1] + .3, h: 7.5, r: 0 }); // the diner's sign by the car park, drawn in dinerout.js
+const bed = (x0, x1, z0, up) => SOLID.push({ kind: 'prop', k: 'bed', x0, x1, z0, z1: -10.7, h: .8, r: 0, ...(up && { up }) }); bed(-70.84, -69.66, -18.6); G.WESTS.forEach((w, i) => bed(w - 1.1, w - .16, -25.6, ['!exp1', 'exp1!exp2', 'exp2'][i])); // the flower beds along its sides
+Object.assign(G, { MASTS, STRINGS, DSIGN });
 })(typeof window === 'undefined' ? global : window);
