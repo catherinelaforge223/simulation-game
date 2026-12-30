@@ -8,7 +8,7 @@ const X1 = D.x1, Z0 = D.z0, Z1 = D.z1, MID = -80, h1 = (a, b = 0) => { const v =
 const box = (b, k, c, x0, x1, y0, y1, z0, z1) => b.kind(k).box((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, x1 - x0, y1 - y0, z1 - z0, c); // from, to
 const NIGHT = [], shines = (m, k) => { m.emissive.set('#fff'); m.emissiveMap = m.map; m.emissiveIntensity = 0; NIGHT.push([m, k]); }; // what is lit up at night, and how much
 const board = (g, t, w, h, x, y, z, ry, o, k = .8) => { const m = sign(t, w, h, o); m.position.set(x, y, z); m.rotation.y = ry; shines(m.material, k); g.add(m); };
-const PLASTIC = new T3.MeshStandardMaterial({ vertexColors: true, roughness: .5, emissive: '#fff', emissiveIntensity: 0 }); PLASTIC.onBeforeCompile = m => { m.fragmentShader = m.fragmentShader.replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance *= vColor.rgb;'); }; NIGHT.push([PLASTIC, .42]);
+const PLASTIC = new T3.MeshStandardMaterial({ vertexColors: true, roughness: .5, emissive: '#fff', emissiveIntensity: 0 }); PLASTIC.onBeforeCompile = m => { m.fragmentShader = m.fragmentShader.replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance *= vColor.rgb;'); }; NIGHT.push([PLASTIC, .42]); Object.assign(G.kit, { shines, PLASTIC }); // marketout.js too
 
 /* a painted wall: food and big letters, on a canvas */
 function mural(g, x, y, z, ry, w, h, cup) {

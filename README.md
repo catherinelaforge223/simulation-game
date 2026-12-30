@@ -107,6 +107,7 @@ The start screen has Continue game, Load game, New diner, Options, Quit game, an
 - `js/mycar.js`: all the cars. Yours is the full model (the estate with the van upgrade), the others share lighter ones
 - `js/town.js`, `js/city.js`: houses, streets, people and the big city around you
 - `js/dinerout.js`: the diner from the outside, in its three sizes
+- `js/marketout.js`: the supermarket from the outside
 - `js/court.js`: the apartment building you live in, from the outside
 - `js/strings.js`: where the strings of lights hang over the streets, without graphics
 - `js/yards.js`: gardens, the gas station forecourt and the dogs
