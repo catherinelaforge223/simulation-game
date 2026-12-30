@@ -1,4 +1,4 @@
-/* Spare Time Lanes: the room, the prizes on your shelf and the games. The rules are in bowl.js. */
+/* Spare Time Lanes: the room, the prizes on your shelf and the arcade games. The rules are in bowl.js. The pins, the balls and the people are in alleylooks.js. */
 (function () {
 'use strict';
 const G = window.G, T3 = window.THREE, { Batch, sign, leaf } = G.kit, K = G.KIND, { ALLEY: R, LANES, FOUL, ABAR, CABS, LANEFOOD, PLUSH, BOWL, HOMEZ, HOMES } = G, P = G.World.prototype, sin = Math.sin, cos = Math.cos, PI = Math.PI, hyp = Math.hypot;
@@ -17,15 +17,13 @@ function room(W) {
   for (const [a, e] of [[x0 + .3, D - .9], [D + .9, X]]) { b.kind(K.wood).slab(a, z1 - .3, e, z1, 0, .5, NAVY); b.kind(0).slab(a, z1 - .34, e, z1 + .04, .5, .57, CREAM); for (let i = 0; i <= 4; i++) b.box(a + (e - a) * i / 4, 1.75, z1 - .15, .08, 2.4, .14, CREAM); gl.slab(a, z1 - .16, e, z1 - .13, .57, 2.9, '#fff'); b.kind(K.wood).slab(a, z1 - .3, e, z1, 2.9, H, NAVY); }
   b.kind(K.cloth).slab(x0 + .3, Z, X, z1 - .3, -.03, .03, '#2d3560'); b.kind(0); for (let i = 0; i < 90; i++) b.box(14.6 + (i * 37 % 100) / 100 * 10.6, .032, -27 + (i * 61 % 100) / 100 * 14, .14, .004, .14, [ORANGE, '#e0a83a', '#4fb0c8', '#c2477f'][i % 4], i);
   b.kind(K.plaster).slab(x0 + .3, Z, X, Z + .04, 0, H - .06, '#3a3f6a'); b.slab(X - .04, Z, X, z1 - .3, 0, H - .06, '#e8ddc4'); b.slab(x0 + .3, Z, x0 + .34, z1 - .3, 0, H - .06, '#e8ddc4'); b.kind(K.panel).slab(x0 + .3, Z, X, z1 - .3, H - .08, H - .02, '#efeadb');
-  for (const [x, z] of [[10, -15], [21, -15], [10, -22], [21, -23]]) { b.kind(K.bulb).box(x, H - .1, z, 1.2, .04, .5, '#fff6dc'); const l = new T3.PointLight('#ffe9c4', 15, 16, 1.5); l.position.set(x, H - .5, z); g.add(l); }
+  for (const [x, z] of [[10, -15], [21, -15], [10, -22], [21, -23]]) { b.kind(K.bulb).box(x, H - .1, z, 1.2, .04, .5, '#fff6dc'); const l = new T3.PointLight('#ffe9c4', 15, 16, 1.5); l.position.set(x, H - .5, z); g.add(l); (W.laneLamps || (W.laneLamps = [])).push(l); }
   // the lanes
   for (const x of LANES) { b.kind(K.wood).slab(x - .56, -26.6, x + .56, FOUL, .03, .09, '#d9a860'); b.kind(0); for (let i = -4; i <= 4; i++) b.box(x + i * .12, .092, (FOUL - 26.6) / 2, .006, .002, FOUL + 26.6, '#b9884a'); for (const e of [-1, 1]) b.slab(x + e * .68 - .11, -26.6, x + e * .68 + .11, FOUL, .03, .05, '#2a2d33'); b.box(x, .095, FOUL, 1.12, .004, .06, RED); for (let i = -2; i <= 2; i++) b.box(x + i * .18, .094, -19.6 - (2 - Math.abs(i)) * .25, .05, .002, .16, RED);
-    let n = 0; for (let r = 0; r < 4; r++) for (let i = 0; i <= r; i++, n++) { const px = x + (i - r / 2) * .26, pz = -25.4 - r * .23; b.kind(K.car).cyl(px, .2, pz, .055, .2, '#f7f3ea', .04); b.cyl(px, .34, pz, .025, .09, '#f7f3ea'); b.ball(px, .41, pz, .04, '#f7f3ea'); b.kind(0).cyl(px, .335, pz, .028, .025, RED); }
-    b.kind(K.wood).slab(x - .8, Z, x + .8, -26.6, .7, 1.5, NAVY); const s = sign(String(LANES.indexOf(x) + 1), .5, .5, { bg: ORANGE, fg: '#fff' }); s.position.set(x, 1.1, -26.57); I.add(s); }
-  b.kind(K.wood); for (const x of [6.9, 9.2, 11.6, 14]) b.slab(x - .07, -26.6, x + .07, FOUL - .6, .03, .16, '#7a4f2c');
-  // ball racks and benches at the near end
-  for (const x of [9.2, 11.6]) { b.kind(K.metal).box(x, .45, FOUL + .8, .5, .08, 1, '#8d9698'); for (const e of [-.2, .2]) b.box(x + e, .22, FOUL + .8, .05, .44, .9, '#5a6366'); b.kind(K.car); ['#c8372f', '#2f6fa8', '#3a8a52'].forEach((c, i) => b.ball(x, .62, FOUL + .45 + i * .32, .13, c)); }
-  const ls = sign(['SPARE TIME', 'LANES'], 5, 1.1, { bg: NAVY, fg: '#ffd36a', edge: ORANGE }); ls.position.set(10.4, 2.6, Z + .08); I.add(ls);
+  }
+  b.kind(K.wood); for (const x of [6.8, 9.2, 11.6, 14, 16.4, 18.8]) b.slab(x - .07, -26.6, x + .07, FOUL - .6, .03, .16, '#7a4f2c');
+  // ball racks between the lanes
+  for (const x of G.BALLRACKS) { const z = G.BALLRACKZ; b.kind(K.metal).box(x, .55, z, .3, .06, 1, '#8d9698'); for (const e of [-.42, .42]) b.box(x, .28, z + e, .26, .54, .06, '#5a6366'); b.kind(K.wood).box(x, .1, z, .4, .14, 1.04, NAVY); }
   // the food bar
   { const { x, z0: a, z1: e } = ABAR, m = (a + e) / 2; b.kind(K.wood).box(x, .52, m, .6, 1.04, e - a, ORANGE); b.box(x, 1.07, m, .74, .06, e - a + .14, '#6b4630'); b.box(X - .2, 1.6, m, .3, .06, e - a, '#6b4630'); b.kind(K.car); for (let i = 0; i < 6; i++) b.cyl(X - .2, 1.78, a + .4 + i * .9, .09, .3, ['#c8372f', '#4fa8e0', '#f2d24a'][i % 3]); b.kind(K.metal).box(x, 1.28, a + .6, .4, .36, .4, '#d9dee0'); b.kind(K.glass).box(x, 1.32, e - .7, .4, .44, .5, '#f6e2a0'); for (let i = 0; i < 4; i++) { const z = a + .7 + i * 1.3; b.kind(K.metal).cyl(x - .75, .35, z, .03, .7, '#8d9698'); b.kind(K.cloth).cyl(x - .75, .73, z, .2, .09, RED); }
     const s = sign(['FOOD BAR', 'nachos  dogs  slush'], 3.4, .9, { bg: RED, fg: '#fff6e0', edge: CREAM }); s.position.set(X - .08, 2.55, m); s.rotation.y = -PI / 2; I.add(s); }
@@ -33,7 +31,7 @@ function room(W) {
   CABS.forEach((c, i) => { const { x, z } = c; if (c.id === 'claw') { b.kind(K.car).box(x, .45, z, 1.4, .9, .9, RED); b.box(x, 2.1, z, 1.4, .25, .9, RED); b.kind(K.metal); for (const e of [-.67, .67]) for (const q of [-.42, .42]) b.box(x + e, 1.45, z + q, .05, 1.1, .05, '#d9dee0'); gl.box(x, 1.45, z + .42, 1.3, 1.08, .01, '#fff'); ['bear', 'robot', 'duck', 'rocket', 'trophy', 'globe'].forEach((k, n) => toy(b, k, x - .5 + n * .2, .9, z - .1 + (n % 2) * .25, 1.1)); b.kind(K.metal).cyl(x, 1.82, z, .012, .34, '#8d9698'); for (const a of [-.45, 0, .45]) b.box(x + a * .14, 1.62, z, .018, .14, .018, '#8d9698', 0, 0, a); b.kind(0).cyl(x + .4, .93, z + .34, .03, .12, '#17130f'); b.ball(x + .4, 1.01, z + .34, .04, RED); }
     else { const col = i ? TEAL : '#7a4fa0'; b.kind(K.car).box(x, .9, z - .08, .84, 1.8, .7, col); b.box(x, .98, z + .34, .84, .12, .34, '#24262b'); b.kind(K.neon).box(x, 1.42, z + .28, .66, .52, .02, i ? '#0f2440' : '#2a5a2a'); for (let k = 0; k < 5; k++) b.box(x - .24 + (k * 23 % 50) / 100, 1.28 + (k * 31 % 30) / 100, z + .295, .07, .07, .005, i ? '#ffe36a' : '#c98a4c'); b.kind(0).cyl(x - .2, 1.1, z + .4, .015, .12, '#ddd'); b.ball(x - .2, 1.18, z + .4, .035, RED); for (let k = 0; k < 3; k++) b.cyl(x + .04 + k * .11, 1.055, z + .4, .03, .02, ['#f2d24a', '#4fa8e0', RED][k]); }
     const s = sign(c.id === 'claw' ? 'PRIZE CLAW' : i ? 'STAR CATCHER' : 'MOLE BONK', c.id === 'claw' ? 1.3 : .82, .22, { bg: '#ffd36a', fg: NAVY }); s.position.set(x, c.id === 'claw' ? 2.1 : 1.84, z + (c.id === 'claw' ? .46 : .29)); I.add(s); });
-  const as = sign('ARCADE', 2.6, .5, { bg: '#c2477f', fg: '#fff', edge: '#ffd36a' }); as.position.set(21, 2.75, Z + .08); I.add(as);
+  const as = sign('ARCADE', 2.6, .5, { bg: '#c2477f', fg: '#fff', edge: '#ffd36a' }); as.position.set(21.9, 2.75, Z + .08); I.add(as);
   g.add(gl.mesh(new T3.MeshLambertMaterial({ color: '#cfe6ee', transparent: true, opacity: .16, depthWrite: false }))); I.add(...b.split(60, 1e9));
 }
 const shop = P.shop; P.shop = function () { shop.call(this); room(this); };
@@ -44,7 +42,7 @@ const homeBuild = P.homeBuild; P.homeBuild = function (S) { // what you won sits
 const clerks = P.clerks; P.clerks = function (S, t, who, put, p) {
   clerks.call(this, S, t, who, put, p); const far = hyp(p.x - R.door.x, p.z + 20);
   if (this.lanes) { this.lanes.visible = S.where !== 'home'; this.lanesIn.visible = this.lanes.visible && far < 60; }
-  if (far < 30) { const o = { id: 1, x: ABAR.x + .75, z: -17, tone: 37, walk: 0, path: [], state: '' }, Q = who('lanebar', o, 'cashier'); if (Q) { Q.g.position.set(o.x, 0, o.z); Q.g.rotation.y = -PI / 2; Q.pose(o, t, 0); Q.face(t, p); } }
+  if (far < 30 && (!S.alley.own || S.alley.staff.includes('cook'))) { const o = { id: 1, x: ABAR.x + .75, z: -17, tone: 37, walk: 0, path: [], state: '' }, Q = who('lanebar', o, 'cashier'); if (Q) { Q.g.position.set(o.x, 0, o.z); Q.g.rotation.y = -PI / 2; Q.pose(o, t, 0); Q.face(t, p); } }
 };
 
 /* ---------- the games ---------- */
@@ -54,29 +52,6 @@ G.potscreens = o => {
   const top = (t, right) => `<div class="top"><h2>${t}</h2><b>${right}</b></div>`, canvas = (w, h) => `<canvas id="game" width="${w}" height="${h}" style="display:block;margin:8px auto;max-width:100%;max-height:52vh;border-radius:10px;touch-action:none"></canvas>`;
   const loop = f => { const me = ++run, c = $('game'); let was = performance.now(); const step = now => { if (me !== run || !c.isConnected || $('modal').hidden) return; const dt = Math.min(.05, (now - was) / 1000); was = now; f(dt, c.getContext('2d'), c); requestAnimationFrame(step); }; requestAnimationFrame(step); };
 
-  function bowl() {
-    const L = S.lane; if (!L || !BOWL.turn(L.rolls) && !L.show) { const best = S.s.bowlBest || 0; return show(top('Spare Time Lanes', usd(S.s.cash)) + `<p>Ten frames, $${BOWL.GAME}. Press once to stop the arrow where you want the ball, and once more to set how hard you throw.</p>${best ? `<p>Your best game: <b>${best}</b></p>` : ''}<div class="row"><button class="go" data-do="go" ${S.s.cash < BOWL.GAME ? 'disabled' : ''}>Bowl a game, ${usd(BOWL.GAME)}</button><button class="alt" data-do="x">Close</button></div>`, { id: 'bowl', on: d => { if (d === 'x') return close(); const no = S.bowlStart(); if (no) note(no + '.', 'bad'); drain(); bowl(); } }); }
-    let stage = 0, t = 0, aim = 0, power = 0, anim = null, at = 0, said = 'Stop the arrow.', up = L.up;
-    const sheet = () => { const R = L.rolls, T = BOWL.score(R), F = []; let i = 0; for (let f = 0; f < 10; f++) { const n = f < 9 ? R[i] === 10 ? 1 : 2 : 3, q = R.slice(i, i + n); i += n; F.push(`<td style="border:1px solid #c9bfa8;text-align:center;padding:2px;width:10%"><small>${q.map((v, k) => v === 10 ? 'X' : k && q[k - 1] !== 10 && q[k - 1] + v === 10 ? '/' : v || '-').join(' ') || '&nbsp;'}</small><br><b>${T[f] ?? '&nbsp;'}</b></td>`); } return `<table style="width:100%;border-collapse:collapse"><tr>${F.join('')}</tr></table>`; };
-    const paint = () => show(top('Bowling', 'Best ' + (S.s.bowlBest || 0)) + `<div id="sheet">${sheet()}</div>` + canvas(280, 420) + `<p id="said" style="text-align:center">${said}</p><div class="row"><button class="go" data-do="t">Stop</button><button class="alt" data-do="x">Leave the lane</button></div>`, { id: 'bowl', on: d => {
-      if (d === 'x') { run++; return close(); } if (anim) return; if (!BOWL.turn(L.rolls)) { S.lane = null; return bowl(); }
-      if (stage === 0) { stage = 1; t = 0; $('said').textContent = 'Now stop the power bar.'; return; }
-      const T = BOWL.turn(L.rolls); up = T.fresh ? Array(10).fill(true) : L.up; anim = S.bowlRoll(aim, power); at = 0; drain(); $('said').textContent = 'Rolling...'; } });
-    paint();
-    const X = x => 140 + x * 190, Y = y => 390 - y * 85;
-    loop((dt, g, c) => {
-      t += dt; if (!anim) { if (stage === 0) aim = sin(t * 2.2); else power = .5 - .5 * cos(t * 3.4); }
-      g.fillStyle = '#20263f'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#d9a860'; g.fillRect(X(-.53), 0, X(.53) - X(-.53), c.height); g.fillStyle = '#2a2d33'; g.fillRect(X(-.7), 0, X(-.53) - X(-.7), c.height); g.fillRect(X(.53), 0, X(.7) - X(.53), c.height); g.fillStyle = '#b93a2c'; g.fillRect(X(-.53), Y(.25), X(.53) - X(-.53), 3);
-      const dot = (x, y, r, col) => { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
-      let ball = [aim * .55, 0], pins = null; if (anim) { at += dt * 40; const F = anim.frames[Math.min(anim.frames.length - 1, Math.floor(at))]; ball = F.b; pins = F.p; }
-      const spots = []; for (let r = 0; r < 4; r++) for (let i = 0; i <= r; i++) spots.push([(i - r / 2) * .305, 3 + r * .264]);
-      spots.forEach(([x, y], i) => { const p = pins ? pins[i] : (BOWL.turn(L.rolls)?.fresh || up[i] && L.up[i]) ? [x, y, 0] : null; if (!p || Math.abs(p[0]) > .75) return; if (p[2]) dot(X(p[0]), Y(p[1]), 8, '#8a8478'); else { dot(X(p[0]), Y(p[1]), 11, '#f7f3ea'); dot(X(p[0]), Y(p[1]), 5, '#c8372f'); } });
-      if (ball) dot(X(ball[0]), Y(ball[1]), 20, '#2f5fa8');
-      if (!anim && stage === 0) { g.strokeStyle = '#fff'; g.lineWidth = 3; g.setLineDash([8, 8]); g.beginPath(); g.moveTo(X(aim * .55), Y(.3)); g.lineTo(X(aim * .55), Y(2)); g.stroke(); g.setLineDash([]); }
-      if (!anim && stage === 1) { g.fillStyle = '#111'; g.fillRect(12, 190, 18, 200); g.fillStyle = power > .8 ? '#e8742c' : '#6ee78a'; g.fillRect(14, 388 - power * 196, 14, power * 196); }
-      if (anim && at >= anim.frames.length + 20) { const r = anim; anim = null; stage = 0; t = 0; up = L.up; said = r.strike ? 'Strike!' : r.spare ? 'Spare!' : r.down ? r.down + (r.down === 1 ? ' pin.' : ' pins.') : 'Nothing that time.'; if (r.total !== undefined) said += ' Game over: ' + r.total + '.' + (r.best ? ' Your best yet!' : ''); $('said').textContent = said; $('sheet').innerHTML = sheet(); if (r.total !== undefined) $('card').querySelector('[data-do="t"]').textContent = 'New game'; }
-    });
-  }
   function alleybar() { show(top('Food bar', usd(S.s.cash)) + `<p>Eaten right here. It does you good until you go to sleep.</p><div class="list">${Object.entries(LANEFOOD).map(([k, F]) => `<div class="it"><div><b>${F.name}</b><small>${F.text} ${G.PEP[F.fx]}.</small></div><button data-do="${k}" ${S.s.cash < F.price ? 'disabled' : ''}>${usd(F.price)}</button></div>`).join('')}</div><div class="row"><button class="alt" data-do="x">Close</button></div>`, { id: 'alleybar', on: d => { if (d === 'x') return close(); const no = S.laneFood(d); if (no) note(no + '.', 'bad'); drain(); alleybar(); } }); }
 
   /* the same prizes drawn flat, for the machine's screen and your list */
@@ -120,6 +95,6 @@ G.potscreens = o => {
       g.font = '700 18px sans-serif'; g.textAlign = 'left'; g.fillStyle = '#fff'; g.fillText('Score ' + n + (left > 0 ? '   ' + Math.ceil(left) + 's' : ''), 10, 22);
     });
   }
-  const M = { bowl, alleybar, claw, prizes, mole: () => game('mole'), catch: () => game('catch') }; return { has: k => k in M || old.has(k), open(s, k, id) { S = s; if (k in M) M[k](id); else old.open(s, k, id); } };
+  const M = { alleybar, claw, prizes, mole: () => game('mole'), catch: () => game('catch') }; return { has: k => k in M || old.has(k), open(s, k, id) { S = s; if (k in M) M[k](id); else old.open(s, k, id); } };
 };
 })();

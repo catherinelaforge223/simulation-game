@@ -12,7 +12,7 @@ const JOB = {
     ask: 'Someone wants a book but cannot remember its name. What do you do?', say: ['Ask what it was about and help them look', 'Tell them to come back when they know', 'Hand them any book'] },
   mart: { name: "Dottie's Mart", where: 'gasmart', at: [174.6, 44.4], box: [172.8, 44.2], cust: [[177.2, 44.2]], shelf: () => [[167, 38.6], [174.5, 38.6], [166.75, 42.1], [166.75, 39.9]], mess: () => [[164, 43], [171, 39.6], [173.5, 42], [170, 43.5]], does: ['stock', 'clean', 'till'],
     ask: 'The shop is quiet for an hour. What do you do?', say: ['Tidy the shelves and mop the floor', 'Sit down and wait it out', 'Eat something from the shelves'] },
-  alley: { name: 'Spare Time Lanes', where: 'alley', at: [18.4, -13.4], box: [21, -13.4], cust: [[23.2, -15.4], [23.2, -18.6]], shelf: () => [[23.2, -17], [20.6, -25.8], [18.6, -25.8]], mess: () => [[8, -15], [12.8, -15], [16, -20], [20, -22]], does: ['stock', 'clean', 'till'],
+  alley: { name: 'Spare Time Lanes', where: 'alley', at: [18.4, -13.4], box: [21, -13.4], cust: [[23.2, -15.4], [23.2, -18.6]], shelf: () => [[23.2, -17], [21.3, -25.8], [19.9, -25.8]], mess: () => [[8, -15], [12.8, -15], [19.2, -15], [20, -22]], does: ['stock', 'clean', 'till'],
     ask: 'Two groups both say a lane is theirs. What do you do?', say: ['Check the bookings and stay friendly', 'Let them argue it out', 'Give it to whoever is louder'] },
 };
 for (const k in JOB) JOB[k].id = k;
@@ -69,7 +69,7 @@ const step = P.step; P.step = function (dt, inp) { step.call(this, dt, inp); con
 const sleep = P.sleep; P.sleep = function (...a) {
   if (!this.s.hard) return sleep.apply(this, a); if (this.shift) this.endShift(); const day = this.s.day, open = this.s.open, n = this.ev.length; this.s.open = false; const r = sleep.apply(this, a), S = this.s; if (S.day === day) { S.open = open; return r; }
   const e = this.ev.slice(n).find(e => e.k === 'night'); if (!e) return r; const q = e.sum, W = work(S), due = day % 7 === 0, rent = due ? WEEKRENT[S.home] : 0, pay = due ? W.owed : 0; S.cash += q.rent + q.wages + q.upkeep - rent + pay; if (due) { W.owed = 0; W.n = 0; }
-  Object.assign(q, { hard: 1, rent, pay, wages: 0, upkeep: 0, tips: 0, food: 0, served: 0, lost: 0, cash: S.cash, net: pay - rent - q.other, left: 7 - day % 7, owed: W.owed, gift: q.gift }); const h = S.history[S.history.length - 1]; if (h) h.net = q.net; this.save(); return r;
+  Object.assign(q, { hard: 1, rent, pay, wages: 0, upkeep: 0, tips: 0, food: 0, served: 0, lost: 0, cash: S.cash, net: pay - rent - q.other + (q.alley || 0), left: 7 - day % 7, owed: W.owed, gift: q.gift }); const h = S.history[S.history.length - 1]; if (h) h.net = q.net; this.save(); return r;
 };
 /* the diner: cooks and serves other people by itself. You go there to eat, and you pay for it */
 const manage = P.manage; P.manage = function () {

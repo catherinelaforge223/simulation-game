@@ -70,7 +70,7 @@ The start screen has Continue game, Load game, New diner, Options, Quit game, an
 
 **The gas station** is at the east end of town, past the Care building, with room to drive in one side and out the other. Walk into Dottie's Mart for drinks, snacks and odds and ends, and press **B** any time to use what is in your bag. A fuel can gets you going if you run dry.
 
-**Spare Time Lanes** is across the side street from the bookstore: ten-pin bowling, a food bar, Mole Bonk, Star Catcher and a prize claw. Prizes you win (one in about twelve is a golden trophy) stand on a shelf under your posters, and you can look through your collection there.
+**Spare Time Lanes** is across the side street from the bookstore. Start a game at the front desk, alone or against Rosa, Mack or June, take a ball from the rack and stand at the line. Aim with the mouse, hold the button to swing, move the mouse sideways to curve the ball and let go to throw. After 20:00 the lights go down and the lanes glow. You can also buy the alley (**Q** at the front desk) and run it: check guests in, set the price, oil the lanes, free stuck pins, hire staff and reopen two more lanes. There is a food bar, Mole Bonk, Star Catcher and a prize claw too. Prizes you win (one in about twelve is a golden trophy) stand on a shelf under your posters, and you can look through your collection there.
 
 **Copper Pot Kitchens** is the narrow brick shop next to the bowling alley. On the right are better machines for the diner: they cook faster, use less electricity, waste less or please your guests. On the left are appliances for your kitchen at home. They stand on your own counter, add comfort, and with the kettle, the espresso machine or the mixer you can make something that helps you for the rest of the day.
 
@@ -124,7 +124,8 @@ The start screen has Continue game, Load game, New diner, Options, Quit game, an
 - `js/yards.js`: gardens, the gas station forecourt and the dogs
 - `js/records.js`, `js/recordlooks.js`: the record store
 - `js/mart.js`, `js/martlooks.js`: the shop at the gas station and your bag
-- `js/bowl.js`, `js/bowllooks.js`: the bowling alley and arcade
+- `js/bowl.js`, `js/bowllooks.js`: the bowling alley and arcade: how balls roll and pins fall, and the room
+- `js/alley.js`, `js/alleylooks.js`, `js/alleyscreen.js`: the bowling game, the people on the lanes and the alley as your own business: the rules, how it looks and the screens
 - `js/cookshop.js`, `js/cookshoplooks.js`: the kitchen shop, and what you bought there at home and in the diner
 - `js/jobs.js`, `js/jobslooks.js`: hard mode and its jobs
 - `js/fullmenu.js`: the whole menu from the start

@@ -1,0 +1,113 @@
+/* The bowling game as you see it: pins, balls, the machine that sets them up, the score screens, the people on the lanes, the front desk and glow bowling at night.
+   Only looks. The rules are in bowl.js and alley.js, the room itself is in bowllooks.js. */
+(function () {
+'use strict';
+const G = window.G, T3 = window.THREE, { Batch, sign } = G.kit, K = G.KIND, { ALLEY: R, LANES, FOUL, BALLRACKS, BALLRACKZ, SHOEDESK: D, BOWL, SWEEP } = G, { SPOT, HEAD, HERTZ, BALLS, score, turn } = BOWL, P = G.World.prototype, sin = Math.sin, cos = Math.cos, PI = Math.PI, hyp = Math.hypot, V3 = T3.Vector3;
+const NAVY = '#1f2a52', ORANGE = '#e8742c', CREAM = '#f7f0df', TEAL = '#2f9a94', DECK = .09, HOOD = -24.95, ALL = Array(10).fill(true), clamp = G.clamp, ease = v => { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); };
+const NEON = ['#ff4fa0', '#3fd8ff', '#ffd23f', '#6dff8a', '#b06bff'];
+
+/* what stands on the score sheet: for every frame its marks */
+BOWL.cells = R => { const out = []; let i = 0; for (let f = 0; f < 10; f++) { const L = []; let left = 10; for (let k = 0; k < (f < 9 ? 2 : 3) && i < R.length; k++) { const v = R[i++]; if (v === left) { L.push(left === 10 && (k === 0 || f === 9) ? 'X' : '/'); left = 10; if (f < 9) break; } else { L.push(v ? String(v) : '-'); left -= v; } } out.push(L); } return out; };
+
+function pinShape() { // a pin turned on a lathe, white with two red rings
+  const L = [[0, 0], [.028, 0], [.031, .012], [.05, .06], [.06, .115], [.056, .16], [.043, .205], [.031, .24], [.0265, .262], [.0265, .262], [.0255, .274], [.0255, .274], [.0252, .286], [.0252, .286], [.0262, .298], [.0262, .298], [.031, .322], [.0325, .345], [.028, .366], [.015, .378], [0, .381]], g = new T3.LatheGeometry(L.map(([x, y]) => new T3.Vector2(x, y)), 14), n = L.length, C = [], c = new T3.Color();
+  const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const k = i % n; c.set([9, 10, 13, 14].includes(k) ? '#c8281e' : '#fbf8ef'); C.push(c.r, c.g, c.b); } g.setAttribute('color', new T3.Float32BufferAttribute(C, 3)); return g;
+}
+function ballSkin(col) { // marbled, with three holes for the fingers
+  const c = document.createElement('canvas'); c.width = 256; c.height = 128; const g = c.getContext('2d'); g.fillStyle = col; g.fillRect(0, 0, 256, 128); for (let i = 0; i < 26; i++) { g.strokeStyle = i % 3 ? '#ffffff30' : '#00000038'; g.lineWidth = 2 + i % 5 * 2; g.beginPath(); const y = i * 53 % 128, x = i * 97 % 256; g.moveTo(x, y); g.bezierCurveTo(x + 40, y - 34, x + 70, y + 40, x + 120, y + (i % 7 - 3) * 8); g.stroke(); }
+  g.fillStyle = '#0b0b0f'; for (const [x, y, r] of [[122, 58, 4], [134, 58, 4], [128, 72, 5]]) { g.beginPath(); g.ellipse(x, y, r, r, 0, 0, 7); g.fill(); } const t = new T3.CanvasTexture(c); t.colorSpace = T3.SRGBColorSpace; return t;
+}
+function mural() { // the picture over the pins, one across all the lanes
+  const c = document.createElement('canvas'); c.width = 2048; c.height = 192; const g = c.getContext('2d'), a = g.createLinearGradient(0, 0, 0, 192); a.addColorStop(0, '#141a45'); a.addColorStop(1, '#3a2a78'); g.fillStyle = a; g.fillRect(0, 0, 2048, 192); for (let i = 0; i < 160; i++) { g.fillStyle = ['#fff', '#ffd36a', '#8fd8ff'][i % 3]; g.globalAlpha = .35 + (i * 7 % 10) / 16; g.fillRect(i * 379 % 2048, i * 83 % 192, 2 + i % 3, 2 + i % 3); } g.globalAlpha = 1;
+  ['#c8372f', '#ee7a2c', '#f2c23a', '#2f9a94'].forEach((col, i) => { g.strokeStyle = col; g.lineWidth = 13; g.beginPath(); for (let x = 0; x <= 2048; x += 16) g[x ? 'lineTo' : 'moveTo'](x, 128 + i * 13 + sin(x / 163) * 26); g.stroke(); });
+  const pin = (x, y, r, s) => { g.save(); g.translate(x, y); g.rotate(r); g.scale(s, s); g.fillStyle = '#fbf8ef'; g.beginPath(); g.moveTo(-9, 48); g.bezierCurveTo(-26, 10, -16, -6, -9, -20); g.bezierCurveTo(-18, -52, 18, -52, 9, -20); g.bezierCurveTo(16, -6, 26, 10, 9, 48); g.fill(); g.fillStyle = '#c8281e'; g.fillRect(-9.5, -21, 19, 4); g.fillRect(-9.5, -14, 19, 4); g.restore(); };
+  LANES.forEach((x, i) => { const u = (x - 6.8) / 12 * 2048; g.fillStyle = ['#e8742c', '#2f9a94', '#c2477f', '#2f6fa8', '#8a4fc0'][i]; g.beginPath(); g.arc(u - 40, 84, 50, 0, 7); g.fill(); g.fillStyle = '#ffffff40'; g.beginPath(); g.arc(u - 58, 62, 15, 0, 7); g.fill(); g.fillStyle = '#14172e'; for (const [e, f] of [[-6, -14], [8, -12], [2, 4]]) { g.beginPath(); g.arc(u - 26 + e, 72 + f, 5, 0, 7); g.fill(); } pin(u + 52, 84, .35, 1.15); pin(u + 100, 78, .95, .95); });
+  const t = new T3.CanvasTexture(c); t.colorSpace = T3.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+
+function build(W) {
+  const I = W.lanesIn, A = W.alleyM = { t: 0 }, b = new Batch(), add = (...L) => (I.add(...L), L[0]), pic = (tx, w, h, x, y, z) => { const m = new T3.Mesh(new T3.PlaneGeometry(w, h), new T3.MeshBasicMaterial({ map: tx, toneMapped: false })); m.position.set(x, y, z); return add(m); };
+  // the machines over the pins
+  b.kind(K.wood).slab(6.8, HOOD - .1, 18.8, HOOD, .68, 1.86, NAVY); b.slab(6.8, -27.7, 18.8, HOOD - .1, 1.8, 1.86, NAVY); b.kind(0).slab(6.8, HOOD - .02, 18.8, HOOD + .03, .66, .7, ORANGE); b.slab(6.8, HOOD - .02, 18.8, HOOD + .03, 1.84, 1.88, ORANGE); b.slab(6.8, -26.7, 18.8, -26.64, .03, 1.8, '#14151c'); pic(mural(), 12, 1.12, 12.8, 1.27, HOOD + .012);
+  for (const x of [6.8, 9.2, 11.6, 14, 16.4, 18.8]) b.slab(x - .38, -26.7, x + .38, HOOD - .1, .03, .72, '#2a2d3a'); b.kind(K.bulb).slab(7, HOOD - .2, 18.6, HOOD - .14, .8, .86, '#fff6dc');
+  for (const x of LANES) { b.kind(0); for (let i = -2; i <= 2; i++) b.box(x + i * .1, DECK + .003, FOUL + .55, .03, .003, .03, '#4a2f1a'); b.kind(K.neon).box(x, 1.93, HOOD, .34, .1, .03, '#ffd36a'); }
+  LANES.forEach((x, i) => { const s = sign(String(i + 1), .36, .36, { bg: ORANGE, fg: '#fff', edge: CREAM }); s.position.set(x, 2.06, HOOD + .03); add(s); });
+  // the way up to the lanes: boards, and the line you must not cross
+  b.kind(K.wood).slab(6.35, FOUL, 18.75, FOUL + 2.2, .012, .036, '#c99456'); b.kind(0); for (let i = 0; i < 31; i++) b.box(6.5 + i * .4, .037, FOUL + 1.1, .008, .002, 2.2, '#a87642'); b.box(12.55, .038, FOUL + 2.2, 12.4, .01, .05, ORANGE);
+  // the benches, and the sofas you can buy
+  for (const x of LANES.slice(0, 3)) { b.kind(K.wood).slab(x - .85, -13.2, x + .85, -12.78, .4, .46, '#b9743c'); b.slab(x - .85, -12.8, x + .85, -12.74, .46, .8, '#b9743c'); b.kind(K.metal); for (const e of [-.7, .7]) b.box(x + e, .2, -13, .05, .4, .36, '#5a6366'); }
+  { const q = new Batch(); q.kind(K.cloth); for (const [i, x] of LANES.slice(0, 3).entries()) { const c = [TEAL, ORANGE, '#c2477f'][i]; for (const e of [-.42, .42]) q.box(x + e, .5, -12.99, .8, .1, .44, c); q.box(x, .74, -12.8, 1.74, .5, .12, c); q.kind(K.metal).cyl(x + 1.15, .3, -13, .03, .6, '#8d9698'); q.kind(K.car).cyl(x + 1.15, .61, -13, .2, .03, CREAM); q.kind(K.cloth); } A.sofa = add(q.mesh()); }
+  // the front desk, and the shoes behind it
+  { const x = (D.x0 + D.x1) / 2, w = D.x1 - D.x0, z = (D.z0 + D.z1) / 2; b.kind(K.wood).slab(D.x0, D.z0, D.x1, D.z1, .03, 1.02, NAVY); b.kind(0); ['#c8372f', '#ee7a2c', '#f2c23a', '#2f9a94'].forEach((c, i) => b.box(x, .2 + i * .07, D.z1 + .005, w, .06, .01, c)); b.kind(K.wood).box(x, 1.05, z, w + .1, .06, .76, '#6b4630'); b.kind(K.car).box(x + .75, 1.2, z - .05, .34, .24, .26, '#24262b'); b.kind(K.neon).box(x + .75, 1.24, z - .185, .26, .14, .01, '#8fd8ff'); b.kind(K.metal).cyl(x - .8, 1.1, z + .15, .05, .04, '#e5ad3c'); b.kind(0).box(x - .1, 1.085, z + .1, .3, .01, .22, '#fbf5e6');
+    b.kind(K.wood).slab(D.x0, -19.55, D.x1, -19.5, 0, 1.7, '#6b4630'); for (const e of [D.x0 + .02, D.x1 - .02]) b.box(e, .85, -19.37, .04, 1.7, .32, '#6b4630'); for (let r = 0; r < 5; r++) { b.kind(K.wood).box(x, .12 + r * .36, -19.37, w, .03, .32, '#8a5a38'); b.kind(K.cloth); if (r < 4) for (let i = 0; i < 7; i++) for (const e of [-.05, .05]) { const X = D.x0 + .2 + i * .3 + e, y = .16 + r * .36, c = ['#c8372f', '#2f6fa8', '#f2d24a', '#2f9a94'][(i + r) % 4]; b.box(X, y + .015, -19.34, .075, .03, .24, '#f4f1e8'); b.box(X, y + .06, -19.38, .07, .07, .15, c); b.box(X, y + .045, -19.27, .068, .045, .08, '#f4f1e8'); } }
+    const s = sign('LANES + SHOES', 1.5, .3, { bg: NAVY, fg: '#ffd36a' }); s.position.set(x, .72, D.z1 + .012); add(s); const u = sign('FRONT DESK', 1.7, .34, { bg: ORANGE, fg: '#fff', edge: CREAM }); u.position.set(x, 2.62, -18.3); add(u); b.kind(K.metal); for (const e of [-.7, .7]) b.box(x + e, 3.1, -18.32, .02, .64, .02, '#8d9698'); }
+  // the balls on the racks
+  const geo = A.geo = new T3.SphereGeometry(1, 28, 20), skin = {}; for (const k in BALLS) skin[k] = new T3.MeshStandardMaterial({ map: ballSkin(BALLS[k].col), roughness: .16, metalness: .05 }); A.skin = skin; A.rack = Object.keys(BALLS).map((k, i) => { const m = new T3.InstancedMesh(geo, skin[k], BALLRACKS.length), M = new T3.Matrix4(); BALLRACKS.forEach((x, n) => m.setMatrixAt(n, M.compose(new V3(x, .69, BALLRACKZ + .32 - i * .32), new T3.Quaternion().setFromEuler(new T3.Euler(1.1, n, i)), new V3(1, 1, 1).multiplyScalar(BALLS[k].r)))); m.frustumCulled = false; return add(m); });
+  A.balls = LANES.map(() => { const m = new T3.Mesh(geo, skin.medium); m.castShadow = true; m.visible = false; return add(m); }); A.hand = new T3.Mesh(geo, skin.medium); A.hand.visible = false; W.cam.add(A.hand);
+  // pins and sweepers
+  A.pinMat = new T3.MeshStandardMaterial({ vertexColors: true, roughness: .3, emissive: '#ffffff', emissiveIntensity: .16 }); A.pins = new T3.InstancedMesh(pinShape(), A.pinMat, LANES.length * 10); A.pins.frustumCulled = false; A.pins.instanceMatrix.setUsage(T3.DynamicDrawUsage); add(A.pins);
+  { const q = new Batch(); q.kind(K.metal).box(0, 0, 0, 1.4, .3, .05, '#3a3f4a'); q.kind(0).box(0, -.02, .03, 1.3, .07, .01, ORANGE); const g = q.mesh(); A.bar = LANES.map((x, i) => { const m = i ? g.clone() : g; m.visible = false; return add(m); }); }
+  // the bumpers, the dots that show where you aim, and closed lanes
+  { const q = new Batch(); q.kind(K.metal); for (const e of [-1, 1]) q.box(e * .62, .2, (FOUL + HOOD) / 2, .07, .2, HOOD - FOUL, TEAL); const g = q.mesh(); A.bump = LANES.map((x, i) => { const m = i ? g.clone() : g; m.position.x = x; m.visible = false; return add(m); }); }
+  A.dots = Array.from({ length: 14 }, () => { const m = new T3.Mesh(new T3.CircleGeometry(.035, 12), new T3.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .85, depthWrite: false })); m.rotation.x = -PI / 2; m.visible = false; return add(m); });
+  A.shut = [3, 4].map(i => { const q = new Batch(), x = LANES[i]; q.kind(K.cloth).box(x, .16, (FOUL + HOOD) / 2, 1.5, .1, FOUL - HOOD - .3, '#cfc8b8'); for (let k = 0; k < 6; k++) q.box(x + (k % 2 ? .3 : -.35), .2 + k % 3 * .03, FOUL - .8 - k * 1.2, .5 + k % 3 * .2, .12, .5, '#c2bba9', k); q.kind(K.wood); for (const e of [-.5, .5]) q.box(x + e, .5, FOUL - .3, .07, .9, .07, '#8a5a38'); for (const y of [.5, .8]) q.box(x, y, FOUL - .26, 1.3, .16, .04, '#f2c23a'); const g = new T3.Group(), s = sign('CLOSED FOR REPAIRS', 1.2, .15, { bg: '#f2c23a', fg: '#222' }); s.position.set(x, .8, FOUL - .235); g.add(q.mesh(), s); return add(g); });
+  // light along the lanes for glow bowling
+  { const q = new Batch(); q.kind(K.neon); LANES.forEach((x, i) => { for (const e of [-1, 1]) q.box(x + e * .81, .1, (FOUL + HOOD) / 2, .035, .035, FOUL - HOOD, NEON[i]); }); for (const [z, c] of [[-27.62, '#ff4fa0'], [-12.36, '#3fd8ff']]) q.box(16, 3.34, z, 19, .05, .04, c); for (const [x, c] of [[6.4, '#6dff8a'], [25.6, '#ffd23f']]) q.box(x, 3.34, -20, .04, .05, 15, c); A.glow = add(q.mesh()); A.glow.castShadow = false; }
+  // the sign in the front window, until the alley is yours
+  { const g = A.sale = new T3.Group(), q = new Batch(); q.kind(0).box(0, 0, -.012, .96, .62, .014, CREAM); q.kind(K.metal); for (const e of [-.36, .36]) q.box(e, .72, -.012, .008, .84, .008, '#8d9698'); const s = sign(['FOR SALE', '$' + G.ALLEYCOST.toLocaleString('en-US')], .94, .6, { bg: '#c8281e', fg: '#fff', edge: '#fff', font: '900 {}px "Trebuchet MS", sans-serif' }); g.add(q.mesh(), s); g.position.set(18, 1.62, R.z1 - .06); W.lanes.add(g); }
+  // the score screens
+  A.tv = LANES.map(x => { const c = document.createElement('canvas'); c.width = 512; c.height = 176; const t = new T3.CanvasTexture(c); t.colorSpace = T3.SRGBColorSpace; t.anisotropy = 4; const m = pic(t, 2.04, .7, x, 2.72, -20.4); m.rotation.x = .1; b.kind(K.car).box(x, 2.72, -20.46, 2.16, .8, .08, '#17181d', 0, .1); b.kind(K.metal); for (const e of [-.7, .7]) b.box(x + e, 3.27, -20.48, .03, .34, .03, '#5a6366'); return { c, t, key: '' }; });
+  add(b.mesh()); A.hud = document.createElement('div'); A.hud.id = 'bowlhud'; A.hud.hidden = true; const H = document.getElementById('hud'); if (H) H.append(A.hud);
+}
+const shop = P.shop; P.shop = function () { shop.call(this); build(this); };
+
+function screen(q, L, i, S, t) { // what a score screen shows
+  const say = L.ph === 'sweep' && L.t < 1.9 || L.ph === 'over' || L.say === 'STUCK' && S.alley.jam[i] ? L.say : '', on = L.big ? (t * 5 | 0) % 2 : 0, open = S.laneOpen(i), key = [L.P.map(p => p.name + p.rolls.join()).join('|'), L.cur, say, on, open, S.alley.jam[i], L.ph === 'over'].join('~'); if (q.key === key) return; q.key = key;
+  const g = q.c.getContext('2d'), F = 'px "Trebuchet MS", sans-serif'; g.textBaseline = 'middle'; g.fillStyle = '#10142e'; g.fillRect(0, 0, 512, 176); g.fillStyle = ORANGE; g.fillRect(0, 0, 512, 30); g.fillStyle = '#fff'; g.font = '900 20' + F; g.textAlign = 'left'; g.fillText('LANE ' + (i + 1), 12, 16);
+  if (say && L.ph !== 'over') { g.fillStyle = on ? '#ffd23f' : '#c2277f'; g.fillRect(0, 30, 512, 146); g.fillStyle = on ? '#c2277f' : '#fff'; g.textAlign = 'center'; g.font = '900 ' + (L.big ? 84 : 62) + F; g.fillText(say, 256, 106, 490); q.t.needsUpdate = true; return; }
+  if (say) { g.textAlign = 'right'; g.fillStyle = '#fff'; g.fillText(say, 500, 16); }
+  if (!L.P.length) { g.textAlign = 'center'; g.fillStyle = open ? '#ffd36a' : '#7f86a8'; g.font = '700 40' + F; g.fillText(open ? 'READY TO BOWL' : 'CLOSED', 256, 104); q.t.needsUpdate = true; return; }
+  L.P.forEach((p, k) => { const y = 34 + k * 71, C = BOWL.cells(p.rolls), T = score(p.rolls), now = k === L.cur && L.ph !== 'over'; g.fillStyle = now ? '#2b3470' : '#1a2048'; g.fillRect(0, y, 512, 68); g.textAlign = 'left'; g.fillStyle = now ? '#ffd23f' : '#cfd6f4'; g.font = '700 21' + F; g.fillText((now ? '▸' : '') + p.name, 6, y + 34, 66); for (let f = 0; f < 10; f++) { const x = 74 + f * 42, w = f === 9 ? 58 : 40; g.fillStyle = '#0c1026'; g.fillRect(x, y + 4, w, 60); g.textAlign = 'center'; g.fillStyle = '#8fd8ff'; g.font = '700 18' + F; g.fillText(C[f].join(' '), x + w / 2, y + 19, w - 4); g.fillStyle = '#fff'; g.font = '700 20' + F; if (T[f] !== null) g.fillText(T[f], x + w / 2, y + 47, w - 4); } }); q.t.needsUpdate = true;
+}
+
+const M4 = new T3.Matrix4(), Q4 = new T3.Quaternion(), AX = new V3(), POS = new V3(), ONE = new V3(1, 1, 1), NONE = new T3.Matrix4().makeScale(0, 0, 0);
+function drawLanes(W, S, t) {
+  const A = W.alleyM, B = S.bowl, glow = S.s.min >= 1200 || S.s.min < 300; if (A.on !== glow) { A.on = glow; A.glow.visible = glow; A.pinMat.emissiveIntensity = glow ? .85 : .16; A.pinMat.emissive.set(glow ? '#cfe0ff' : '#ffffff'); (W.laneLamps || []).forEach((l, i) => { l.color.set(glow ? ['#8f5cff', '#c04fd8', '#4f6cff', '#ff5fb0'][i] : '#ffe9c4'); l.intensity = glow ? 13 : 15; }); for (const k in A.skin) { const m = A.skin[k]; m.emissive.set(BALLS[k].col); m.emissiveIntensity = glow ? .8 : 0; } }
+  A.sale.visible = !S.alley.own; A.sofa.visible = S.alley.up.includes('seats'); A.shut.forEach((g, i) => { g.visible = !S.laneOpen(i + 3); });
+  LANES.forEach((x, i) => {
+    const L = B.L[i], bar = A.bar[i], ball = A.balls[i], q = L.P[L.cur], put = (k, a, y, up, tilt, dir) => { if (tilt > .001) { AX.set(-cos(dir), 0, -sin(dir)); Q4.setFromAxisAngle(AX, tilt * PI / 2); } else Q4.identity(); A.pins.setMatrixAt(i * 10 + k, M4.compose(POS.set(x + a, DECK + up + tilt * .055, FOUL - y), Q4, ONE)); };
+    bar.visible = false; ball.visible = false; A.bump[i].visible = !!L.bump && L.ph !== 'idle';
+    if (!S.laneOpen(i)) { for (let k = 0; k < 10; k++) A.pins.setMatrixAt(i * 10 + k, NONE); return screen(A.tv[i], L, i, S, t); }
+    if (L.ph === 'roll' && L.R) { const F = L.R.frames, f = L.t * HERTZ, a = F[Math.min(F.length - 1, f | 0)], n = F[Math.min(F.length - 1, (f | 0) + 1)], e = f % 1; a.p.forEach((p, k) => p ? put(k, p[0], p[1], p[4], p[2], p[3]) : A.pins.setMatrixAt(i * 10 + k, NONE)); if (a.b) { const b2 = n.b || a.b, r = BALLS[L.R.ball].r, y = a.b[1] + (b2[1] - a.b[1]) * e, drop = Math.max(0, .22 - L.t * 1.6); ball.visible = true; ball.material = A.skin[L.R.ball]; ball.scale.setScalar(r); ball.position.set(x + a.b[0] + (b2[0] - a.b[0]) * e, DECK + r + a.b[2] + drop, FOUL - y); ball.rotation.set(-(a.b[3] + (b2[3] - a.b[3]) * e), .4, 0, 'YXZ'); } }
+    else if (L.ph === 'sweep' && L.R) { // the bar comes down, standing pins are lifted, the rest is pushed out
+      const u = L.t / SWEEP * 2.6, F = L.R.frames[L.R.frames.length - 1], T = q && turn(q.rolls), same = T && T.f === q.f && !T.fresh, down = u < .35 ? 1 - ease(u / .35) : u > 2.1 ? ease((u - 2.1) / .4) : 0, back = ease((u - .8) / .6) * (1 - ease((u - 1.45) / .5)), z = 8.05 + back * 1.5, up = u < .35 ? 0 : u < .8 ? ease((u - .35) / .45) : u < 1.55 ? 1 : 1 - ease((u - 1.55) / .7);
+      bar.visible = u < 2.5; bar.position.set(x, .27 + down * .6, FOUL - z); for (let k = 0; k < 10; k++) { const p = F.p[k], s = SPOT[k]; if (u > 1.5 ? same ? L.up[k] : true : L.up[k] && same) put(k, u > 1.5 || !p ? s[0] : p[0], u > 1.5 || !p ? s[1] : p[1], up * .85, 0, 0); else if (u <= 1.5 && p) { const y = Math.max(p[1], u > .8 ? z + .06 : 0); if (y < 9.55) put(k, p[0], y, 0, p[2], p[3]); else A.pins.setMatrixAt(i * 10 + k, NONE); } else A.pins.setMatrixAt(i * 10 + k, NONE); } }
+    else { const up = L.ph === 'idle' ? ALL : L.up; for (let k = 0; k < 10; k++) if (up[k]) put(k, SPOT[k][0], SPOT[k][1], 0, 0, 0); else A.pins.setMatrixAt(i * 10 + k, NONE); }
+    screen(A.tv[i], L, i, S, t);
+  });
+  A.pins.instanceMatrix.needsUpdate = true;
+  const me = S.myLane(), ready = S.bowlReady(), p = S.p, vx = sin(p.yaw), vy = -cos(p.yaw), h = B.hold; A.dots.forEach((m, i) => { const d = .35 + i * .42 + (t * .5 % .42), X = me ? p.x + vx / vy * (d + p.z - FOUL) : 0; m.visible = ready && Math.abs(X - me.x) < .53; if (m.visible) { m.position.set(X, DECK + .006, FOUL - d); m.material.opacity = .85 * (1 - i / 15); m.material.color.set(h ? '#ffd23f' : '#ffffff'); } });
+  A.hand.visible = !!B.hand && S.where === 'alley'; if (A.hand.visible) { const w = S.bowlPower(), r = BALLS[B.hand].r; A.hand.material = A.skin[B.hand]; A.hand.scale.setScalar(r); A.hand.position.set(.2 + (h ? h.spin * .02 : 0), -.27 - w * .1 + sin(t * 2) * .004, -.56 + w * .3); A.hand.rotation.set(1.05 + w * .8, -.2 + (h ? h.spin * .8 : 0), 0); }
+}
+function hud(W, S) {
+  const A = W.alleyM, L = S.myLane(), el = A.hud, show = !!L && S.where === 'alley'; if (el.hidden === show) el.hidden = !show; if (!show) return; const q = L.P[L.cur], h = S.bowl.hold, B = S.bowl; let s = '';
+  if (h) { const p = S.bowlPower(); s = `<b>${p > .92 ? 'Too hard: it will go wild' : 'Let go to throw'}</b><div class="pw"><i style="width:${(p * 100).toFixed(0)}%;background:${p > .92 ? 'var(--red)' : 'var(--gold)'}"></i></div><div class="sp"><i style="left:${(50 + h.spin * 46).toFixed(0)}%"></i></div><small>Move the mouse left or right to curve the ball</small>`; }
+  else if (L.ph === 'over') s = `<b>${L.say}</b>`; else if (L.ph === 'sweep' && L.t < 1.9) s = `<b class="big">${L.say}</b>`; else if (L.ph === 'roll') s = ''; else if (!q.you) s = `${q.name} is bowling`;
+  else if (L.ph === 'wait') s = !B.hand ? '<b>Your turn</b>Take a ball from the rack to the right of your lane' : S.bowlReady() ? '<b>Aim with the mouse</b>Hold the mouse button or E, and let go to throw' : `<b>Lane ${L.i + 1}</b>Stand at the line and look at the pins`; else s = '';
+  if (A.said !== s) { A.said = s; el.innerHTML = s; el.style.visibility = s ? '' : 'hidden'; }
+}
+const clerks = P.clerks; P.clerks = function (S, t, who, put, p) {
+  clerks.call(this, S, t, who, put, p); const A = this.alleyM; if (!A || !this.lanesIn.visible) return; const far = hyp(p.x - 16, p.z + 18); if (far > 45) return; drawLanes(this, S, t); const B = S.bowl, al = S.alley; if (far > 34) return;
+  const still = (id, tone, x, z, h, job) => { const o = { id: 1, tone, walk: 0, path: [], state: '' }, Q = who(id, o, job); if (Q) { Q.g.position.set(x, 0, z); Q.g.rotation.y = h; Q.pose(o, t, 0); Q.face(t, p); if (Q.card) Q.card.visible = false; } };
+  if (!al.own || al.staff.includes('clerk')) still('shoeclerk', 61, 20.3, -18.7, 0, 'cashier'); if (al.staff.includes('tech')) still('lanetech', 27, 22.4, -20.2, -.6, 'cook');
+  const now = new Map(); for (const L of B.L) L.P.forEach((q, k) => { if (!q.you) now.set(q.id, [L, k === L.cur]); });
+  for (const [id, o] of B.folk) {
+    const n = now.get(id); if (this.lv > 1 && !(n && n[1]) && !o.path.length && id !== 'foe') continue; const Q = who('bw' + id, o); if (!Q) continue; Q.g.position.set(o.x, 0, o.z); Q.g.rotation.y = o.h; Q.pose(o, t, o.sit ? .54 : 0); if (Q.card) Q.card.visible = false; const L = n && n[0], cur = n && n[1], arm = Q.arm[1], set = (a, j) => { arm.rotation.set(a, 0, 0); arm.j.rotation.set(j, 0, 0); };
+    if (!cur) { Q.arm[0].rotation.z = 0; continue; } const ball = A.balls[L.i]; let a = null, j = -.3;
+    if (L.ph === 'wait') { a = -.55; j = -1.25; } else if (L.ph === 'aim') { const u = L.t; if (u < .55) { a = -.55; j = -1.25; } else if (u < 1.1) { const e = ease((u - .55) / .55); a = -.55 + e * 1.45; j = -1.25 + e * 1.15; } else { const e = ease((u - 1.1) / .4); a = .9 - e * 1.5; j = -.1; } } else if (L.ph === 'roll' && L.t < .9) { a = -1.9 + ease((L.t - .3) / .6) * 1.7; j = -.3; }
+    if (a !== null) set(a, j); if (L.ph === 'sweep' && L.big && !o.path.length) { const k = .12 * sin(t * 14); Q.arm[0].rotation.set(-2.7 + k, 0, -.2); arm.rotation.set(-2.7 - k, 0, .2); } else Q.arm[0].rotation.z = 0;
+    if (L.ph === 'wait' || L.ph === 'aim') { const y0 = 1.36, r = .27, w = a + j, f = -sin(a) * r - sin(w) * .33, y = y0 - cos(a) * r - cos(w) * .33, s = sin(o.h), c = cos(o.h); ball.visible = true; ball.material = A.skin[(L.P[L.cur].skill || 0) > .5 ? 'heavy' : 'light']; ball.scale.setScalar(.107); ball.position.set(o.x + s * f + c * .22, y - .05, o.z + c * f - s * .22); ball.rotation.set(w, o.h, 0); }
+  }
+};
+const frame = P.frame; P.frame = function (S, ...a) { const r = frame.call(this, S, ...a); if (this.alleyM) { hud(this, S); if (S.where === 'home') this.alleyM.hand.visible = false; } return r; };
+})();
