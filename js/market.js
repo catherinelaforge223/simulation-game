@@ -17,19 +17,22 @@ P.shopper = function (mid) { // mid = already between the shelves
   if (mid) { Object.assign(g, a, { state: 'look', t: 1 + rnd() * 5 }); } else { g.x = 81.3 + g.side * 13; g.z = 47.7; g.path = [...IN, ...way(IN[2], a)]; } this.shoppers.push(g); return g;
 };
 P.customers = function (dt) {
-  const p = this.p, by = hyp(p.x - 80, p.z - 36) < 75; if (!by) { this.shoppers = []; this.lane = null; this.nextS = 0; return; } if (!this.shoppers.length && !this.nextS) { for (let i = 0; i < 3; i++) this.shopper(1); this.nextS = 12; }
-  const h = this.s.min / 60; if ((this.nextS -= dt) <= 0) { if (this.shoppers.length < (h > 7 && h < 21 ? 5 : 2)) this.shopper(); this.nextS = 14 + rnd() * 16; }
-  const L = this.lane; if (L) { const n = Math.floor(L.t / PACE); L.t += dt; if (Math.floor(L.t / PACE) > n && n < L.items.length) this.fx('beep', 74, 42.5); if (L.t > L.items.length * PACE + 1.4) { if (L.who) { L.who.state = 'out'; L.who.bag = 1; L.who.path = [...OUT, { x: 78.8 + L.who.side * 14, z: 47.7 }]; } this.lane = null; } }
+  const p = this.p, by = hyp(p.x - 80, p.z - 36) < 75; if (!by) { this.shoppersGo(); this.shoppers = []; this.lane = null; this.nextS = 0; return; } if (!this.shoppers.length && !this.nextS) { for (let i = 0; i < Math.min(3, this.shopperMost(this.s.min / 60) || (this.grocer.own ? 0 : 3)); i++) this.shopper(1); this.nextS = 12; }
+  const h = this.s.min / 60; if ((this.nextS -= dt) <= 0) { if (this.shoppers.length < this.shopperMost(h)) this.shopper(); this.nextS = this.shopperGap(); }
+  const L = this.lane; if (L && this.laneOwn(L, dt)) { /* you are the cashier: grocer.js */ } else if (L) { const n = Math.floor(L.t / PACE); L.t += dt; if (Math.floor(L.t / PACE) > n && n < L.items.length) this.fx('beep', 74, 42.5); if (L.t > L.items.length * PACE + 1.4) this.laneDone(L); }
   const Q = this.shoppers.filter(g => g.state === 'line'), you = p.z < 200 && !p.in && this.s.wagon && this.cartSum().n && hyp(p.x - 73.5, p.z - 43.6) < 3.4; // they let you go first
   Q.forEach((g, k) => { const q = LINE(k); if (g.k !== k) { g.k = k; g.path = g.path.length > 1 ? g.path.slice(0, -1).concat(q) : [q]; } if (!g.path.length) g.face = k < 3 ? 1.57 : 0; if (!k && !g.path.length && !this.lane && !you) { g.state = 'pay'; g.face = Math.PI; this.lane = { who: g, items: g.got.slice(), t: 0 }; } });
   for (const g of this.shoppers) {
     if (g.path.length) { const q = g.path[0], dx = q.x - g.x, dz = q.z - g.z, d = hyp(dx, dz), a = Math.atan2(dx, dz); g.h = wrap(g.h + wrap(a - g.h) * Math.min(1, dt * 8)); const ahead = o => { const x = o.x - g.x, z = o.z - g.z; return hyp(x, z) < .85 && Math.abs(wrap(Math.atan2(x, z) - a)) < .8; }; if (!p.in && ahead(p) && (g.held = (g.held || 0) + dt) < 3) continue; if (g.held >= 3 && !ahead(p)) g.held = 0; const m = Math.min(d, g.v * dt); if (d > .001) { g.x += dx / d * m; g.z += dz / d * m; } g.walk += m; if (d - m < .02) g.path.shift(); if (g.path.length) continue; g.walk = 0; if (g.state === 'out') g.gone = true; else if (g.state === 'go') { g.state = 'look'; g.t = 2.5 + rnd() * 4; g.face = Math.PI; } continue; }
     if (g.face !== undefined) g.h = wrap(g.h + wrap(g.face - g.h) * Math.min(1, dt * 6));
     if (g.state === 'look' && !p.in && hyp(p.x - g.x, p.z - g.z) < 1) { const q = SHELVES.reduce((a, b) => hyp(b.x - g.x, b.z + 1 - g.z) < hyp(a.x - g.x, a.z + 1 - g.z) ? b : a), s = g.x + (g.x < p.x ? -1 : 1) * dt * 1.6; if (Math.abs(s - q.x) < 1.7) g.x = s; } // they make room for you
-    if (g.state === 'look' && (g.t -= dt) <= 0) { g.got.push(g.want.shift()); if (g.want.length) { g.path = way(g, spot(g.want[0])); g.state = 'go'; } else { g.state = 'line'; g.k = -1; g.path = [...way(g, { x: 70.75, z: 40.3 }).slice(0, -1), ...TO_TILL.slice(1), LINE(0)]; } }
+    if (g.state === 'look' && (g.t -= dt) <= 0) { this.shopperTakes(g); if (g.want.length) { g.path = way(g, spot(g.want[0])); g.state = 'go'; } else if (!g.got.length) { this.shopperEmpty(); g.state = 'out'; g.path = [...way(g, IN[2]), ...OUT.slice(1), { x: 78.8 + g.side * 14, z: 47.7 }]; } else if ((g.self = this.shopperSelf(g)) >= 0) { const m = SELF[g.self]; g.state = 'self'; g.t = 2 + g.got.length * 1.3; g.path = [...way(g, { x: m.x, z: 40.3 }), { x: m.x, z: m.z - 1.12 }]; g.face = 0; } else { g.state = 'line'; g.k = -1; g.path = [...way(g, { x: 70.75, z: 40.3 }).slice(0, -1), ...TO_TILL.slice(1), LINE(0)]; } }
+    if (g.state === 'self' && (g.t -= dt) <= 0) { this.shopperPaid(g); g.self = -1; g.bag = 1; g.state = 'out'; g.path = [{ x: g.x, z: 40.3 }, IN[2], ...OUT.slice(1), { x: 78.8 + g.side * 14, z: 47.7 }]; }
   }
   this.shoppers = this.shoppers.filter(g => !g.gone);
 };
+
+P.laneDone = function (L) { if (L.who) { L.who.state = 'out'; L.who.bag = L.none ? 0 : 1; if (L.none) L.who.got = []; L.who.path = [...OUT, { x: 78.8 + L.who.side * 14, z: 47.7 }]; } this.lane = null; };
 
 /* ---------- the self-checkout ---------- */
 P.coLeft = function () { const n = { ...this.s.cart }, C = this.co; if (C) { for (const k of C.bag) n[k]--; if (C.hand) n[C.hand]--; } return Object.entries(n).flatMap(([k, q]) => Array(Math.max(0, q)).fill(k)); }; // what is still in the cart
@@ -58,6 +61,6 @@ const step = P.step; P.step = function (dt, inp) {
   step.call(this, dt, inp); this.customers(dt); const C = this.co; if (!C) return; const m = SELF[C.i], p = this.p;
   if (p.in || this.where !== 'shop' || !this.s.wagon || hyp(p.x - m.x, p.z - m.z) > 1.75) return this.coStop(); C.t += dt; if (C.hand && !C.ok && C.t > .3) { const f = this.focus(); if (f && f.id === 'co-scan') this.coScan(); } // moving it over the glass is enough
 };
-Object.assign(G, { COOL, PACE });
+Object.assign(G, { COOL, PACE, MWAY: way });
 if (typeof module !== 'undefined') module.exports = G;
 })(typeof window !== 'undefined' ? window : globalThis);
