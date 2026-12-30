@@ -132,6 +132,6 @@ P.live = function (S, dt) { const t = S.t, p = S.p, C = this.cam.position, M = n
     for (let e = 0; e < 2; e++) { const i = o.k * 2 + e; if (!fly) { B.inner.setMatrixAt(i, T.z); B.outer.setMatrixAt(i, T.z); continue; } const base = e ? T.n.multiplyMatrices(T.m, T.flip) : T.n.copy(T.m), J = T.j || (T.j = new M4()), L = T.l || (T.l = new M4()); J.makeRotationZ(a).setPosition(.035, .13, .01); base.multiply(J); B.inner.setMatrixAt(i, base); L.makeRotationZ(b).setPosition(.138, 0, 0); base.multiply(L); B.outer.setMatrixAt(i, base); }
   }
   for (const m of [B, B.fold, B.inner, B.outer]) m.instanceMatrix.needsUpdate = true;
-  if (!this.taxis && this.cars.length) { this.taxis = 1; this.cars.forEach((m, k) => { if (k % 3 === 0) { const q = new Batch(); q.kind(K.neon).box(0, 1.68, -.3, .7, .2, .24, '#fff2c0'); q.kind(0).box(0, 1.56, -.3, .8, .04, .3, D); m.add(q.mesh()); } }); }
+  if (!this.taxis && this.cars.length) { this.taxis = 1; this.cars.forEach((m, k) => { if (k % 3 === 0) { const q = new Batch(); q.kind(K.neon).box(0, 1.6, -.4, .7, .17, .2, '#fff2c0'); q.kind(0).box(0, 1.495, -.4, .78, .05, .26, D); m.add(q.mesh()); } }); }
 };
 })();

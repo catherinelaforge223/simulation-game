@@ -1,7 +1,7 @@
 /* The town outside: buildings, streets, everything on the pavement, the sky and the people walking about. World (world.js) calls these. */
 (function () {
 'use strict';
-const G = window.G, T3 = window.THREE, { Batch, SURF, sign, carBody } = G.kit, { SOLID, FLAT, VR, HR, DINER, SHOP } = G, V3 = T3.Vector3, M4 = T3.Matrix4, C3 = T3.Color, sin = Math.sin, cos = Math.cos, PI = Math.PI;
+const G = window.G, T3 = window.THREE, { Batch, SURF, sign } = G.kit, { SOLID, FLAT, VR, HR, DINER, SHOP } = G, V3 = T3.Vector3, M4 = T3.Matrix4, C3 = T3.Color, sin = Math.sin, cos = Math.cos, PI = Math.PI;
 const K = G.KIND, frac = v => v - Math.floor(v), h1 = (a, b = 0) => frac(Math.abs(sin(a * 12.9898 + b * 78.233)) * 43758.5453);
 
 /* ---------- shapes ---------- */
@@ -68,7 +68,7 @@ const PROPS = {
   swing(b) { b.kind(K.metal); for (const u of [-1.9, 1.9]) for (const q of [-1, 1]) b.box(u, 1.2, q * .4, .08, 2.55, .08, '#2f6f73', 0, q * .32); b.cyl(0, 2.4, 0, .05, 3.9, '#2f6f73', .05, 0, PI / 2); for (const u of [-.9, .9]) { for (const q of [-.22, .22]) b.box(u + q, 1.45, 0, .015, 1.9, .015, '#555'); b.kind(K.board).box(u, .5, 0, .52, .05, .24, '#c8372f'); b.kind(K.metal); } },
   gazebo(b) { b.kind(0).box(0, 1.5, 0, .2, 3, .2, '#fbf7ec'); },
   tower(b) { b.kind(K.metal); for (let k = 0; k < 4; k++) { const a = k * PI / 2 + PI / 4; b.put(G.kit.CG, cos(a) * 2, 5, sin(a) * 2, .13, 10.2, .13, '#8b9597', -a, 0, .06); } for (const y of [3, 6.5]) for (const q of [-1, 1]) { b.box(0, y, q * 1.5, 3.1, .08, .08, '#8b9597'); b.box(q * 1.5, y, 0, .08, .08, 3.1, '#8b9597'); } b.kind(K.wall).cyl(0, 12, 0, 2.6, 4, '#d8d2c0'); b.kind(0).cyl(0, 12, 0, 2.63, .9, '#c8372f'); b.kind(K.roof).put(CONE, 0, 14.8, 0, 2.9, 1.7, 2.9, '#6b4a3e'); b.kind(K.metal).cyl(0, 5, 0, .16, 10, '#8b9597'); },
-  car(b, s) { carBody(b, ['#8f2f2a', '#2f5c73', '#e8e3d6', '#4a5f8a', '#5d7448', '#2a2e31', '#b9b2a2', '#7a4a5a', '#d2a03c'][s.c], s.e); for (const x of [-.8, .8]) for (const z of [1.36, -1.36]) { b.kind(K.rubber).cyl(x, .33, z, .33, .22, '#1b1c1e', .33, 0, PI / 2); b.kind(K.metal).cyl(x, .33, z, .19, .24, '#b9bfbf', .19, 0, PI / 2); } }
+  car(b, s) { const e = b.T.elements; G.parked.push({ x: e[12], z: e[14], h: Math.atan2(e[8], e[10]), c: s.c, e: s.e ? 1 : 0 }); } // drawn in mycar.js
 };
 
 /* ---------- the town itself ---------- */
