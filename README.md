@@ -148,7 +148,8 @@ The start screen has Continue game, Load game, New game, Options, Quit game, and
 - `js/counter.js`: how the computer, the special's board, the courier and the delivered bags look
 - `js/store.js`: how the supermarket's sections, tills and groceries look
 - `js/post.js`: soft shade in corners, the glow round lamps and neon, contrast (highest detail only)
-- `js/extra.js`: grass, leaves and the fronts of the machines
+- `js/nature.js`: trees, bushes, grass, wild flowers, and the petals and leaves on the wind
+- `js/extra.js`: the fronts of the machines, and leaves for plants in pots
 - `js/petlooks.js`: the shelter's dogs and cats, and how they move
 - `js/shelter.js`: the shelter, the pet supplies, the leash and the toys
 - `js/looks.js`: how you look: your hair, your face and everything you can wear

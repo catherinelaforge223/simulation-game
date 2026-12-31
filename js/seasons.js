@@ -35,10 +35,10 @@ const town = P.town; P.town = function () {
   town.call(this); const Y = this.year = { on: -2, w: new T3.Group(), a: new T3.Group(), snow: falls(1500), leaf: falls(170, 1) }; let b = new Batch(); winter(b, Y.w); Y.w.add(...b.split(52, 150)); b = new Batch(); autumn(b); Y.a.add(...b.split(52, 150)); for (const m of Y.w.children) m.castShadow = false; Y.w.visible = Y.a.visible = false; this.out.add(Y.w, Y.a, Y.snow, Y.leaf); void sign;
 };
 const frame = P.frame; P.frame = function (S, dt, ...r) {
-  const home = S.where === 'home', n = S.season, Y = this.year; SURF.u.season.value = home ? -1 : n; if (Y.on !== n) { Y.on = n; Y.w.visible = n === 3; Y.a.visible = n === 2; this.grassM.color.set(['#ffffff', '#fff3d0', '#ffc27a', '#ffffff'][n]); }
+  const home = S.where === 'home', n = S.season, Y = this.year; SURF.u.season.value = home ? -1 : n; if (Y.on !== n) { Y.on = n; Y.w.visible = n === 3; Y.a.visible = n === 2; }
   for (const [o, on] of [[Y.snow, n === 3], [Y.leaf, n === 2]]) { o.visible = on && this.lv < 3 && !home; if (o.visible) { const u = o.material.uniforms; u.t.value = S.t; u.h.value = this.r.domElement.height; u.dim.value = 1 - (this.night || 0) * .62; } }
   frame.call(this, S, dt, ...r);
 };
-const live = P.live; P.live = function (S, dt) { live.call(this, S, dt); if (S.season === 3) { for (const t of this.grass) t.visible = false; if (this.alive) this.alive.wings.visible = false; } };
+const live = P.live; P.live = function (S, dt) { live.call(this, S, dt); if (S.season === 3) { if (this.alive) this.alive.wings.visible = false; } };
 Object.assign(G, { pumpkinOn: pumpkin });
 })();

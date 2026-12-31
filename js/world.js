@@ -7,29 +7,36 @@ const BG = new T3.BoxGeometry(1, 1, 1), CG = new T3.CylinderGeometry(1, 1, 1, 16
 /* One material for everything that stands still. Each corner of a mesh knows its colour and what it is made of (KIND), and the pattern is worked out from where it is in the world, so there are no pictures to load. */
 /* what gives light leaves a mark in the picture's alpha, so that only that glows (js/post.js), and not every white plate */
 G.shine = m => { if (m.transparent) { m.blending = T3.CustomBlending; m.blendSrcAlpha = T3.ZeroFactor; m.blendDstAlpha = T3.OneMinusSrcAlpha; } else m.onBeforeCompile = q => { q.fragmentShader = q.fragmentShader.replace('#include <opaque_fragment>', '#include <opaque_fragment>\ngl_FragColor.a=0.;'); }; return m; };
-const KIND = ['', 'brick', 'board', 'wall', 'roof', 'road', 'pave', 'grass', 'leaf', 'bark', 'glass', 'lit', 'store', 'metal', 'cloth', 'stone', 'water', 'gravel', 'dirt', 'paint', 'bulb', 'neon', 'tower', 'car', 'tile', 'rubber', 'wood', 'plaster', 'panel', 'quarry', 'check'].reduce((o, k, i) => { if (k) o[k] = i; return o; }, {});
+const KIND = ['', 'brick', 'board', 'wall', 'roof', 'road', 'pave', 'grass', 'leaf', 'bark', 'glass', 'lit', 'store', 'metal', 'cloth', 'stone', 'water', 'gravel', 'dirt', 'paint', 'bulb', 'neon', 'tower', 'car', 'tile', 'rubber', 'wood', 'plaster', 'panel', 'quarry', 'check', 'trunk'].reduce((o, k, i) => { if (k) o[k] = i; return o; }, {});
 /* the seasons (0 spring to 3 winter, -1 = indoors): blossom, dry grass, red and yellow leaves, and snow on what lies outside. uI = the buildings you can go into, where no snow falls */
 const INSIDE = 'uniform float uS;uniform vec4 uI[16];float dry(vec3 p){float o=1.;for(int i=0;i<16;i++){vec4 b=uI[i];if(p.x>b.x&&p.z>b.y&&p.x<b.z&&p.z<b.w&&p.y<3.3)o=0.;}return o;}', NOISE = 'float hs(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}';
-const YEAR = `if(uS>-.5&&(k==4||k==5||k==6||k==7||k==8||k==17||k==18)){float green=step(c.r*1.02,c.g),l=dot(c,vec3(.3,.6,.1)),t=ns(sP.xz*.11);
+const LAWN = 'vec3 lawn(vec2 q){float l=ns(q*.055)*.6+ns(q*.21)*.4,d=smoothstep(.55,.85,ns(q*.11+40.));return vec3(.8,.88,.72)*(.72+.42*l+.14*ns(q*1.7))*mix(vec3(1.),vec3(1.22,1.07,.7),d*.6)*mix(vec3(1.),vec3(.78,1.,.8),smoothstep(.5,.8,ns(q*.4+9.))*.5);}';
+const YEAR = `if(uS>-.5&&(k==31||k==4||k==5||k==6||k==7||k==8||k==17||k==18)){float green=step(c.r*1.02,c.g),l=dot(c,vec3(.3,.6,.1)),t=ns(sP.xz*.11);
 if(uS<.5){if(k==8)c=mix(c,vec3(.93,.55,.66)*(.5+l*2.2),green*step(c.b,c.r)*step(1.6,sP.y)*smoothstep(.56,.64,ns(sP.xz*.16+5.))*(.55+.45*step(.45,hs(floor(sP.xz*7.+sP.y*5.)))));}
 else if(uS<1.5){if(k==7)c*=vec3(1.1,1.03,.82);}
-else if(uS<2.5){if(k==7){c*=vec3(1.32,1.02,.62);c=mix(c,mix(vec3(.7,.28,.05),vec3(.78,.5,.1),hs(floor(sP.xz*5.)+3.)),.75*step(.9,hs(floor(sP.xz*5.)))*dry(sP));}else if(k==8)c=mix(c,mix(mix(vec3(.72,.12,.05),vec3(.86,.34,.05),smoothstep(.3,.5,t)),vec3(.88,.62,.1),smoothstep(.5,.7,t))*(.25+l*2.6),green*step(c.b,c.r)*.92*dry(sP));}
+else if(uS<2.5){if(k==7){c*=vec3(1.32,1.02,.62);vec2 lc=floor(sP.xz*6.),lp=fract(sP.xz*6.)-.5-(vec2(hs(lc+7.),hs(lc+13.))-.5)*.3;float la=hs(lc+3.)*6.28;lp=mat2(cos(la),sin(la),-sin(la),cos(la))*lp;c=mix(c,mix(vec3(.62,.2,.04),vec3(.74,.45,.08),hs(lc+5.))*(.8+.4*step(0.,lp.x)),.9*step(.8,hs(lc))*step(abs(lp.x)*2.2+lp.y*lp.y*7.,.34)*dry(sP));}else if(k==8)c=mix(c,mix(mix(vec3(.72,.12,.05),vec3(.86,.34,.05),smoothstep(.3,.5,t)),vec3(.88,.62,.1),smoothstep(.5,.7,t))*(.25+l*2.6),green*step(c.b,c.r)*.92*dry(sP));}
 else{float m=ns(sP.xz*.4)*.6+ns(sP.xz*1.9)*.4,up=smoothstep(.12,.6,n.y),h=step(2.,sP.y),a=k==7||k==18?.93:k==5?mix(.1+.5*smoothstep(.45,.75,m),.94,h):k==6?mix(.25+.6*smoothstep(.4,.6,m),.94,h):k==8?.72+.25*m:.95;if(k==8){c=mix(c,c*vec3(1.05,.92,.8),.6);up=smoothstep(-.1,.7,n.y);}if(k==7)c*=.8;c=mix(c,vec3(.83,.88,.94)*(.93+.1*m),a*up*dry(sP));}}`;
 G.INDOORS = Array.from({ length: 16 }, () => new T3.Vector4(1e6, 1e6, 1e6, 1e6)); const SEAS = { value: -1 };
 const SURF = new T3.MeshStandardMaterial({ vertexColors: true, roughness: .8 }); SURF.u = { night: { value: 0 }, time: { value: 0 }, season: SEAS }; SURF.onBeforeCompile = m => {
   Object.assign(m.uniforms, { uN: SURF.u.night, uT: SURF.u.time, uS: SEAS, uI: { value: G.INDOORS } }); m.vertexShader = m.vertexShader.replace('#include <common>', '#include <common>\nattribute float kind;varying float sK;varying vec3 sP,sN;').replace('#include <begin_vertex>', '#include <begin_vertex>\nsK=kind;sP=position;sN=normal;');
   m.fragmentShader = m.fragmentShader.replace('#include <common>', `#include <common>
 uniform float uN,uT;varying float sK;varying vec3 sP,sN;float sR,sM,sA;vec3 sG,sB;
-${NOISE}${INSIDE}
+${NOISE}${LAWN}${INSIDE}
 float gap(vec2 f,vec2 w,vec2 a){vec2 e=min(f,1.-f);return 1.-min(smoothstep(w.x-a.x,w.x+a.x,e.x),smoothstep(w.y-a.y,w.y+a.y,e.y));}`).replace('#include <color_fragment>', `#include <color_fragment>
 {int k=int(sK+.5);vec3 n=normalize(sN),a=abs(n);vec2 q=a.y>.7?sP.xz:a.x>a.z?sP.zy:sP.xy;vec2 w2=fwidth(q);float fw=max(w2.x,w2.y),fine=clamp(1.3-fw*9.,0.,1.);sR=.82;sM=0.;sG=vec3(0.);sB=vec3(0.);vec3 c=diffuseColor.rgb;float big=ns(q*.6)*.6+ns(q*2.3)*.4,foot=a.y<.5?mix(.8,1.,smoothstep(0.,1.4,sP.y)):1.;
 if(k==1){vec2 s=vec2(.46,.155),u=q/s;float r=floor(u.y);u.x+=.5*mod(r,2.);vec2 e=floor(u);float m=gap(fract(u),vec2(.035,.09),w2/s+.01)*fine;c*=(.8+.38*mix(.5,hs(e),fine))*(.9+.2*big)*foot;c=mix(c,vec3(.52,.47,.4)*foot,m*.75);sR=.92;sB=n*0.;}
 else if(k==2){float u=q.y/.2,f=fract(u);c*=(.94+.1*hs(vec2(floor(u),3.)))*(.95+.1*big)*foot;c*=1.-.42*smoothstep(.86,1.,f)*fine;sR=.7;sB=vec3(0.,(f-.5)*.35*fine,0.);}
 else if(k==3||k==27){c*=(.9+.2*big)*(k==3?foot:1.)*(.97+.06*hs(floor(q*40.))*fine);sR=.95;}
 else if(k==4){vec2 s=vec2(.34,.26);float y=(a.y>.95?q.y:length(vec2(sP.y,a.x>a.z?sP.x:sP.z)));vec2 u=vec2(a.x>a.z?sP.z:sP.x,y)/s;float r=floor(u.y);u.x+=.5*mod(r,2.);float l=fract(u.y);c*=(.78+.42*hs(floor(u)))*(.9+.2*big);c*=1.-.4*fine*gap(fract(u),vec2(.04,.07),fwidth(u)*.7+.01);sR=.9;}
-else if(k==5){float f=ns(q*28.);c*=(.86+.2*big)*(.88+.24*mix(.5,f,fine));float z=ns(q*.35+9.);c*=1.-.16*smoothstep(.6,.75,z);float cr=abs(ns(q*.9+3.)-.5);c*=1.-.16*(1.-smoothstep(.0,.006+fw*.4,cr))*fine*step(.62,ns(q*.13));sR=.93;}
-else if(k==6){vec2 u=q/1.2;c*=(.92+.14*hs(floor(u)))*(.92+.16*big);c*=1.-.3*gap(fract(u),vec2(.012),fwidth(u)*.8+.004)*clamp(1.6-fw*5.,0.,1.);sR=.9;}
-else if(k==7){float l=ns(q*.055)*.6+ns(q*.21)*.4,s=ns(q*vec2(17.,23.));c*=.72+.42*l+.24*(mix(.5,s,fine)-.5)+.12*ns(q*1.7);c=mix(c,c*vec3(1.22,1.08,.72),smoothstep(.55,.85,ns(q*.11+40.))*.6);sR=1.;}
+else if(k==5){float f=ns(q*34.)*.6+ns(q*71.)*.4,st=ns(q*64.+11.),z=ns(q*.35+9.),g=ns(q*.08+3.);c*=(.84+.2*big)*(.92+.16*g)*(.86+.28*mix(.5,f,fine))*(1.+.3*smoothstep(.74,.9,st)*fine)*(1.-.12*smoothstep(.6,.75,z));sR=.93;sB=(vec3(f,.5,ns(q*37.+5.))-.5)*.5*fine;
+if(a.y>.7&&sP.y<.04&&sP.x>-127.&&sP.x<207.&&abs(sP.z)<77.){float dz=abs(mod(sP.z+35.,70.)-35.),dx=abs(mod(sP.x+80.,80.)-40.),o=min(dz,dx),u=dz<dx?dx:dz;
+if(o<6.9){float j=smoothstep(8.6,11.,u),m=mix(2.3,3.3,1.-smoothstep(17.,24.,u)),e=abs(o-m),v=ns(vec2(dz<dx?q.x:q.y,o*3.)*vec2(.12,1.)+7.),t=smoothstep(.42,.12,abs(e-.78))*j,d=smoothstep(.5,.05,e)*j,gt=smoothstep(5.7,6.75,o)*smoothstep(8.8,9.6,u);
+c*=1.-.17*t*(.5+v);sR-=.14*t;c*=1.-.2*d*smoothstep(.3,.75,v)*(.6+.8*ns(q*vec2(3.,3.)));c=mix(c,vec3(.115,.098,.072)*(.75+.5*f),gt*(.25+.5*ns(q*1.3)));
+float sm=abs(o-4.5-.05*(ns(q*.7)-.5));c*=1.-.35*j*smoothstep(.022+fw,.008,sm)*step(.35,ns(vec2(u*.09,floor(sP.x/80.)+3.)));}
+vec2 w=q+vec2(ns(q*1.6),ns(q*1.6+8.))*.9;float cr=abs(ns(w*.42+3.)-.5),cn=smoothstep(.56,.64,ns(q*.07+21.)),ln=1.-smoothstep(.006,.011+fw*.35,cr);c=mix(c,vec3(.028,.027,.027),ln*cn*.55*clamp(1.4-fw*7.,0.,1.));sR=mix(sR,.5,ln*cn*.8);float hc=abs(ns(w*2.1+31.)-.5);c*=1.-.32*(1.-smoothstep(.004,.012+fw,hc))*fine*smoothstep(.6,.7,ns(q*.19+4.));}
+c*=1.-.1*(1.-uN)*smoothstep(.45,.7,ns(sP.xz*.02+vec2(uT*.018,uT*.007)));}
+else if(k==6){vec2 u=q/1.2,e=floor(u);float g=gap(fract(u),vec2(.012),fwidth(u)*.8+.004)*clamp(1.6-fw*5.,0.,1.),f=ns(q*31.),st=smoothstep(.62,.8,ns(q*.8+17.));c*=(.88+.18*hs(e))*(.92+.16*big)*(.93+.14*mix(.5,f,fine))*mix(vec3(1.),vec3(.86,.83,.78),st*.7);c*=1.-.34*g;c=mix(c,vec3(.12,.17,.06),g*smoothstep(.55,.75,ns(q*.7+2.))*.65);sR=.9;sB=(vec3(f,.5,ns(q*29.+3.))-.5)*.25*fine;c*=1.-.1*(1.-uN)*smoothstep(.45,.7,ns(sP.xz*.02+vec2(uT*.018,uT*.007)));}
+else if(k==7){float s=ns(q*vec2(17.,23.))*.6+ns(q*vec2(41.,37.))*.4,e=smoothstep(.2,.1,ns(q*.9+9.));c*=lawn(q)*(.84+.4*(mix(.5,s,fine)-.5));c=mix(c,vec3(.16,.115,.06)*(.7+.6*s),e*.5);sB=(vec3(s,.5,ns(q*vec2(23.,17.)+5.))-.5)*.5*fine;sR=1.;}
 else if(k==8){float l=ns(sP.xz*5.+sP.y*3.)*.5+ns(sP.xy*11.+sP.z*7.)*.5;l=mix(.5,l,clamp(1.4-fw*3.,0.,1.));c*=.42+1.08*l+.14*n.y;sR=.9;sB=(vec3(ns(sP.xz*9.+sP.y*5.),ns(sP.xy*9.),ns(sP.yz*9.))-.5)*1.5*clamp(1.4-fw*4.,0.,1.);sG=c*.05*(1.-uN);}
 else if(k==9||k==26){float l=ns(k==9?vec2(q.x*16.,q.y*2.):vec2(q.x*2.5,q.y*16.));c*=.75+.45*l;sR=.85;}
 else if(k==10||k==11||k==12){float t=hs(floor(sP.xz*.37+sP.y*.31)+floor(sK));sR=.07;sM=.15;c*=k==12?1.:(.75+.5*ns(q*.8));if(k!=10)sG=(k==12?vec3(1.,.62,.3):mix(vec3(1.,.55,.22),vec3(1.,.72,.42),t))*uN*(k==12?.22+.5*smoothstep(.25,.8,ns(q*vec2(1.7,2.6)))+.25*smoothstep(1.4,2.8,sP.y):.4+.35*ns(q*1.6));}
@@ -38,7 +45,8 @@ else if(k==14){c*=.93+.1*ns(q*vec2(60.,60.))*fine+.04*big;sR=.95;sG=c*.12*(1.-uN
 else if(k==15){c*=(.88+.2*big)*(.95+.1*hs(floor(q*30.))*fine);sR=.88;}
 else if(k==16){sR=.06;sM=.1;float t=uT*.6;sB=vec3(ns(sP.xz*2.2+t)-.5,0.,ns(sP.xz*2.2-t+7.)-.5)*.22;c*=.85+.25*ns(sP.xz*1.4+t*.5);}
 else if(k==17||k==18){c*=.78+.28*mix(.5,hs(floor(q*22.)),fine)+.2*big;sR=1.;}
-else if(k==19){c*=.82+.25*ns(q*3.);sR=.8;}
+else if(k==19){float w=ns(q*5.)*.5+ns(q*19.)*.5;c*=.8+.25*ns(q*3.);if(a.y>.7&&sP.y<.05)c=mix(c,vec3(.1,.1,.098)*(.8+.4*ns(q*34.)),smoothstep(.5,.72,w)*(.35+.5*ns(q*.23+6.)));sR=.8;}
+else if(k==31){float o=atan(sP.x*3.,sP.z*3.),r=ns(vec2(q.x*17.+ns(q*3.)*2.,q.y*2.6)),r2=ns(vec2(q.x*38.,q.y*6.));if(c.b>.5){float b=step(.72,ns(vec2(q.x*3.,q.y*15.)))*.8;c=mix(c*(.85+.2*r2),vec3(.07,.06,.055),b);}else{c*=.5+.65*r+.3*r2;c=mix(c,vec3(.13,.19,.06)*(.6+.8*r2),smoothstep(.55,.8,ns(q*1.6+n.x*1.5))*smoothstep(1.5,0.,sP.y)*.6);}sB=vec3(r-.5,0.,r-.5)*.9*fine;sR=.95;}
 else if(k==20){sG=vec3(1.,.82,.52)*2.6*uN;}
 else if(k==21){sG=diffuseColor.rgb*(.15+1.2*uN);}
 else if(k==22){vec2 u=q/vec2(2.2,2.6),e=floor(u);float m=a.y>.5?0.:1.-gap(fract(u),vec2(.2,.24),fwidth(u)*.6+.02);c*=mix(1.,.5,m);sG=vec3(1.,.8,.5)*m*uN*step(.55,hs(e+floor(sP.xz*.02)))*.8;sR=.6;}
@@ -211,7 +219,7 @@ class World {
   puff(x, y, z, col, s) { if (this.fx.length > 60) return; const m = new T3.Mesh(SG, new T3.MeshBasicMaterial({ color: col, transparent: true, opacity: .5, depthWrite: false })); m.position.set(x + (Math.random() - .5) * .3, y, z + (Math.random() - .5) * .3); m.scale.setScalar(.05); this.s.add(m); this.fx.push({ m, t: 0, l: 1.3, v: .7, s: s * .5 }); }
   spot(x, y, z) { const v = new V3(x, y, z).project(this.cam); return v.z < 1 ? [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight] : null; }
 }
-G.World = World; G.Person = Person; G.food = food; G.KIND = KIND; G.kit = { Batch, SURF, sign, BG, CG };
+G.World = World; G.Person = Person; G.food = food; G.KIND = KIND; G.kit = { Batch, SURF, sign, BG, CG }; G.GLSL = { NOISE, LAWN };
 /* small pictures of the food for the tickets */
 G.pics = () => { const r = new T3.WebGLRenderer({ antialias: true, alpha: true }); r.setSize(96, 96); const s = new T3.Scene(), c = new T3.PerspectiveCamera(26, 1, .01, 10), l = new T3.DirectionalLight('#fff', 2.6); l.position.set(1, 2, 1.4); s.add(new T3.HemisphereLight('#fff', '#b9a68c', 2), l); const out = {}; for (const id in G.DISH) { const m = food(id), tall = G.DISH[id].drink; s.add(m); c.position.set(.3, tall ? .36 : .5, .55); c.lookAt(0, tall ? .09 : .03, 0); r.render(s, c); out[id] = r.domElement.toDataURL(); s.remove(m); } for (const id of G.PIES) { const m = G.pieMesh(id); s.add(m); c.position.set(.3, .55, .6); c.lookAt(0, .02, 0); r.render(s, c); out['w:' + id] = r.domElement.toDataURL(); s.remove(m); } r.dispose(); r.forceContextLoss(); return out; };
 })();
