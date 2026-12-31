@@ -108,6 +108,11 @@ The start screen has Continue game, Load game, New game, Options, Quit game, and
 - `js/keeper.js`, `js/keeperlooks.js`, `js/keeperscreen.js`: what every newer shop of your own shares: buying it, boxes, prices, staff, people and the till: the rules, how it looks and the screens
 - `js/dropshop.js`, `js/dropshoplooks.js`: the record store as a shop of your own
 - `js/petalshop.js`, `js/petalshoplooks.js`: the flower shop as a shop of your own, with bouquets you make by hand
+- `js/mudshop.js`, `js/mudshoplooks.js`: the pottery as a shop of your own, with the wheel, the glazing table, the kiln and orders
+- `js/findshop.js`, `js/findshoplooks.js`: the thrift store as a shop of your own, with bags to sort, treasures, fakes and haggling
+- `js/dotshop.js`, `js/dotshoplooks.js`: the gas station as a business of your own, with cars at the pumps
+- `js/hemshop.js`, `js/hemshoplooks.js`: the clothing store as a business of your own, with outfits for every occasion
+- `js/alleyout.js`: the back alleys: small houses, tiny shop windows, murals, umbrellas and lights
 - `js/grocer.js`, `js/grocerlooks.js`, `js/grocerscreen.js`: the supermarket as your own shop: stock, prices, the till, staff: the rules, how it looks and the screens
 - `js/bakery.js`, `js/bakerylooks.js`, `js/bakeryscreen.js`: the kitchen of the bakery: the recipes, every step of baking, and running the place when it is yours: the rules, how it looks and the screens
 - `js/ownplace.js`: the diner that runs itself, and you as a guest in it, without graphics. `js/ownscreen.js`: your menu card

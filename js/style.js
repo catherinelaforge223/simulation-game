@@ -94,9 +94,11 @@ G.meFresh = fresh; G.meLoad = o => {
 
 /* ---------- changing, buying, and the hairdresser ---------- */
 P.owns = function (k, id) { return this.s.me.own.includes(k + '.' + id); };
-P.noStyle = function (k, id) { const o = ALL[k + '.' + id], S = this.s; return !o ? 'There is no such thing' : this.owns(k, id) ? 'Yours' : S.cash < o.cost ? 'You need $' + Math.ceil(o.cost - S.cash) + ' more' : null; };
+P.myRack = function () { const S = this.s, A = this.where === 'thrift' ? S.find : this.where === 'style' ? S.chic : null; return A && A.own ? A : null; }; // in a shop of your own you just take it
+P.styleCost = function (k, id) { return this.myRack() ? 0 : ALL[k + '.' + id].cost; };
+P.noStyle = function (k, id) { const o = ALL[k + '.' + id], S = this.s, A = this.myRack(); return !o ? 'There is no such thing' : this.owns(k, id) ? 'Yours' : A && !A.n[k] ? 'That rack is empty' : S.cash < this.styleCost(k, id) ? 'You need $' + Math.ceil(o.cost - S.cash) + ' more' : null; };
 P.wear = function (k, id, c = 0) { const M = this.s.me; if (id === null) { if (!has(BARE, k)) return 'You need something on'; M.wear[k] = null; } else { if (!this.owns(k, id)) return 'That is not yours yet'; const o = ALL[k + '.' + id]; M.wear[k] = [id, o.c[c] ? c : 0]; } this.dressed(); return null; };
-P.buyStyle = function (k, id, c = 0) { const no = this.noStyle(k, id); if (no) return no; const o = ALL[k + '.' + id], S = this.s; S.cash -= o.cost; S.log.other += o.cost; S.me.own.push(k + '.' + id); this.fx('cash', this.p.x, this.p.z, { n: -o.cost }); this.say(o.name + ': yours, in every colour. It is in your closet at home.'); return this.wear(k, id, c); }; // you keep it on
+P.buyStyle = function (k, id, c = 0) { const no = this.noStyle(k, id); if (no) return no; const o = ALL[k + '.' + id], S = this.s, pay = this.styleCost(k, id), A = this.myRack(); S.cash -= pay; S.log.other += pay; if (A) A.n[k]--; S.me.own.push(k + '.' + id); this.fx(pay ? 'cash' : 'bag', this.p.x, this.p.z, pay ? { n: -pay } : undefined); this.say(o.name + ': yours, in every colour. It is in your closet at home.'); return this.wear(k, id, c); }; // you keep it on
 P.dressed = function () { this.ev.push({ k: 'me' }); this.save(); };
 P.body = function (k, v) { const L = { skin: SKINS, eyes: EYES, build: BUILDS }[k]; if (!L || !L[v]) return; this.s.me[k] = v; this.dressed(); };
 P.hairCost = function (q) { const M = this.s.me; return (q.hair !== M.hair ? HAIR[q.hair].cost : 0) + (q.tint !== M.tint ? TINTS[q.tint].cost : 0) + (q.beard !== M.beard ? BEARDS.find(b => b.id === q.beard).cost : 0); };

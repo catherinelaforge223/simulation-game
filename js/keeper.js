@@ -10,7 +10,7 @@ const money = n => '$' + Math.ceil(n).toLocaleString('en-US');
 G.keeper = C => {
   const { key, T, STAFF, UPS } = C, KINDS = Object.keys(T), each = f => Object.fromEntries(KINDS.map(k => [k, f(k)])), D = KEEP[key] = Object.assign({}, C, { KINDS, VAN, MOSTBOX, cost0: C.cost }), call = (f, ...a) => C[f] ? C[f](D, ...a) : undefined;
   const fresh = () => ({ own: 0, open: 1, staff: [], up: [], n: each(() => C.first), price: each(k => T[k].price), box: [], van: [], rep: 3, till: 0, took: 0, sold: 0, lost: 0, last: 0, ...(C.fresh ? C.fresh() : {}) });
-  Object.defineProperty(P, key, { get() { return this.s[key] || (this.s[key] = fresh()); } });
+  if (key in P) throw Error('The name ' + key + ' is taken'); Object.defineProperty(P, key, { get() { return this.s[key] || (this.s[key] = fresh()); } });
   const load = G.load; G.load = t => {
     const n = load(t); if (!n) return n; const A = n[key] = fresh(); let o; try { o = JSON.parse(t)[key]; } catch (e) { return n; } if (!o || typeof o !== 'object' || !o.own) return n;
     const num = (v, d, a, b) => typeof v === 'number' && Number.isFinite(v) ? Math.round(clamp(v, a, b)) : d, list = (L, T) => Array.isArray(L) ? [...new Set(L.filter(k => typeof k === 'string' && own(T, k)))] : [], obj = v => v && typeof v === 'object' ? v : {}, kind = v => typeof v === 'string' && own(T, v), boxes = L => (Array.isArray(L) ? L : []).filter(q => q && kind(q.g)).slice(0, MOSTBOX);
@@ -86,12 +86,13 @@ G.keeper = C => {
     const S = this, p = S.p; let L = things.call(S); if (p.in || p.sit || S.where !== C.where) return L; const a = A(S), B = now(S), h = B.held, open = (menu, id) => () => S.ev.push({ k: 'open', menu, id }), put = (id, x, z, y, text, act, o) => L.push({ id, x, z, y, text, act, r: 2.4, ...o });
     if (!a.own) { const q = L.find(t => t.id === C.counter); if (q) { q.alt = open(key + 'buy'); q.altText = 'Ask about buying the shop'; } return L; }
     if (h) { const q = C.shelf(h.g); L = []; put('fill', q.x, q.z, q.y || 1.1, C.say.fill(T[h.g]) + ', ' + h.n + ' left in the box', () => D.fill(S), { r: 2.4 }); put('dropbox', C.boxes.x, C.boxes.z, .5, 'Put the box down', () => D.drop(S)); return L; }
-    const q = has(S, 'till') ? null : D.ready(S), n = q ? D.count(q.bag) : 0, i = L.findIndex(t => t.id === C.counter), old = i >= 0 ? L.splice(i, 1)[0] : null, run = open(key + 'own'); put(C.counter, C.till.x, C.till.z, 1.2, q ? q.scan < n ? 'Scan, ' + (q.scan + 1) + ' of ' + n : 'Take the money, $' + (D.sum(S, q.bag) + (q.tip || 0)) : 'Run the shop', q ? () => D.serve(S) : run, { r: 2.5, ...(q ? { alt: run, altText: 'Run the shop' } : old ? { alt: old.act, altText: C.say.self } : {}) });
+    const q = has(S, 'till') ? null : D.ready(S), n = q ? D.count(q.bag) : 0, i = L.findIndex(t => t.id === C.counter), old = i >= 0 ? L.splice(i, 1)[0] : null, run = open(key + 'own'); put(C.counter, C.till.x, C.till.z, 1.2, q ? q.scan < n ? 'Scan, ' + (q.scan + 1) + ' of ' + n : 'Take the money, $' + (D.sum(S, q.bag) + (q.tip || 0)) : 'Run the shop', q ? () => D.serve(S) : run, { r: 2.5, ...(q ? { alt: run, altText: 'Run the shop' } : old && old.act ? { alt: old.act, altText: C.say.self } : {}) });
     if (a.box.length) { const b = a.box[0]; put('boxes', C.boxes.x, C.boxes.z, .5, 'Pick up a box: ' + T[b.g].name + ' (' + b.n + ')', () => D.grab(S), a.box.length > 1 ? { alt: () => { a.box.push(a.box.shift()); S.fx('pick', p.x, p.z); }, altText: 'Look at another box' } : {}); }
     call('things', S, L, put, open); return L;
   };
   G.TESTCASH += 2 * (C.cost + Object.values(UPS).reduce((s, u) => s + u.cost, 0)); return D;
 };
+P.keepGoal = function () { for (const D of Object.values(KEEP)) if (D.goal && this.where === D.where && this[D.key].own) return D.goal(this); return null; }; // what you are working on, for the screen
 Object.assign(G, { KEEP });
 if (typeof module !== 'undefined') module.exports = G;
 })(typeof window !== 'undefined' ? window : globalThis);

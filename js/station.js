@@ -13,7 +13,7 @@ P.putPies = function (h) { let n = 0; for (let i = h.length - 1; i >= 0; i--) if
 P.cut = function (h, room, left) { // slices of what the guests are waiting for
   let n = 0; for (const d of PIES) while (n < room && left[d] > 0 && this.slices(d) > 0) { left[d]--; this.s.pies[d]--; h.push({ k: 'plate', dish: d, age: 0 }); n++; } if (n) this.fx('plate', PIECES.pies.x, PIECES.pies.z); return n;
 };
-P.drop = function (h) { if (h.pie) this.putPies([h]); else this.pass.push(h); };
+P.stackPlate = function (h) { if (h.pie) this.putPies([h]); else this.pass.push(h); };
 
 /* a waitress takes a table everything it ordered in one go: she waits until all of it is ready, then picks it up in the pass, at the machines and from the pie warmer, and goes.
    Only when a table has waited too long, or the pass is nearly full, does she bring what there is. false = nothing to bring */

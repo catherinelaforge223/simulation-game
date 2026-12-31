@@ -5,7 +5,7 @@
 const G = window.G, T3 = window.THREE, { Batch, sign } = G.kit, K = G.KIND, P = G.World.prototype, sin = Math.sin, cos = Math.cos, PI = Math.PI, hyp = Math.hypot, h1 = (a, b = 0) => { const v = Math.abs(sin(a * 12.9898 + b * 78.233)) * 43758.5453; return v - Math.floor(v); };
 const box = (q, x, y, z, c, a = 0) => { q.at(x, z, a, y); q.kind(K.cloth).box(0, .17, 0, .5, .34, .38, '#c39a63'); q.kind(0).box(0, .342, 0, .5, .004, .07, '#e6d3a4'); q.box(0, .19, .192, .26, .13, .004, c); q.box(0, .19, .195, .2, .02, .004, '#fff6e0'); q.at(); };
 let mark = null; const asks = () => { if (mark) return mark; const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#fbf5e6'; g.beginPath(); g.arc(64, 54, 46, 0, 7); g.fill(); g.beginPath(); g.moveTo(44, 88); g.lineTo(64, 124); g.lineTo(84, 88); g.fill(); g.fillStyle = '#b93129'; g.font = '900 72px "Trebuchet MS", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('?', 64, 58); mark = new T3.CanvasTexture(c); mark.colorSpace = T3.SRGBColorSpace; return mark; };
-const wipe = g => { for (const m of g.children.slice()) { m.traverse(o => { if (o.geometry) o.geometry.dispose(); }); g.remove(m); } };
+G.askMark = asks; const wipe = g => { for (const m of g.children.slice()) { m.traverse(o => { if (o.geometry) o.geometry.dispose(); }); g.remove(m); } };
 
 /* O: in(W) and out(W) = the groups the room is in, sale = where the sign hangs, color(k), stock = where the clerk who fills up stands [x, z, turn], tone, bag = what somebody carries (a mesh), build(W, M, add), change(W, S, M, wipe), live(W, S, t, p, M, who), asks(q) = shows a ? */
 G.keeperLooks = (D, O) => {
