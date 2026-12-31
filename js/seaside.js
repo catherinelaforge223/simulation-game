@@ -20,12 +20,15 @@ function wild(x, z) { // without the road
   const r = hyp(x - HEAD.x, z - HEAD.z); if (r < 34) y = mix(y, HEAD.y, 1 - sm(9, 34, r)); return y;
 }
 for (const L of [WAY, SPUR]) for (const p of L) p[2] = wild(p[0], p[1]);
-function road(x, z) { let d = 1e9, y = 0, on = 0; if (x > -118 || x < -305 || z < -125 || z > 165) return { d, y, on }; [WAY, SPUR].forEach((L, i) => { for (const p of L) { const e = (p[0] - x) ** 2 + (p[1] - z) ** 2; if (e < d) { d = e; y = p[2]; on = i; } } }); d = Math.sqrt(d); return { d, y, on }; }
+/* how far you are from a line of points, and how high the line is there: between the points too, or a car goes up a hill like up a staircase */
+const along = (L, x, z) => { let m = 1e9, n = 0; for (let i = 0; i < L.length; i++) { const e = (L[i][0] - x) ** 2 + (L[i][1] - z) ** 2; if (e < m) { m = e; n = i; } } let d = Math.sqrt(m), y = L[n][2]; for (const i of [n - 1, n]) { const a = L[i], b = L[i + 1]; if (!a || !b) continue; const u = b[0] - a[0], v = b[1] - a[1], t = Math.min(1, Math.max(0, ((x - a[0]) * u + (z - a[1]) * v) / (u * u + v * v || 1))), e = hyp(a[0] + u * t - x, a[1] + v * t - z); if (e < d) { d = e; y = a[2] + (b[2] - a[2]) * t; } } return [d, y]; };
+const LIFTED = .085, tar = d => LIFTED * (1 - sm(HALF, HALF + .5, d)); // the tarmac lies a little above the land
+function road(x, z) { let d = 1e9, y = 0, on = 0; if (x > -118 || x < -305 || z < -125 || z > 165) return { d, y, on }; [WAY, SPUR].forEach((L, i) => { const [e, h] = along(L, x, z); if (e < d) { d = e; y = h; on = i; } }); return { d, y, on }; }
 const hill = (x, z) => { const y = wild(x, z); if (x > -150) return y; const r = road(x, z); return r.d < 15 ? mix(r.y, y, sm(6.5, 15, r.d)) : y; };
 /* what you stand on above the ground */
 const DECKS = [{ k: 'walk', x0: -307, x1: -294, z0: -92, z1: 92 }, { k: 'pier', x0: -400, x1: -307, z0: 3, z1: 15 }, { k: 'head', x0: -436, x1: -400, z0: -10, z1: 28 }, { k: 'quay', x0: -307, x1: -277, z0: 104, z1: 168 }, { k: 'dock', x0: -337, x1: -307, z0: 118, z1: 121.5 }, { k: 'dock', x0: -337, x1: -307, z0: 142, z1: 145.5 }];
 const STEPS = [-66, -28, 38, 74], SW = 2.2, deck = (x, z) => DECKS.find(d => x >= d.x0 && x <= d.x1 && z >= d.z0 && z <= d.z1); // the stairs from the boardwalk to the sand
-G.landY = (x, z) => { if (x > -129 || z > 199) return 0; if (deck(x, z)) return .02; const y = hill(x, z); if (x > -309 && x <= -307 && STEPS.some(s => Math.abs(z - s) < SW)) return mix(.02, y, (-307 - x) / 2); return Math.max(y, x > -150 ? 0 : LEVEL - 1.3); }; // deeper than that you swim
+G.landY = (x, z) => { if (x > -129 || z > 199) return 0; if (deck(x, z)) return .02; if (x > -150) return tar(road(x, z).d) * .3 * sm(-131, -150, x); const y = hill(x, z) + (x > -305 ? tar(road(x, z).d) : 0); if (x > -309 && x <= -307 && STEPS.some(s => Math.abs(z - s) < SW)) return mix(.02, y, (-307 - x) / 2); return Math.max(y, LEVEL - 1.3); }; // deeper than that you swim
 
 /* ---------- where you can go: asked for every place outside the old edge of town ---------- */
 const EDGES = { z0: -150, z1: 172 };
@@ -51,6 +54,6 @@ const BOATS = [[-314, 114.6, 0, 'sail'], [-326, 114.8, 0, 'row'], [-317, 125.2, 
 const TREES = []; for (let k = 0; k < 520 && TREES.length < 78; k++) { const x = -154 - h1(k, 21) * 100, z = -146 + h1(k, 22) * 314; if (road(x, z).d < 9.5 || TREES.some(t => hyp(t[0] - x, t[1] - z) < 6.5) || h1(Math.floor(x / 22), Math.floor(z / 22)) < .3) continue; TREES.push([x, z, 5.5 + h1(k, 23) * 3.6, 2.1 + h1(k, 24) * 1.1, k]); at('tree', x, z, .5, .5, 5); }
 for (const [x, z] of [[-273, -85], [-273, -57], [-273, -29], [-256, 6], [-256, 24], [-258, 56], [-272, 32], [-258, 104]]) { TREES.push([x, z, 5.2, 2, TREES.length]); at('tree', x, z, .5, .5, 5); }
 
-G.SEA = { LEVEL, HALF, HEAD, COAST, WAY, SPUR, LOTS, TURNS, wild, hill, road, deck, DECKS, STEPS, SW, RAILS, STALLS, HOUSES, SURF, CAFE, LIGHT, COTTAGE, WHEEL, BOOTH, GUARD, HUTS, LAMPS, BENCHES, SHADES, BOATS, TREES, sm, mix, h1 };
+G.SEA = { LEVEL, HALF, HEAD, COAST, WAY, SPUR, LOTS, TURNS, wild, hill, road, deck, DECKS, STEPS, SW, RAILS, STALLS, HOUSES, SURF, CAFE, LIGHT, COTTAGE, WHEEL, BOOTH, GUARD, HUTS, LAMPS, BENCHES, SHADES, BOATS, TREES, sm, mix, h1, along, tar };
 if (typeof module !== 'undefined') module.exports = G;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
