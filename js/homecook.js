@@ -40,6 +40,13 @@ P.bringIn = function (k) { // one pack, or everything that fits
   }
   if (!got.length) return 'Your pantry is full'; this.fx('pick', this.p.x, this.p.z); this.say('In your pantry: ' + [...new Set(got)].map(low).join(', ') + '.'); this.save(); return null;
 };
+const unpack = P.unpack; P.unpack = function (L) { // what you carry in: pet things as always, groceries into the pantry, and what you cannot use here stays in your hands
+  const pets = L.filter(k => ITEMS[k].pet), F = this.food, got = [], rest = []; if (pets.length) unpack.call(this, pets); for (const i of L) { if (ITEMS[i].pet) continue; const id = plain(i), n = ITEMS[i].n; if (!eatable(i) || count(F.pantry[id]) + n > ROOM) { rest.push(i); continue; } F.pantry[id] = count(F.pantry[id]) + n; F.want = F.want.filter(q => q !== id); got.push(id); }
+  if (got.length) { this.fx('pick', this.p.x, this.p.z); this.say('In your pantry: ' + [...new Set(got)].map(low).join(', ') + '.'); } if (rest.length) { this.p.hands.push(...rest.map(item => ({ k: 'box', item }))); const no = rest.filter(i => !eatable(i)); this.say(no.length ? 'You have no recipe at home for: ' + [...new Set(no)].map(low).join(', ') + '.' : 'Your pantry is full.'); } if (got.length) this.save();
+};
+const frame = P.step; P.step = function (dt, inp) { // through your own front door
+  frame.call(this, dt, inp); const w = this.where, was = this._hk; this._hk = w; if (w === 'house' && was && was !== w && !this.p.in && this.p.hands.some(h => h.k === 'box')) this.unpack(this.p.hands.splice(0).map(h => h.item));
+};
 P.wantHome = function (d) { // what is missing for a dish goes on your shopping list
   if (!own(COOK, d)) return 'There is no such dish'; const F = this.food, L = this.homeMiss(d).filter(k => !F.want.includes(k)); if (!L.length) return 'That is on your list already'; F.want.push(...L); this.say('On your shopping list: ' + L.map(low).join(', ') + '. Greenleaf Market has ' + (L.length > 1 ? 'them.' : 'it.')); this.save(); return null;
 };

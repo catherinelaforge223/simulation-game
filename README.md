@@ -117,6 +117,7 @@ The start screen has Continue game, Load game, New game, Options, Quit game, and
 - `js/cloverstand.js`, `js/cloverstandlooks.js`: the farm stand as a business of your own, with a field to plant, water and pick
 - `js/homelife.js`: what you can do in your apartment: sit down, TV, fire, piano, telescope, shower
 - `js/homecook.js`, `js/homecooklooks.js`: groceries, cooking and eating at home, and how the newer dishes look
+- `js/shopsigns.js`, `js/shopsignslooks.js`: the OPEN and CLOSED signs by the shop doors and the cart return
 - `js/inside.js`: how it looks inside: the four apartments, and the walls, lamps and soft shadows in your own house
 - `js/house.js`, `js/houselooks.js`, `js/housescreen.js`: the house of your own: the lots, the floor plan, the builders, moving in and furnishing it
 - `js/alleyout.js`: the back alleys: small houses, tiny shop windows, murals, umbrellas and lights

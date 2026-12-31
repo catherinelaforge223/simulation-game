@@ -137,7 +137,7 @@ P.unpack = function (L) { // what you carried home
   const F = this.s.pets, W = []; for (const k of L) { if (usesUp(k)) F.sup[k] = Math.min(999, (F.sup[k] || 0) + SUP[k].n); else if (!F.stuff.includes(k)) F.stuff.push(k); if (!W.includes(k)) W.push(k); } if (!W.length) return; this.homeWalls(); this.unstick(); this.say('You unpack: ' + W.map(k => SUP[k].name.toLowerCase()).join(', ') + '.'); this.fx('load', this.p.x, this.p.z); this.ev.push({ k: 'pets' }); this.save();
 };
 P.noUp = function () { // why you cannot go up with what you carry
-  const H = this.p.hands; if (!H.length) return ''; if (!H.every(h => h.k === 'box')) return 'Your hands are full.'; if (!H.some(h => ITEMS[h.item].pet)) return 'These groceries are for the diner.'; return H.some(h => !ITEMS[h.item].pet) ? 'Some of this is for the diner. Put that back in the trunk.' : '';
+  const H = this.p.hands; if (!H.length) return ''; if (!H.every(h => h.k === 'box')) return 'Your hands are full.'; return ''; // groceries go into your own pantry, see homecook.js
 };
 const goHome = P.goHome; P.goHome = function () { // straight home, without the elevator
   const no = this.noUp(); if (no) return this.say(no); const L = this.p.hands.splice(0).map(h => h.item); goHome.call(this); this.palL = null; this.toy = null; if (L.length) this.unpack(L); this.homePet();
