@@ -80,7 +80,7 @@ const LAND = {
 };
 G.skyline = b => { // two rings of them round the town, lower in front and higher behind, with gaps to see through
   let n = 0; const put = (x, z, w, H) => { G.tower(b, x, z, w, H, n); n++; }, EX = a => cos(a) > 0 ? 80 : 0, L = [[243, -95, 'tv'], [262, 2, 'clock'], [143, -142, 'crane'], [-176, 2, 'wheel']], free = (x, z) => L.every(q => Math.hypot(x - q[0], z - q[1]) > 21); // the clock tower and the wheel stand where Main Street ends
-  for (const [x, z, k] of L) LAND[k](b, x, z, Math.atan2(40 - x, -z));
+  for (const [x, z, k] of L) if (k !== 'wheel' /* it stands on the pier now, see seasidelooks.js */) LAND[k](b, x, z, Math.atan2(40 - x, -z));
   for (let k = 0; k < 14; k++) { const x = 4 + (k >> 1) * 12, z = (k & 1 ? 1 : -1) * 150 * (1 + h1(k, 42) * .4), H = 18 + h1(k, 43) ** 2 * 74; if (free(x, z)) put(x, z, 12 + h1(k, 44) * 6, H); } for (let k = 0; k < 84; k++) { const a = -2 + k / 84 * 4, r = 1 + h1(k, 2) * .4, x = cos(a) * 188 * r + EX(a), z = sin(a) * 150 * r, H = (r < 1.14 ? 16 + h1(k, 3) * 24 : 30 + h1(k, 3) ** 1.6 * 74); if (free(x, z)) put(x, z, 12 + h1(k, 4) * 8, H); }
 };
 G.skylineFar = (b, k, x, z, w, H) => G.tower(b, x, z, w, H, k * 7 + 3);

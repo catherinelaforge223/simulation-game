@@ -118,6 +118,8 @@ The start screen has Continue game, Load game, New game, Options, Quit game, and
 - `js/homelife.js`: what you can do in your apartment: sit down, TV, fire, piano, telescope, shower
 - `js/homecook.js`, `js/homecooklooks.js`: groceries, cooking and eating at home, and how the newer dishes look
 - `js/shopsigns.js`, `js/shopsignslooks.js`: the OPEN and CLOSED signs by the shop doors and the cart return
+- `js/seaside.js`, `js/seasidelooks.js`: Gull Bay, the seaside west of town: the road over the hill, the beach, the boardwalk, the pier, the harbor and the lighthouse
+- `js/seafun.js`, `js/seafunlooks.js`: what you can do there: the wheel, the lighthouse, swimming, fishing, ring toss, food, and the people on the beach
 - `js/inside.js`: how it looks inside: the four apartments, and the walls, lamps and soft shadows in your own house
 - `js/house.js`, `js/houselooks.js`, `js/housescreen.js`: the house of your own: the lots, the floor plan, the builders, moving in and furnishing it
 - `js/alleyout.js`: the back alleys: small houses, tiny shop windows, murals, umbrellas and lights
