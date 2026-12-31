@@ -112,6 +112,9 @@ The start screen has Continue game, Load game, New game, Options, Quit game, and
 - `js/findshop.js`, `js/findshoplooks.js`: the thrift store as a shop of your own, with bags to sort, treasures, fakes and haggling
 - `js/dotshop.js`, `js/dotshoplooks.js`: the gas station as a business of your own, with cars at the pumps
 - `js/hemshop.js`, `js/hemshoplooks.js`: the clothing store as a business of your own, with outfits for every occasion
+- `js/shearshop.js`, `js/shearshoplooks.js`: the hair salon as a business of your own: washing, cutting and coloring
+- `js/tailsshop.js`, `js/tailsshoplooks.js`: the animal shelter as a business of your own: looking after the animals and finding homes for them
+- `js/cloverstand.js`, `js/cloverstandlooks.js`: the farm stand as a business of your own, with a field to plant, water and pick
 - `js/alleyout.js`: the back alleys: small houses, tiny shop windows, murals, umbrellas and lights
 - `js/grocer.js`, `js/grocerlooks.js`, `js/grocerscreen.js`: the supermarket as your own shop: stock, prices, the till, staff: the rules, how it looks and the screens
 - `js/bakery.js`, `js/bakerylooks.js`, `js/bakeryscreen.js`: the kitchen of the bakery: the recipes, every step of baking, and running the place when it is yours: the rules, how it looks and the screens
