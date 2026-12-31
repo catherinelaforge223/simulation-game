@@ -115,6 +115,9 @@ The start screen has Continue game, Load game, New game, Options, Quit game, and
 - `js/shearshop.js`, `js/shearshoplooks.js`: the hair salon as a business of your own: washing, cutting and coloring
 - `js/tailsshop.js`, `js/tailsshoplooks.js`: the animal shelter as a business of your own: looking after the animals and finding homes for them
 - `js/cloverstand.js`, `js/cloverstandlooks.js`: the farm stand as a business of your own, with a field to plant, water and pick
+- `js/homelife.js`: what you can do in your apartment: sit down, TV, fire, piano, telescope, shower
+- `js/homecook.js`, `js/homecooklooks.js`: groceries, cooking and eating at home, and how the newer dishes look
+- `js/inside.js`: how it looks inside: the four apartments, and the walls, lamps and soft shadows in your own house
 - `js/house.js`, `js/houselooks.js`, `js/housescreen.js`: the house of your own: the lots, the floor plan, the builders, moving in and furnishing it
 - `js/alleyout.js`: the back alleys: small houses, tiny shop windows, murals, umbrellas and lights
 - `js/grocer.js`, `js/grocerlooks.js`, `js/grocerscreen.js`: the supermarket as your own shop: stock, prices, the till, staff: the rules, how it looks and the screens

@@ -56,7 +56,7 @@ const load = G.load; G.load = t => { const n = load(t); if (!n) return n; n.kit 
 const where = Object.getOwnPropertyDescriptor(P, 'where').get; Object.defineProperty(P, 'where', { get() { const w = where.call(this); return w === 'town' && inside(COOKSHOP, this.p) ? 'cookshop' : w; } });
 const things = P.things; P.things = function () {
   const p = this.p, L = things.call(this); if (p.in || p.sit) return L; const w = this.where, put = (id, x, z, y, text, menu, cat) => L.push({ id, x, z, y, text, act: () => this.ev.push({ k: 'open', menu, id: cat }), r: 2.2 });
-  if (w === 'home' && this.canMake().length && !this.inLift() && p.z < G.HOMEZ + G.HOMES[this.s.home].d / 2) { const f = this.homeFurn().find(f => f.k === 'kitchen'); put('brew', f.x + .2, f.z, 1.05, 'Make something in your kitchen', 'brew'); }
+  if (w === 'home' && !this.inLift() && p.z < G.HOMEZ + G.HOMES[this.s.home].d / 2) { const f = this.homeFurn().find(f => f.k === 'kitchen'); put('brew', f.x + .2, f.z, 1.05, 'Cook something in your kitchen', 'homecook'); }
   if (w !== 'cookshop') return L; for (const [i, z] of [-20.9, -17.6].entries()) { put('k-home' + i, 26.9, z, 1.1, 'Look at appliances for your home', 'cookshop', 'home'); put('k-diner' + i, 30.1, z, 1.1, 'Look at machines for the diner', 'cookshop', 'diner'); }
   put('k-tools', KTABLE.x, KTABLE.z, 1.05, 'Look at the utensils', 'cookshop', 'tool'); put('k-till', KTILL.x, KTILL.z, 1.2, 'Ask at the counter', 'cookshop', 'small'); return L;
 };
