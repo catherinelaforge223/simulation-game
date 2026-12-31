@@ -20,7 +20,15 @@ const COOK = { // what you can cook at home, what it does for you, and the three
   burger: ['cheer', step('The pan is hot. In goes the patty.', 'Flip', 50, 18), step('Pink in the middle.', 'Take off', 60, 16), step('Toast the bun.', 'Catch', 44, 18)],
   pizza: ['cheer', step('Stretch the dough.', 'Stop', 52, 20), step('Spread the sauce, not too close to the edge.', 'Stop', 60, 16), step('The cheese bubbles.', 'Take out', 66, 18)],
   fish: ['pep', step('Dip the fish in the batter.', 'Lift out', 40, 20), step('Fry the potatoes first.', 'Take out', 54, 18), step('Now the fish, until it is crisp.', 'Take out', 64, 16)],
-  steak: ['cheer', step('A very hot pan. Flip it once.', 'Flip', 50, 16), step('Butter on top.', 'Take off', 58, 14), step('Let the meat rest.', 'Cut', 70, 18)] };
+  steak: ['cheer', step('A very hot pan. Flip it once.', 'Flip', 50, 16), step('Butter on top.', 'Take off', 58, 14), step('Let the meat rest.', 'Cut', 70, 18)],
+  pepperoni: ['cheer', step('Stretch the dough.', 'Stop', 52, 20), step('Sauce, cheese, and pepperoni all the way to the edge.', 'Stop', 58, 16), step('The pepperoni curls up and the cheese bubbles.', 'Take out', 66, 18)],
+  veggie: ['pep', step('Slice the tomatoes and onions, nice and thin.', 'Done', 46, 20), step('Stretch the dough.', 'Stop', 52, 18), step('The crust is getting brown.', 'Take out', 64, 18)],
+  hotdog: ['cheer', step('Roll the hot dogs around in the pan.', 'Take off', 56, 18), step('Toast the buns.', 'Catch', 46, 18), step('One line of mustard.', 'Stop', 38, 16)],
+  chicken: ['pep', step('Fry the potatoes first.', 'Take out', 54, 18), step('Now the chicken, until it is crisp.', 'Take out', 64, 16), step('A little salt.', 'Stop', 32, 16)],
+  pie: ['calm', step('Roll out the crust.', 'Stop', 50, 20), step('Fill it with apples.', 'Stop', 60, 18), step('It smells of cinnamon.', 'Take out', 68, 18)],
+  cherry: ['cheer', step('Roll out the crust.', 'Stop', 50, 20), step('Cook the cherries until they are thick.', 'Take off', 56, 18), step('The juice bubbles through the top.', 'Take out', 68, 16)],
+  pumpkin: ['calm', step('Roll out the crust.', 'Stop', 50, 20), step('Stir the pumpkin and milk until it is smooth.', 'Stop stirring', 48, 20), step('Only the middle still wobbles.', 'Take out', 64, 16)],
+  sundae: ['cheer', step('Let the ice cream get a little soft.', 'Scoop', 34, 18), step('Pour the chocolate sauce.', 'Stop pouring', 52, 18), step('Whipped cream. Higher!', 'Stop', 66, 16)] };
 const NEEDED = new Set(Object.keys(COOK).flatMap(d => Object.keys(DISH[d].use))), plain = k => own(ITEMS, k) && k.startsWith('f:') ? k.slice(2) : k, eatable = k => NEEDED.has(plain(k)); // fresh bread is bread
 const count = v => Number.isFinite(v) ? v : 0;
 
