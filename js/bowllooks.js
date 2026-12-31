@@ -36,7 +36,7 @@ function room(W) {
 }
 const shop = P.shop; P.shop = function () { shop.call(this); room(this); };
 const doorsMake = P.doorsMake; P.doorsMake = function () { doorsMake.call(this); const t = new T3.Group(), c = (this.tints || {})['Spare Time Lanes'] || NAVY, half = s => { const L = leaf(t, .8, 2.45, c, { bar: '#d9b85a', mid: 1, flip: s < 0 }); L.position.x = -s * .8; return L; }; t.position.set(R.door.x, .03, R.z1 + .06); this.lanes.add(t); this.dr.alley = [half(1), half(-1)]; };
-const homeBuild = P.homeBuild; P.homeBuild = function (S) { // what you won sits on a shelf under the posters
+G.plushToy = toy; const homeBuild = P.homeBuild; P.homeBuild = function (S) { // what you won sits on a shelf under the posters
   homeBuild.call(this, S); const L = S.s.plush || []; if (!L.length) return; const H = HOMES[S.s.home], x = -H.w / 2 + .14, z = HOMEZ - H.d / 2 + .5, b = new Batch(); b.kind(K.wood).box(x, .74, z + 1.15, .24, .04, 2.4, '#8a5a38'); L.forEach((k, i) => { b.at(x, z + .08 + i * .195, PI / 2); toy(b, k, 0, .76, 0, .85); }); b.at(); this.home.add(b.mesh());
 };
 const clerks = P.clerks; P.clerks = function (S, t, who, put, p) {
