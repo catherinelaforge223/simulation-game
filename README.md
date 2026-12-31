@@ -18,7 +18,7 @@ The start screen has Continue game, Load game, New game, Options, Quit game, and
 | Space | Handbrake |
 | Esc or P | Pause |
 
-**A new game:** you start with $40,000 and choose your first business: the diner, the bowling alley, the bookstore, the bakery or the supermarket. Each costs $35,000, so $5,000 is left. The others are for sale: look for the red sign in the window and ask at the till or the desk. While the diner belongs to somebody else it runs by itself, and you can eat there. In hard mode you can save up and buy it too.
+**A new game:** you start with $40,000 and choose your first business: the diner, the bowling alley, the bookstore, the bakery, the supermarket, the record store or the flower shop. Each costs $35,000, so $5,000 is left. The others are for sale: look for the red sign in the window and ask at the till or the desk. While the diner belongs to somebody else it runs by itself, and you can eat there. In hard mode you can save up and buy it too.
 
 **Saves:** there is room for eight games. New game starts one in a free place, and Load game lists them all to play, copy or delete. In the pause menu you can save a copy, so you can go back to that moment later. A copy stays the way it is until you play it.
 
@@ -66,13 +66,13 @@ The start screen has Continue game, Load game, New game, Options, Quit game, and
 
 **Paws & Play** is the pet day care, in the east on Main Street. A dog costs $12 a day and a cat $9, and with "every day" on, the van fetches them when you leave home. They get food, water and play in the garden, where you can visit them, and are brought back in the evening.
 
-**Petal & Stem and Mud & Fire** are the flower shop and the pottery, next to the farm stand. Buy a vase in any color and pattern, or sit down at the wheel and shape your own. Pots stand on the shelf or the window sill at home. Flowers go in them, make your home nicer until they droop, and cost less in their season.
+**Petal & Stem and Mud & Fire** are the flower shop and the pottery, next to the farm stand. Buy a vase in any color and pattern, or sit down at the wheel and shape your own. Pots stand on the shelf or the window sill at home. Flowers go in them, make your home nicer until they droop, and cost less in their season. You can also buy Petal & Stem (**Q** at the counter) and run it. People tell you what bouquet they want: take the flowers from the buckets, cut the stems at the workbench, choose the paper and the ribbon, and hand it over. They tip when it is just right. Make a few for the stand, and give the flowers fresh water every day, or more of them wilt at night.
 
 **The Paper Crane** is the bookstore with a cafe, on the corner by the train. Take books off the shelves, pay for them, and read them in the cafe or at home, where they stand on the shelf. Order at the bar, pick it up, sit down and enjoy it: a drink or a cake helps you for the rest of the day. You can also buy the store (**Q** at the counter) and run it: order boxes of books, carry them to the right shelf, set the prices, help people who cannot decide, work the till, and hire people who do all that.
 
 **Second Chances** is the thrift store next door to the Paper Crane. It has the same sections as the clothing store, all secondhand things you cannot get anywhere else, and one rare find in each, different every week. Try things on in its fitting room.
 
-**Needle Drop** is the record store past the thrift store. Buy records, band posters for the wall above your bed, and a record player, then walk up to the player at home to put a record on. The bands are made up and the music is made by the game.
+**Needle Drop** is the record store past the thrift store. Buy records, band posters for the wall above your bed, and a record player, then walk up to the player at home to put a record on. The bands are made up and the music is made by the game. You can also buy the store (**Q** at the counter) and run it: order records and fill the bins, buy used ones from people who bring them in, clean them at the bench and sell them on, listen to what somebody is humming and find the record it is on, choose what plays, and book a band for Friday and Saturday.
 
 **The gas station** is at the east end of town, past the Care building, with room to drive in one side and out the other. Walk into Dottie's Mart for drinks, snacks and odds and ends, and press **B** any time to use what is in your bag. A fuel can gets you going if you run dry.
 
@@ -105,6 +105,9 @@ The start screen has Continue game, Load game, New game, Options, Quit game, and
 - `js/shops.js`: the pet day care, the flower shop and the pottery, without graphics. `js/shoplooks.js`: how they look. `js/pots.js`: pots and flowers. `js/potscreen.js`: their screens, with the potter's wheel
 - `js/books.js`: the bookstore and its cafe, without graphics. `js/booklooks.js`: how they look. `js/bookscreen.js`: their screens
 - `js/bookshop.js`, `js/bookshoplooks.js`, `js/bookshopscreen.js`: the bookstore as a shop: the people in it, and running it when it is yours: the rules, how it looks and the screens
+- `js/keeper.js`, `js/keeperlooks.js`, `js/keeperscreen.js`: what every newer shop of your own shares: buying it, boxes, prices, staff, people and the till: the rules, how it looks and the screens
+- `js/dropshop.js`, `js/dropshoplooks.js`: the record store as a shop of your own
+- `js/petalshop.js`, `js/petalshoplooks.js`: the flower shop as a shop of your own, with bouquets you make by hand
 - `js/grocer.js`, `js/grocerlooks.js`, `js/grocerscreen.js`: the supermarket as your own shop: stock, prices, the till, staff: the rules, how it looks and the screens
 - `js/bakery.js`, `js/bakerylooks.js`, `js/bakeryscreen.js`: the kitchen of the bakery: the recipes, every step of baking, and running the place when it is yours: the rules, how it looks and the screens
 - `js/ownplace.js`: the diner that runs itself, and you as a guest in it, without graphics. `js/ownscreen.js`: your menu card
@@ -148,6 +151,7 @@ The start screen has Continue game, Load game, New game, Options, Quit game, and
 - `js/counter.js`: how the computer, the special's board, the courier and the delivered bags look
 - `js/store.js`: how the supermarket's sections, tills and groceries look
 - `js/post.js`: soft shade in corners, the glow round lamps and neon, contrast (highest detail only)
+- `js/highrise.js`: the tall buildings: six kinds of apartment blocks, and the city in the distance with its television tower, clock tower and ferris wheel
 - `js/nature.js`: trees, bushes, grass, wild flowers, and the petals and leaves on the wind
 - `js/extra.js`: the fronts of the machines, and leaves for plants in pots
 - `js/petlooks.js`: the shelter's dogs and cats, and how they move
