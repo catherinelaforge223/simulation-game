@@ -6,7 +6,7 @@ const G = root.G, { SOLID, HOMEZ, clamp, inside } = G, P = G.Sim.prototype, hyp 
 
 /* ---------- where it is: the building stays, the ground floor is a real room now ---------- */
 const BOOKS = { x0: 51, x1: 69, z0: -28, z1: -12, h: 3.5, door: { x: 60, z: -12 }, till: { x: 65.2, z: -15 }, bar: { x: 53.35, z0: -25.6, z1: -19.4 } };
-{ const s = SOLID.find(s => s.kind === 'house' && s.x0 === BOOKS.x0 && s.z0 === BOOKS.z0); s.open = 1; s.up = 'never'; // it is drawn as before, but only its walls are in the way
+{ const s = SOLID.find(s => s.kind === 'house' && s.x0 === BOOKS.x0 && s.z0 === BOOKS.z0); s.open = 1; s.up = 'never'; for (const q of SOLID) if (q.k === 'dump' && q.x1 > BOOKS.x0 && q.x0 < BOOKS.x1 && q.z1 > BOOKS.z0 && q.z0 < BOOKS.z1) Object.assign(q, { kind: 'gone', k: '', x0: 9e3, x1: 9e3, z0: 9e3, z1: 9e3 }); /* the dumpster of the old alley would stand between the books */ // it is drawn as before, but only its walls are in the way
   const { x0, x1, z0, z1, h, door: D, till: T, bar: C } = BOOKS, w = .3, put = (a, b, c, d, y = h) => SOLID.push({ kind: 'place', x0: a, z0: b, x1: c, z1: d, h: y }); put(x0, z0, x0 + w, z1); put(x1 - w, z0, x1, z1); put(x0, z0, x1, z0 + w); put(x0, z1 - w, D.x - .86, z1); put(D.x + .86, z1 - w, x1, z1);
   put(T.x - 1.1, T.z - .32, T.x + 1.1, T.z + .32, 1.1); put(C.x - .36, C.z0, C.x + .36, C.z1, 1.1); put(x0 + w, C.z0 - .2, x0 + .65, C.z1, 2); put(x0 + w, C.z1 - .1, C.x - .36, C.z1, 1.1); put(x0 + w, C.z0, C.x - .36, C.z0 + .1, 1.1);
   put(60, z0 + w, x1 - w, z0 + .72, 2.4); put(x1 - .72, -26.9, x1 - w, -17, 2.4); for (const z of [-20.2, -23.2]) put(60.2, z - .3, 66.2, z + .3, 1.45); // the bookcases
