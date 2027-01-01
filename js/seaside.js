@@ -11,19 +11,21 @@ const COAST = z => -338 + 5 * sin(z * .045 + 1) + 3 * sin(z * .11) + 34 * sm(98,
 /* ---------- the road: from the corner by your apartment over the hill to the lighthouse, and a side road to the harbor ---------- */
 const curve = L => { const P = []; for (let i = 0; i < L.length - 1; i++) { const a = L[Math.max(0, i - 1)], b = L[i], c = L[i + 1], d = L[Math.min(L.length - 1, i + 2)], n = Math.ceil(hyp(c[0] - b[0], c[1] - b[1]) / 2); for (let k = 0; k < n; k++) { const t = k / n, f = q => .5 * (2 * b[q] + (c[q] - a[q]) * t + (2 * a[q] - 5 * b[q] + 4 * c[q] - d[q]) * t * t + (3 * b[q] - a[q] - 3 * c[q] + d[q]) * t * t * t); P.push([f(0), f(1)]); } } P.push(L[L.length - 1].slice()); return P; };
 const WAY = curve([[-126, 70], [-150, 70], [-180, 73], [-210, 84], [-238, 93], [-262, 88], [-278, 70], [-284, 46], [-284, 8], [-284, -40], [-284, -78], [-291, -106]]), SPUR = curve([[-262, 88], [-276, 97], [-285, 114], [-288, 146]]);
-const LOTS = [{ x0: -280, x1: -259, z0: -8, z1: 28 }], TURNS = [[-292, -110, 11], [-288, 150, 10.5]]; // the car park at the beach, and the places to turn at both ends
+const LOOP = curve([[-284, 29], [-268, 29], [-250, 29], [-224, 29], [-209, 25], [-204, 12], [-204, -10], [-204, -40], [-204, -78], [-206.2, -87.8], [-216, -90], [-250, -90], [-270, -90], [-286, -90]]), CLOSE = curve([[-204, -53], [-220, -53], [-247, -53]]); // the streets of the little town behind the beach: seatown.js
+const LOTS = [{ x0: -280, x1: -259, z0: -8, z1: 22 }], TURNS = [[-292, -110, 11], [-288, 150, 10.5], [-247, -53, 6.5]]; // the car park at the beach, and the places to turn at the ends
 
 /* ---------- the shape of the land ---------- */
 function wild(x, z) { // without the road
   let y = -.06; const u = Math.abs(x + 205) / 48; if (u < 1) y += (6.6 + 9 * sm(16, 75, Math.abs(z - 86)) + 14 * sm(120, 260, Math.abs(z - 20))) * cos(u * PI / 2) ** 2;
+  const v = sm(-152, -98, z) * (1 - sm(58, 74, z)); if (v && u < 1) { const e = Math.abs(x + 177) / 21; y = mix(y, -.06 + (e < 1 ? (8.6 + 1.6 * sin(z * .06)) * cos(e * PI / 2) ** 2 : 0), v); } // a flat valley for the little town, with a hill between it and yours
   if (x < -294) { const c = COAST(z); y = x > -304 ? mix(-.06, -.62, sm(-294, -304, x)) : x > c ? mix(-.62, LEVEL, (x + 304) / (c + 304 || 1)) : Math.max(-6, LEVEL - (c - x) * .07); const d = z < 0 ? sm(-96, -112, z) : sm(182, 200, z); if (d && x > c) y += d * 1.7 * (.5 + .5 * sin(x * .31 + z * .17)) * sm(c, c + 14, x) * sm(-292, -299, x); }
   const r = hyp(x - HEAD.x, z - HEAD.z); if (r < 34) y = mix(y, HEAD.y, 1 - sm(9, 34, r)); return y;
 }
-for (const L of [WAY, SPUR]) for (const p of L) p[2] = wild(p[0], p[1]);
+for (const L of [WAY, SPUR, LOOP, CLOSE]) for (const p of L) p[2] = wild(p[0], p[1]);
 /* how far you are from a line of points, and how high the line is there: between the points too, or a car goes up a hill like up a staircase */
 const along = (L, x, z) => { let m = 1e9, n = 0; for (let i = 0; i < L.length; i++) { const e = (L[i][0] - x) ** 2 + (L[i][1] - z) ** 2; if (e < m) { m = e; n = i; } } let d = Math.sqrt(m), y = L[n][2]; for (const i of [n - 1, n]) { const a = L[i], b = L[i + 1]; if (!a || !b) continue; const u = b[0] - a[0], v = b[1] - a[1], t = Math.min(1, Math.max(0, ((x - a[0]) * u + (z - a[1]) * v) / (u * u + v * v || 1))), e = hyp(a[0] + u * t - x, a[1] + v * t - z); if (e < d) { d = e; y = a[2] + (b[2] - a[2]) * t; } } return [d, y]; };
 const LIFTED = .085, tar = d => LIFTED * (1 - sm(HALF, HALF + .5, d)); // the tarmac lies a little above the land
-function road(x, z) { let d = 1e9, y = 0, on = 0; if (x > -118 || x < -305 || z < -125 || z > 165) return { d, y, on }; [WAY, SPUR].forEach((L, i) => { const [e, h] = along(L, x, z); if (e < d) { d = e; y = h; on = i; } }); return { d, y, on }; }
+function road(x, z) { let d = 1e9, y = 0, on = 0; if (x > -118 || x < -305 || z < -125 || z > 165) return { d, y, on }; (x < -185 && z > -110 && z < 50 ? [WAY, SPUR, LOOP, CLOSE] : [WAY, SPUR]).forEach((L, i) => { const [e, h] = along(L, x, z); if (e < d) { d = e; y = h; on = i; } }); return { d, y, on }; }
 const hill = (x, z) => { const y = wild(x, z); if (x > -150) return y; const r = road(x, z); return r.d < 15 ? mix(r.y, y, sm(6.5, 15, r.d)) : y; };
 /* what you stand on above the ground */
 const DECKS = [{ k: 'walk', x0: -307, x1: -294, z0: -92, z1: 92 }, { k: 'pier', x0: -400, x1: -307, z0: 3, z1: 15 }, { k: 'head', x0: -436, x1: -400, z0: -10, z1: 28 }, { k: 'quay', x0: -307, x1: -277, z0: 104, z1: 168 }, { k: 'dock', x0: -337, x1: -307, z0: 118, z1: 121.5 }, { k: 'dock', x0: -337, x1: -307, z0: 142, z1: 145.5 }];
@@ -51,9 +53,9 @@ const LAMPS = [], lamp = (x, z) => { LAMPS.push([x, z]); at('lamp', x, z, .24, .
 const BENCHES = []; for (const z of [-73, -42, -20, 32, 45, 83]) { BENCHES.push([-305.4, z]); at('bench', -305.4, z, .7, 1.8, .8); }
 const SHADES = []; for (let k = 0; k < 26; k++) { const x = -314 - h1(k, 3) * 13, z = -58 + k * 5.1 + h1(k, 5) * 2; if (Math.abs(z - 9) < 9 || Math.abs(z + 16) < 4 || STEPS.some(s => Math.abs(z - s) < 2.4) && x > -315) continue; SHADES.push([x, z, k]); at('shade', x, z, .16, .16, 2.4); }
 const BOATS = [[-314, 114.6, 0, 'sail'], [-326, 114.8, 0, 'row'], [-317, 125.2, 0, 'fish'], [-330, 125, 0, 'sail'], [-315, 138.4, 0, 'row'], [-327, 138, 0, 'sail'], [-316, 149.4, 0, 'fish'], [-330, 149, 0, 'row']];
-const TREES = []; for (let k = 0; k < 520 && TREES.length < 78; k++) { const x = -154 - h1(k, 21) * 100, z = -146 + h1(k, 22) * 314; if (road(x, z).d < 9.5 || TREES.some(t => hyp(t[0] - x, t[1] - z) < 6.5) || h1(Math.floor(x / 22), Math.floor(z / 22)) < .3) continue; TREES.push([x, z, 5.5 + h1(k, 23) * 3.6, 2.1 + h1(k, 24) * 1.1, k]); at('tree', x, z, .5, .5, 5); }
-for (const [x, z] of [[-273, -85], [-273, -57], [-273, -29], [-256, 6], [-256, 24], [-258, 56], [-272, 32], [-258, 104]]) { TREES.push([x, z, 5.2, 2, TREES.length]); at('tree', x, z, .5, .5, 5); }
+const TREES = []; for (let k = 0; k < 520 && TREES.length < 78; k++) { const x = -154 - h1(k, 21) * 100, z = -146 + h1(k, 22) * 314; if (road(x, z).d < 9.5 || x < -198 && z > -100 && z < 60 || TREES.some(t => hyp(t[0] - x, t[1] - z) < 6.5) || h1(Math.floor(x / 22), Math.floor(z / 22)) < .3) continue; TREES.push([x, z, 5.5 + h1(k, 23) * 3.6, 2.1 + h1(k, 24) * 1.1, k]); at('tree', x, z, .5, .5, 5); }
+for (const [x, z] of [[-273, -57], [-273, -29], [-259, 57], [-258, 104]]) { TREES.push([x, z, 5.2, 2, TREES.length]); at('tree', x, z, .5, .5, 5); }
 
-G.SEA = { LEVEL, HALF, HEAD, COAST, WAY, SPUR, LOTS, TURNS, wild, hill, road, deck, DECKS, STEPS, SW, RAILS, STALLS, HOUSES, SURF, CAFE, LIGHT, COTTAGE, WHEEL, BOOTH, GUARD, HUTS, LAMPS, BENCHES, SHADES, BOATS, TREES, sm, mix, h1, along, tar };
+G.SEA = { LEVEL, HALF, HEAD, COAST, WAY, SPUR, LOOP, CLOSE, LOTS, TURNS, wild, hill, road, deck, DECKS, STEPS, SW, RAILS, STALLS, HOUSES, SURF, CAFE, LIGHT, COTTAGE, WHEEL, BOOTH, GUARD, HUTS, LAMPS, BENCHES, SHADES, BOATS, TREES, sm, mix, h1, along, tar };
 if (typeof module !== 'undefined') module.exports = G;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

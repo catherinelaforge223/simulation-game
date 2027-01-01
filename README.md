@@ -120,6 +120,7 @@ The start screen has Continue game, Load game, New game, Options, Quit game, and
 - `js/shopsigns.js`, `js/shopsignslooks.js`: the OPEN and CLOSED signs by the shop doors and the cart return
 - `js/seaside.js`, `js/seasidelooks.js`: Gull Bay, the seaside west of town: the road over the hill, the beach, the boardwalk, the pier, the harbor and the lighthouse
 - `js/seafun.js`, `js/seafunlooks.js`: what you can do there: the wheel, the lighthouse, swimming, fishing, ring toss, food, and the people on the beach
+- `js/seatown.js`, `js/seatownlooks.js`: the little town behind the beach: the gas station, the grocery store, the seafood restaurant, the beach clothes store and four lots for a house by the sea
 - `js/mountains.js`, `js/mountainlooks.js`: the mountains north of town: the road up to Pine Lake, the covered bridge, the lodge, the tents, the waterfall, the chairlift and the trail to the top
 - `js/peakfun.js`, `js/peakfunlooks.js`: what you can do there: the chairlift, the watch tower, swimming, canoeing and fishing on the lake, the lodge, the cabins, marshmallows, and the people and deer
 - `js/inside.js`: how it looks inside: the four apartments, and the walls, lamps and soft shadows in your own house
