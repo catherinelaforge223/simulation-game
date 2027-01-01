@@ -6,12 +6,12 @@ const STONE = ['#8d8a84', '#9c958a', '#7a7974'], LOG = '#a8754a', DARKLOG = '#7a
 
 /* ---------- the land and the road ---------- */
 function land(T, g) {
-  const X = run([[T.x0 - 140, T.x0 - 20, 12], [T.x0 - 20, T.x1 + 20, 4], [T.x1 + 20, T.x1 + 140, 12]]), Z = run([[-250, -90, 16], [-90, 170, 4], [170, 330, 16]]), A = net(X, Z, (x, z) => { const d = R.road(x, z).d; return R.hill(x, z) - (d < 10 ? .2 * (1 - sm(7, 10, d)) : 0); }), b = new Batch();
+  const X = run([[T.x0 - 140, T.x0 - 20, 12], [T.x0 - 20, T.x1 + 20, 4], [T.x1 + 20, T.x1 + 140, 12]]), Z = run([[-250, -90, 16], [-90, 170, 4], [170, 330, 16]]), A = net(X, Z, (x, z) => { const d = R.road(x, z).d; return R.hill(x, z) - Math.max(d < 10 ? .2 * (1 - sm(7, 10, d)) : 0, R.yard(T, x, z, 1) ? .16 : 0); }), b = new Batch();
   b.kind(K.grass).put(mesh(A.p, A.I), 0, 0, 0, 1, 1, 1, '#7f9d58'); const m = b.mesh(); m.castShadow = false; g.add(m);
 }
 function roads(T, b) {
   const band = strip(b), W = T.way; band(W, -HALF - 2.6, HALF + 2.6, .03, K.gravel, '#a89a80'); band(W, -HALF, HALF, .085, K.road, '#5e5d5b'); for (const o of [-.16, .16]) band(W, o - .06, o + .06, .1, K.paint, '#e8c35a'); for (const s of [-1, 1]) band(W, s * (HALF - .32) - .06, s * (HALF - .32) + .06, .1, K.paint, '#efe6c4');
-  W.forEach((c, i) => { if (i % 12 || i < 30 || i > W.length - 30) return; const [x, z] = beside(T, i, (i / 12 & 1 ? 1 : -1) * (HALF + 1.5)), y = R.hill(x, z); b.kind(K.paint).box(x, y + .45, z, .14, .9, .14, '#f4f1e8'); b.kind(K.bulb).box(x, y + .78, z, .16, .12, .16, '#ffb35a'); }); // white posts along the edge
+  W.forEach((c, i) => { if (i % 12 || i < 30 || i > W.length - 30) return; const [x, z] = beside(T, i, (i / 12 & 1 ? 1 : -1) * (HALF + 1.5)); if (R.yard(T, x, z, 4)) return; const y = R.hill(x, z); b.kind(K.paint).box(x, y + .45, z, .14, .9, .14, '#f4f1e8'); b.kind(K.bulb).box(x, y + .78, z, .16, .12, .16, '#ffb35a'); }); // white posts along the edge
 }
 const beside = (T, i, r) => { const W = T.way, a = W[Math.max(0, i - 1)], d = W[Math.min(W.length - 1, i + 1)], l = Math.hypot(d[0] - a[0], d[1] - a[1]); return [W[i][0] - (d[1] - a[1]) / l * r, W[i][1] + (d[0] - a[0]) / l * r, Math.atan2(d[0] - a[0], d[1] - a[1])]; };
 
@@ -41,10 +41,10 @@ function cabin(b, q) { b.at(q.x, q.z, q.h, q.y); b.kind(K.stone).box(0, .1, 0, 7
 function sights(T, b, g, W) {
   const A = T.THINGS; for (const q of A) if (q.k === 'barn') barn(b, q); else if (q.k === 'mill') W.sails = mill(b, g, q); else if (q.k === 'cabin') cabin(b, q);
   const n = T.way.length, near = (r, i, ry, t, w, h, bg) => { const [x, z, d] = beside(T, i, r); post(b, g, x, z, d + ry, t, w, h, 1.9, bg); }, sea = T.k === 'sea', col = sea ? NAVY : GREEN;
-  near(HALF + 4, 46, PI + .15, sea ? ['THE SEASIDE', '1 km'] : ['PINE LAKE', '1 km'], 3.6, 1.3, col); near(-HALF - 4, n - 46, .15, ['BUTTERFLY CITY', '1 km'], 4, 1.3, '#3b2f6b'); near(HALF + 4, n * .55 | 0, PI + .15, sea ? ['ALMOST THERE', 'smell the sea?'] : ['DEER CROSSING', 'drive slowly'], 3.2, 1.1, sea ? '#c98016' : '#8a6a1c');
+  near(HALF + 4, 46, PI + .15, sea ? ['THE SEASIDE', '1 km'] : ['PINE LAKE', '1 km'], 3.6, 1.3, col); near(-HALF - 4, n - 46, .15, ['BUTTERFLY CITY', '1 km'], 4, 1.3, '#3b2f6b'); near(HALF + 4, n * (sea ? .46 : .57) | 0, PI + .15, sea ? ['ALMOST THERE', 'smell the sea?'] : ['DEER CROSSING', 'drive slowly'], 3.2, 1.1, sea ? '#c98016' : '#8a6a1c');
   if (sea) { fence(T, b, 120, 176, HALF + 5); fence(T, b, 250, 300, -HALF - 5); for (let k = 0; k < 16; k++) { const [x, z] = beside(T, 205 + k * 3, -(18 + h1(k, 4) * 20)); b.kind(K.cloth).cyl(x, R.hill(x, z) + .65, z, .75, 1.3, '#d9b65c', .75, PI / 2, h1(k, 5) * 3); }
     for (let i = 330; i < 392; i++) for (let r = 12; r < 34; r += 1.7) { if (h1(i, r) < .12) continue; const [x, z] = beside(T, i, r + h1(r, i) * .5), y = R.hill(x, z), h = 1.3 + h1(i, r + 2) * .4; b.kind(K.leaf).box(x, y + h / 2, z, .07, h, .07, '#5c8f46'); b.kind(K.paint).cyl(x, y + h, z, .27, .06, '#f0b92c', .27, PI / 2 - .35); b.cyl(x, y + h + .01, z + .03, .12, .07, '#5a3a22', .12, PI / 2 - .35); } }
-  else { fence(T, b, 150, 205, HALF + 5); for (let k = 0; k < 70; k++) { const i = 40 + h1(k, 8) * (n - 80) | 0, [x, z] = beside(T, i, (k & 1 ? 1 : -1) * (10 + h1(k, 9) * 30)), s = .4 + h1(k, 7) ** 2 * 2.2; if (R.road(x, z).d < 9 + s) continue; b.kind(K.stone).put(ROCK, x, R.hill(x, z) + s * .2, z, s, s * .75, s * .9, STONE[k % 3], k); } }
+  else { fence(T, b, 150, 205, HALF + 5); for (let k = 0; k < 70; k++) { const i = 40 + h1(k, 8) * (n - 80) | 0, [x, z] = beside(T, i, (k & 1 ? 1 : -1) * (10 + h1(k, 9) * 30)), s = .4 + h1(k, 7) ** 2 * 2.2; if (R.road(x, z).d < 9 + s || R.yard(T, x, z, 6)) continue; b.kind(K.stone).put(ROCK, x, R.hill(x, z) + s * .2, z, s, s * .75, s * .9, STONE[k % 3], k); } }
 }
 function woods(T, all) { // simple trees, many at a time
   const pine = T.k === 'peaks', p = [], c = [], I = [], cone = (y, h, r, a, d) => { const o = p.length / 3, n = 7; p.push(0, y + h, 0); c.push(a, a, a); for (let i = 0; i < n; i++) { const t = i / n * 2 * PI; p.push(cos(t) * r, y, sin(t) * r); c.push(d, d, d); } for (let i = 0; i < n; i++) I.push(o, o + 1 + (i + 1) % n, o + 1 + i); };
@@ -53,7 +53,7 @@ function woods(T, all) { // simple trees, many at a time
   const G0 = mesh(p, I); G0.setAttribute('color', new T3.Float32BufferAttribute(c, 3)); const m = new T3.MeshLambertMaterial({ vertexColors: true }); m.userData.keep = 1; const C = new Map(), M = new T3.Matrix4(), q = new T3.Quaternion(), up = new V3(0, 1, 0), u = new T3.Color(), tint = pine ? ['#3f6a48', '#47744a', '#38603f', '#527d4c'] : ['#6c9a48', '#5f8d43', '#7ba651', '#86a84c'];
   for (const t of T.TREES) { if (t[5]) continue; const k = Math.floor(t[0] / 90) + ',' + Math.floor(t[1] / 90); (C.get(k) || C.set(k, []).get(k)).push(t); } for (const L of C.values()) { const o = new T3.InstancedMesh(G0, m, L.length); L.forEach(([x, z, h, r, k], i) => { o.setMatrixAt(i, M.compose(new V3(x, R.hill(x, z) - .1, z), q.setFromAxisAngle(up, k), new V3(r, h, r))); o.setColorAt(i, u.set(tint[k % 4])); }); o.computeBoundingSphere(); o.castShadow = o.receiveShadow = true; all.add(o); }
 }
-const meadow = G.meadow; G.meadow = (x, z, t) => { if (!R.isTrip(x, z)) return meadow(x, z, t); const T = R.trip(x); if (R.road(x, z).d < 7.6 || T.ends.some(e => Math.abs(R.local(e, x, z)[0]) < LONG + 20 && Math.abs(R.local(e, x, z)[1]) < 40) || T.THINGS.some(q => Math.hypot(x - q.x, z - q.z) < q.r)) return null; return R.hill(x, z) - .02; };
+const meadow = G.meadow; G.meadow = (x, z, t) => { if (!R.isTrip(x, z)) return meadow(x, z, t); const T = R.trip(x); if (R.road(x, z).d < 7.6 || R.yard(T, x, z) || T.ends.some(e => Math.abs(R.local(e, x, z)[0]) < LONG + 20 && Math.abs(R.local(e, x, z)[1]) < 40) || T.THINGS.some(q => Math.hypot(x - q.x, z - q.z) < q.r)) return null; return R.hill(x, z) - .02; };
 
 const city = P.city; P.city = function (b, g) {
   city.call(this, b, g); this.trips = R.TRIPS.map(T => { const all = new T3.Group(), B = new Batch(); g.add(all); land(T, all); roads(T, B); sights(T, B, all, this); woods(T, all); for (const t of T.TREES) if (t[5]) G.treeAt(B, t[0], t[1], t[2] + 1, t[3] + .4, t[4], T.k === 'peaks' && t[4] % 7 < 5 ? 'pine' : undefined); T.ends.forEach(e => dark(all, e, tunnel(B, T.way, e, R.hill)[0])); all.add(...B.split(90, 1e9)); return all; });

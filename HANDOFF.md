@@ -97,3 +97,5 @@ PLAYWRIGHT=<path to the playwright package> node tests/page.cjs <folder for pict
 ## The country roads
 
 `journey.js` and `journeylooks.js`: the long roads to the seaside and the mountains. They are pieces of land of their own at x 1000 and x 2300, so nothing in the two little towns moved and old saves stay good. In the middle of each tunnel (`T.mid`, `T.ends`) you, your car and your dog go on at the matching place in the other tunnel, while the screen is dark. Something new near a road must stay clear of the hills on top of the tunnels (`T.side` says how wide they are).
+
+Halfway along each road is a stop (`roadside.js`). Where it stands is `stop` in `TRIPS` in `journey.js`, which also keeps the ground flat and the trees away. The gas station and the restaurant work like those in the two little towns (`seatown.js`).
