@@ -56,7 +56,7 @@ G.treeAt = (b, x, z, h, r, i, fruit) => { const park = Math.abs(x) < 33 && z > 1
 G.bush = (b, x, y, z, rx, ry, rz, col, a = x + z) => { b.kind(K.leaf).put(CORE, x, y, z, rx * .84, ry * .84, rz * .84, '#' + new T3.Color(col).multiplyScalar(.62).getHexString()); const m = new M4().compose(new V3(x, y, z), new T3.Quaternion(), new V3(rx, ry, rz)); if (b.T) m.premultiply(b.T); const e = m.elements; bushes.push({ m, col, a: h1(e[12], e[14] + a) }); };
 
 /* ---------- the light in the leaves, and the wind ---------- */
-const wind = { value: 0 }, near = { value: new V3(0, 0, 34) }; // near: where you are, and how far the grass grows
+const wind = { value: 0 }, near = P.wildNear = { value: new V3(0, 0, 34) }; // near: where you are, and how far the grass grows
 const GUST = 'float gust(vec2 p){return .55+.45*sin(wind*.55+p.x*.045+p.y*.03)*sin(wind*.23+p.y*.05)+.25*sin(wind*1.1-p.x*.12);}';
 function leaves(map, soft) {
   const m = new T3.MeshLambertMaterial({ map, alphaTest: .42, side: T3.DoubleSide, vertexColors: true }); m.customProgramCacheKey = () => 'leaves' + !!soft; m.onBeforeCompile = q => { Object.assign(q.uniforms, { wind, uN: SURF.u.night, uS: SURF.u.season });
@@ -99,9 +99,9 @@ P.lawnPiece = function (i, j) {
   return { i, j, x: (i + .5) * PIECE, z: (j + .5) * PIECE, all: L.length, a: make(BLADES, this.grassM, L), f: make(FLOWER, N.wild, F, 1) };
 };
 P.lawns = function (S) {
-  const N = this.nat, C = this.cam.position, r = S.where === 'home' || S.season === 3 ? 0 : [34, 22][this.lv] || 0, d = this.dirG || (this.dirG = new V3()); this.cam.getWorldDirection(d); near.value.set(C.x, C.z, r || 1); for (const p of N.pieces.values()) for (const o of [p.a, p.f]) if (o) o.visible = false; if (!r) return;
-  let made = 0; const m = Math.ceil(r / PIECE), ci = Math.floor(C.x / PIECE), cj = Math.floor(C.z / PIECE); for (let i = ci - m; i <= ci + m; i++) for (let j = cj - m; j <= cj + m; j++) { const x = (i + .5) * PIECE - C.x, z = (j + .5) * PIECE - C.z, l = Math.hypot(x, z); if (l > r + 5 || x * d.x + z * d.z < -8) continue; const k = i + ',' + j; let p = N.pieces.get(k); if (!p) { if (l > 10 && ++made > 2) continue; N.pieces.set(k, p = this.lawnPiece(i, j)); } p.t = this.tick; if (p.a) { p.a.visible = true; p.a.count = Math.ceil(p.all * (this.lv ? .5 : l > 20 ? .6 : 1)); } if (p.f) p.f.visible = l < 24; }
-  if (N.pieces.size > 170) for (const [k, p] of N.pieces) if ((this.tick || 0) - (p.t || 0) > 600) { for (const o of [p.a, p.f]) if (o) { N.g.remove(o); o.dispose(); } N.pieces.delete(k); }
+  const N = this.nat, C = this.cam.position, r = S.where === 'home' || S.season === 3 ? 0 : [34, 22][this.lv] || 0, d = this.dirG || (this.dirG = new V3()); this.cam.getWorldDirection(d); near.value.set(C.x, C.z, r || 1); for (const p of N.pieces.values()) for (const o of [p.a, p.f, ...(p.w || [])]) if (o) o.visible = false; if (!r) return;
+  let made = 0; const m = Math.ceil(r / PIECE), ci = Math.floor(C.x / PIECE), cj = Math.floor(C.z / PIECE); for (let i = ci - m; i <= ci + m; i++) for (let j = cj - m; j <= cj + m; j++) { const x = (i + .5) * PIECE - C.x, z = (j + .5) * PIECE - C.z, l = Math.hypot(x, z); if (l > r + 5 || x * d.x + z * d.z < -8) continue; const k = i + ',' + j; let p = N.pieces.get(k); if (!p) { if (l > 10 && ++made > 2) continue; N.pieces.set(k, p = this.lawnPiece(i, j)); } p.t = this.tick; if (p.a) { p.a.visible = true; p.a.count = Math.ceil(p.all * (this.lv ? .5 : l > 20 ? .6 : 1)); } if (p.f) p.f.visible = l < 24; for (const o of p.w || []) { o.visible = true; o.count = Math.ceil(o.all * (this.lv ? .5 : l > 22 ? .6 : 1)); } }
+  if (N.pieces.size > 170) for (const [k, p] of N.pieces) if ((this.tick || 0) - (p.t || 0) > 600) { for (const o of [p.a, p.f, ...(p.w || [])]) if (o) { N.g.remove(o); o.dispose(); } N.pieces.delete(k); }
 };
 
 /* ---------- petals and leaves on the wind ---------- */
