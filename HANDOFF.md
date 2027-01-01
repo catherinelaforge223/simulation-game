@@ -5,6 +5,7 @@ The pickup is in `pickup.js`. `S.truck` is `{ own, on, col }`. Anything that dep
 
 The dealership is in `dealer.js`. `S.myRide` is your car, `S.truck` your pickup. To sell another car, add a line to `CARS` there and to `MAKE` in `dealerlooks.js`, and to `SHOW` if it should stand on the lot. The upgrade `van` and a station wagon are the same thing, so keep them together (`ups`).
 - `js/greeblelooks.js`: the small things on walls and flat roofs (drainpipes, meters, cables, vents, ledges, air conditioners, solar panels). It measures every building when the world is built and only uses bare wall, so new buildings get them by themselves if they are in `G.SEATOWN.ALL` or a `house` in `G.SOLID`. Looks only; not drawn on the two lowest detail levels. Step 1 of the owner's list of 13 looks.
+- Step 2 of that list: depth in brick, house boards and sidewalk slabs is in the material in `js/world.js` (`pit` = how deep a spot lies, `uP`/`SURF.u.deep` = 1 only on the highest detail level). It fades out about 20 m away. The cobblestones were real stones already.
 
 The land across the river (x from 209) is in `riverside.js`. `WAYS` are the streets, `[x, z, height]` every 2 m, and the land, the sidewalks, the lamps and where you can drive all follow from them. `FLAT` makes the ground level under a house. The houses stand at an angle, so `turned` makes them solid in slices. The number of a house lot has to be new, because saves use it. The traffic of the old town stays on its grid; the three cars here (`cruise`) follow `LOOP`.
 # Corner Plate: handoff
