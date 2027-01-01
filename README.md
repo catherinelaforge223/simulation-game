@@ -125,6 +125,7 @@ The start screen has Continue game, Load game, New game, Options, Quit game, and
 - `js/peakfun.js`, `js/peakfunlooks.js`: what you can do there: the chairlift, the watch tower, swimming, canoeing and fishing on the lake, the lodge, the cabins, marshmallows, and the people and deer
 - `js/townstyle.js`: the fine parts of the shops in both little towns: panelled fronts, rooms upstairs, awnings, cut-out letters, and wallpaper, beams and pictures inside
 - `js/hilltown.js`, `js/hilltownlooks.js`: Pine Hollow, the little town in the mountains: the gas station, the grocery store, the steakhouse, the store with warm clothes and four lots. It shares the way its shops work with `js/seatown.js`
+- `js/journey.js`, `js/journeylooks.js`: the long country roads to the seaside and the mountains, and the tunnels at both ends.
 - `js/inside.js`: how it looks inside: the four apartments, and the walls, lamps and soft shadows in your own house
 - `js/house.js`, `js/houselooks.js`, `js/housescreen.js`: the house of your own: the lots, the floor plan, the builders, moving in and furnishing it
 - `js/alleyout.js`: the back alleys: small houses, tiny shop windows, murals, umbrellas and lights

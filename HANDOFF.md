@@ -93,3 +93,7 @@ PLAYWRIGHT=<path to the playwright package> node tests/page.cjs <folder for pict
 - A cashier you can hire. A longer line at the till: now only six places show.
 - The hair salon on its own lot, a raised train track over the park, street lamps on the dark outer streets.
 - Closing the game from the server's game list with Quit.
+
+## The country roads
+
+`journey.js` and `journeylooks.js`: the long roads to the seaside and the mountains. They are pieces of land of their own at x 1000 and x 2300, so nothing in the two little towns moved and old saves stay good. In the middle of each tunnel (`T.mid`, `T.ends`) you, your car and your dog go on at the matching place in the other tunnel, while the screen is dark. Something new near a road must stay clear of the hills on top of the tunnels (`T.side` says how wide they are).
