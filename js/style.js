@@ -74,7 +74,7 @@ const TRACKS = [{ id: 'apron', x: 75.6, z: -25.15, w: 3, r: 0 }, { id: 'shirt', 
 G.WAYS.push({ id: 'thrift', x: THRIFT.door.x, z: THRIFT.z1 - .15, ax: 'z', r: 2, w: 1 });
 /* what a shop has out today: the clothing store has everything new, the thrift store its own things and one rare find of each kind, new every week */
 G.rareNow = (kind, day) => { const L = WEAR[kind].filter(o => o.rare); return L[Math.floor((day - 1) / 7) % L.length]; };
-G.stockOf = (shop, kind, day) => shop === 'sea' ? WEAR[kind].filter(o => o.t === 2) : shop === 'thrift' ? WEAR[kind].filter(o => o.t === 1 && (!o.rare || o === G.rareNow(kind, day))) : WEAR[kind].filter(o => !o.t);
+G.stockOf = (shop, kind, day) => shop === 'sea' ? WEAR[kind].filter(o => o.t === 2) : shop === 'peak' ? WEAR[kind].filter(o => o.t === 3) : shop === 'thrift' ? WEAR[kind].filter(o => o.t === 1 && (!o.rare || o === G.rareNow(kind, day))) : WEAR[kind].filter(o => !o.t);
 G.WAYS.push({ id: 'style', x: STORE.door.x, z: STORE.z1 - .15, ax: 'z', r: 2.2, w: 1.15 }, { id: 'salon', x: SALON.door.x, z: SALON.z0 + .15, ax: 'z', r: 2, w: 1.15 });
 const where = Object.getOwnPropertyDescriptor(P, 'where').get; Object.defineProperty(P, 'where', { get() { const w = where.call(this); return w !== 'town' ? w : inside(SALON, this.p) ? 'salon' : inside(STORE, this.p) ? 'style' : inside(THRIFT, this.p) ? 'thrift' : w; } });
 G.TESTCASH = Math.ceil((G.TESTCASH + 2 * Object.values(ALL).reduce((a, o) => a + o.cost, 0)) / 1e4) * 1e4;

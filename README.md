@@ -123,6 +123,7 @@ The start screen has Continue game, Load game, New game, Options, Quit game, and
 - `js/seatown.js`, `js/seatownlooks.js`: the little town behind the beach: the gas station, the grocery store, the seafood restaurant, the beach clothes store and four lots for a house by the sea
 - `js/mountains.js`, `js/mountainlooks.js`: the mountains north of town: the road up to Pine Lake, the covered bridge, the lodge, the tents, the waterfall, the chairlift and the trail to the top
 - `js/peakfun.js`, `js/peakfunlooks.js`: what you can do there: the chairlift, the watch tower, swimming, canoeing and fishing on the lake, the lodge, the cabins, marshmallows, and the people and deer
+- `js/hilltown.js`, `js/hilltownlooks.js`: Pine Hollow, the little town in the mountains: the gas station, the grocery store, the steakhouse, the store with warm clothes and four lots. It shares the way its shops work with `js/seatown.js`
 - `js/inside.js`: how it looks inside: the four apartments, and the walls, lamps and soft shadows in your own house
 - `js/house.js`, `js/houselooks.js`, `js/housescreen.js`: the house of your own: the lots, the floor plan, the builders, moving in and furnishing it
 - `js/alleyout.js`: the back alleys: small houses, tiny shop windows, murals, umbrellas and lights

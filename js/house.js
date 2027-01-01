@@ -117,7 +117,7 @@ P.closetAt = function () { const w = !this.asFlat && this.where === 'house', q =
 
 /* ---------- what you do ---------- */
 const H = {}; const money = n => '$' + Math.ceil(n).toLocaleString('en-US'), pay = (S, c) => { S.s.cash -= c; S.s.log.other += c; if (c) S.fx('cash', S.p.x, S.p.z, { n: -c }); }, poor = (S, c) => S.s.cash < c ? 'You need ' + money(c - S.s.cash) + ' more' : null;
-H.lotCost = n => (LOTS.find(l => l.n === n) || {}).cost || LOTCOST; H.lotName = n => 'Lot ' + n + ((LOTS.find(l => l.n === n) || {}).sea ? ' by the sea' : '');
+H.lotCost = n => (LOTS.find(l => l.n === n) || {}).cost || LOTCOST; H.lotName = n => 'Lot ' + n + ((LOTS.find(l => l.n === n) || {}).sea ? ' by the sea' : (LOTS.find(l => l.n === n) || {}).peak ? ' in the mountains' : '');
 H.buyLot = (S, n) => { const A = S.house; if (A.lot) return 'You already have a lot'; if (!LOTS.some(l => l.n === n)) return 'That is not for sale'; const c = H.lotCost(n), no = poor(S, c); if (no) return no; pay(S, c); A.lot = n; A.told = 1; touch(S); S.say(H.lotName(n) + ' is yours! Now draw the house you want to live in.'); S.save(); return null; };
 H.due = (S, p) => { const A = S.house, c = price(p); if (!A.plan) return c; const o = A.plan, same = JSON.stringify(o) === JSON.stringify(p); if (same) return 0; const shape = q => JSON.stringify([q.rooms.map(r => [r.t, r.a, r.b, r.w, r.d]), Object.entries(q.open).sort(), q.skin, q.roof]); return shape(o) === shape(p) ? PAINT : Math.max(0, c - price(o)) + FEE; };
 H.noBuild = (S, p) => { const A = S.house; if (!A.lot) return 'You need a lot first'; if (A.next) return 'The builders are at work'; const no = wrong(p); if (no) return no; if (A.plan && !H.due(S, p)) return 'Nothing has changed'; return poor(S, H.due(S, p)); };
