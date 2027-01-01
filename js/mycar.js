@@ -166,7 +166,7 @@ const nearOnly = P.nearOnly; P.nearOnly = function (all) { nearOnly.call(this, a
 /* ---------- you, at the wheel, in the clothes you wear ---------- */
 const frame = P.frame; P.frame = function (S, dt, look, view) {
   const c = this.car, on = !!S.p.in && c && S.where !== 'home'; let d = this.driver; if (on) { const key = JSON.stringify(S.s.me || 0); if (!d || d.key !== key) { if (d) { d.g.removeFromParent(); d.free(); } d = this.driver = new G.Me(S.s.me || G.meFresh()); d.key = key; if (this.plain) d.g.traverse(m => { if (m.material) m.material = this.plain(m.material); }); } if (d.g.parent !== c) c.add(d.g); // the car is made again when you buy the van
-    const st = S.car.st || 0; d.g.position.set(DRIVER, SIT, -.1); d.pose({ walk: 0, state: '', id: 0 }, S.t, .72); /* as on a high stool: lower down, the feet would stand on the street */ d.leg.forEach(l => { l.rotation.x = -1.5; l.j.rotation.x = .45; }); d.arm.forEach((a, i) => { const s = i ? 1 : -1; a.rotation.set(-.95 + s * st * .16, 0, 0); a.j.rotation.set(-.62, 0, 0); }); d.head.rotation.set(0, -st * .35, 0); }
+    const st = S.car.st || 0; d.g.position.set(...(c.seat || [DRIVER, SIT, -.1])); d.pose({ walk: 0, state: '', id: 0 }, S.t, .72); /* as on a high stool: lower down, the feet would stand on the street */ d.leg.forEach(l => { l.rotation.x = -1.5; l.j.rotation.x = .45; }); d.arm.forEach((a, i) => { const s = i ? 1 : -1; a.rotation.set(-.95 + s * st * .16, 0, 0); a.j.rotation.set(-.62, 0, 0); }); d.head.rotation.set(0, -st * .35, 0); }
   if (d) d.g.visible = !!on; return frame.call(this, S, dt, look, view);
 };
 const SIT = -.23;

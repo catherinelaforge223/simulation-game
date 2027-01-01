@@ -46,6 +46,12 @@ The start screen has Continue game, Load game, New game, Options, Quit game, and
 
 **The farmers market** is in the park every Saturday from 8:00 to 16:00. It is cheaper than the supermarket, and one stall has rare finds that change every week.
 
+**Build your own house:** buy a lot, draw the plan, and let the builders do it or build it yourself. Hammer & Oak, on the main street in the east of town, sells the tools and the materials. Haul them to your lot in your car, or send the truck. Then dig, pour the concrete, hammer the frame, put up the walls, fit the windows and doors, nail down the roof and paint. It costs less than half, and good work makes the house cozier. You can hire the crew for one step or for the rest. New rooms and other changes later, and everything for the yard (porch, fence, garden, garage, hot tub, lights), you can also build yourself: pick them on your floor plan.
+
+**The pickup truck:** for sale in front of Hammer & Oak, in six colors. Its bed holds 64 packs of building material and 90 groceries. You keep your car, and at home Q at the car changes between them.
+
+**Decorate by walking around:** in your house, press Q at a piece of furniture to pick it up (E when there is nothing else to do with it), R to turn it and E to put it down. Press Q by the front door to paint a room or lay a floor yourself.
+
 **Phone orders:** from day 2 the phone in the kitchen rings now and then. Answer it, cook the order, pack it in the bag on the counter and drive it to the house on the map before it gets cold.
 
 **Seasons** last a week each: spring blossom, summer, autumn leaves, and snow with holiday lights. Each has one dish of its own, and the farm stand has what goes in it.
@@ -127,6 +133,8 @@ The start screen has Continue game, Load game, New game, Options, Quit game, and
 - `js/hilltown.js`, `js/hilltownlooks.js`: Pine Hollow, the little town in the mountains: the gas station, the grocery store, the steakhouse, the store with warm clothes and four lots. It shares the way its shops work with `js/seatown.js`
 - `js/journey.js`, `js/journeylooks.js`: the long country roads to the seaside and the mountains, and the tunnels at both ends.
 - `js/pinetown.js`, `js/pinetownlooks.js`: Ridge Street, the other half of Pine Hollow: a café, the town hall, a big fir and log houses.
+- `js/pickup.js`, `js/pickuplooks.js`: the pickup truck
+- `js/builder.js`, `js/builderlooks.js`: building your house, new rooms and the things in the yard with your own hands, the hardware store that sells the materials, and decorating by walking around
 - `js/roadside.js`, `js/roadsidelooks.js`: Sunflower Stop and Pinecone Stop halfway along those roads: a gas station with a small restaurant built onto it, open day and night.
 - `js/inside.js`: how it looks inside: the four apartments, and the walls, lamps and soft shadows in your own house
 - `js/house.js`, `js/houselooks.js`, `js/housescreen.js`: the house of your own: the lots, the floor plan, the builders, moving in and furnishing it
