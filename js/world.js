@@ -25,7 +25,11 @@ ${NOISE}${LAWN}${INSIDE}
 float gap(vec2 f,vec2 w,vec2 a){vec2 e=min(f,1.-f);return 1.-min(smoothstep(w.x-a.x,w.x+a.x,e.x),smoothstep(w.y-a.y,w.y+a.y,e.y));}
 /* how deep the surface lies at a spot, 0 to 1: the joints between bricks and slabs, and boards that overlap. Every brick sticks out a little differently */
 float pit(int k,vec2 q){if(k==2)return fract(q.y/.2);vec2 s=k==1?vec2(.46,.155):vec2(1.2),u=q/s;if(k==1)u.x+=.5*mod(floor(u.y),2.);vec2 f=fract(u),e=min(f,1.-f)*s;return max(1.-smoothstep(.008,k==1?.021:.026,min(e.x,e.y)),(k==1?.34:.3)*hs(floor(u)+2.7));}
-vec2 on(vec3 v,vec3 a){return a.y>.7?v.xz:a.x>a.z?v.zy:v.xy;}`).replace('#include <color_fragment>', `#include <color_fragment>
+vec2 on(vec3 v,vec3 a){return a.y>.7?v.xz:a.x>a.z?v.zy:v.xy;}
+/* the street as you see it in the paint of a car: sky, a row of houses and the ground. p = where the car is, so it all slides along when the car moves */
+vec3 street(vec3 r,vec3 p){float az=atan(r.x,r.z)*4.+dot(p.xz,vec2(r.z,-r.x))*.11,y=r.y,h=.07+.34*smoothstep(.25,.75,ns(vec2(az,4.)))+.05*ns(vec2(az*5.,1.)),up=smoothstep(h-.025,h+.025,y);
+vec3 sky=mix(vec3(.9,.93,.95),vec3(.035,.075,.15),sqrt(clamp(y*1.25-.08,0.,1.)))+vec3(.3)*smoothstep(.5,.8,ns(r.xz/(.4+abs(y))*1.5+p.xz*.015))*smoothstep(.15,.5,y),wall=mix(vec3(.16,.1,.08),vec3(.3,.27,.22),ns(vec2(az*1.7,9.)));
+vec3 day=mix(wall,sky,up),dark=mix(vec3(.02,.02,.03)+vec3(1.,.62,.3)*.9*smoothstep(.62,.85,ns(vec2(az*4.,y*16.))),vec3(.012,.02,.05),up);return mix(vec3(.07,.07,.075)*(1.-.85*uN),mix(day,dark,uN),smoothstep(-.1,.03,y));}`).replace('#include <color_fragment>', `#include <color_fragment>
 {int k=int(sK+.5);vec3 n=normalize(sN),a=abs(n);vec2 q=a.y>.7?sP.xz:a.x>a.z?sP.zy:sP.xy;vec2 w2=fwidth(q);float fw=max(w2.x,w2.y),fine=clamp(1.3-fw*9.,0.,1.);sR=.82;sM=0.;sG=vec3(0.);sB=vec3(0.);vec3 c=diffuseColor.rgb;
 float deep=clamp(1.6-fw*60.,0.,1.);if(deep>0.&&(k==1||k==2||k==6)){float D=(k==1?.024:k==2?.02:.016)*deep,d=0.;vec3 V=(vec4(normalize(vViewPosition),0.)*viewMatrix).xyz;
 if(uP>.5){float vn=max(abs(dot(V,n)),.22);vec2 go=-on(V-n*dot(V,n),a)*D/vn;float was=0.,t=0.;for(int i=0;i<9;i++){d=pit(k,q+go*t);if(d<=t)break;was=d-t;t+=.125;}float back=t-d;t-=t>0.?.125*clamp(back/max(back+was,.001),0.,1.):0.;q+=go*t;}
@@ -50,7 +54,10 @@ else if(k==7){float s=ns(q*vec2(17.,23.))*.6+ns(q*vec2(41.,37.))*.4,e=smoothstep
 else if(k==8){float l=ns(sP.xz*5.+sP.y*3.)*.5+ns(sP.xy*11.+sP.z*7.)*.5;l=mix(.5,l,clamp(1.4-fw*3.,0.,1.));c*=.42+1.08*l+.14*n.y;sR=.9;sB=(vec3(ns(sP.xz*9.+sP.y*5.),ns(sP.xy*9.),ns(sP.yz*9.))-.5)*1.5*clamp(1.4-fw*4.,0.,1.);sG=c*.05*(1.-uN);}
 else if(k==9||k==26){float l=ns(k==9?vec2(q.x*16.,q.y*2.):vec2(q.x*2.5,q.y*16.));c*=.75+.45*l;sR=.85;}
 else if(k==10||k==11||k==12){float t=hs(floor(sP.xz*.37+sP.y*.31)+floor(sK));sR=.07;sM=.15;c*=k==12?1.:(.75+.5*ns(q*.8));if(k!=10)sG=(k==12?vec3(1.,.62,.3):mix(vec3(1.,.55,.22),vec3(1.,.72,.42),t))*uN*(k==12?.22+.5*smoothstep(.25,.8,ns(q*vec2(1.7,2.6)))+.25*smoothstep(1.4,2.8,sP.y):.4+.35*ns(q*1.6));}
-else if(k==13){sR=.38;sM=.55;c*=.94+.1*big;}
+else if(k==13){float l=dot(c,vec3(.3,.6,.1)),st=smoothstep(.16,.34,l)*(1.-smoothstep(.08,.22,max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b))));sR=mix(.38,.3,st);sM=mix(.55,.78,st);c*=.94+.1*big;
+if(st>0.){ /* brushed steel: fine lines along it, and the light smeared out across them in bands that slide past as you walk */
+vec3 V=(vec4(normalize(vViewPosition),0.)*viewMatrix).xyz,N=(vec4(normalize(vNormal),0.)*viewMatrix).xyz,r=reflect(-V,N),T=a.y>.7||a.x<=a.z?vec3(1,0,0):vec3(0,0,1),B=a.y>.7?vec3(0,0,1):vec3(0,1,0),p=cameraPosition-V*length(vViewPosition);float t=dot(r,T)*3.4+dot(p,T)*.55,g=ns(vec2(t,3.))*.65+ns(vec2(t*2.7,8.))*.35,near=clamp(1.5-fw*260.,0.,1.),mid=clamp(1.5-fw*80.,0.,1.),s=ns(q*vec2(2.5,310.)),s2=ns(q*vec2(1.3,95.)+7.);
+c*=mix(1.,(.72+.75*smoothstep(.22,.78,g))*(1.+.3*(s-.5)*near+.16*(s2-.5)*mid),st);sB+=B*((s-.5)*.34*near+(s2-.5)*.16*mid)*st;c+=vec3(.9,.95,1.)*.3*pow(1.-clamp(dot(V,N),0.,1.),4.)*st;}}
 else if(k==14){c*=.93+.1*ns(q*vec2(60.,60.))*fine+.04*big;sR=.95;sG=c*.12*(1.-uN);}
 else if(k==15){c*=(.88+.2*big)*(.95+.1*hs(floor(q*30.))*fine);sR=.88;sB=(vec3(ns(q*67.),ns(q*67.+4.),ns(q*67.+8.))-.5)*.2*fine;}
 else if(k==16){sR=.06;sM=.1;float t=uT*.6;sB=vec3(ns(sP.xz*2.2+t)-.5,0.,ns(sP.xz*2.2-t+7.)-.5)*.22;c*=.85+.25*ns(sP.xz*1.4+t*.5);}
@@ -63,7 +70,8 @@ else if(k==22||k==32||k==33){vec2 s=k==22?vec2(2.2,2.7):k==32?vec2(1.7,3.4):vec2
 float sp=k==22?0.:up*(1.-smoothstep(.2,.24+w.y,f.y)),sky=ns(q*.045+a.xz*7.)*.6+ns(q*.13)*.4;vec3 g=mix(vec3(.05,.075,.1),vec3(.24,.34,.42),smoothstep(.3,.75,sky)+.12*(h-.5))*(1.-uN*.8);if(k==32)g=mix(g,c*.8,.45);
 float line=up*smoothstep(.93,.97,f.y)*step(.5,fract(e.y/6.)*6.-4.5);c*=.88+.22*big;c=mix(c,c*1.18,k==22?line:0.);c=mix(c,g,m*(1.-sp*.55)*(1.-.35*far));if(k==32)c=mix(c,vec3(.5,.56,.6)*.6,up*(1.-m)*.7);
 float on=step(k==32?.5:.56,h)*step(.3,hs(vec2(e.y,floor(e.x/5.))));sG=mix(vec3(1.,.72,.4),vec3(1.,.9,.72),hs(e.yx+3.))*m*(1.-sp)*uN*on*(k==32?.6:.8);sR=k==32?.3:.7;}
-else if(k==23){sR=.24;sM=.25;}
+else if(k==23){ /* car paint: a clear coat with the street in it, over colour with tiny flakes */
+vec3 V=(vec4(normalize(vViewPosition),0.)*viewMatrix).xyz,N=(vec4(normalize(vNormal),0.)*viewMatrix).xyz,r=reflect(-V,N),p=cameraPosition-V*length(vViewPosition);float f=.1+.62*pow(1.-clamp(dot(V,N),0.,1.),3.2),near=clamp(1.5-fw*240.,0.,1.);sR=.2;sM=.3;sB=(vec3(hs(floor(q*420.)),hs(floor(q*420.)+3.),hs(floor(q*420.)+7.))-.5)*.09*near;c*=(1.-.25*f)*(.94+.12*near*hs(floor(q*420.)+1.));sG=street(r,p)*f;}
 else if(k==24){sR=.16;c*=.95+.09*big;}else if(k==28){vec2 u=q/.6;c*=1.-.16*gap(fract(u),vec2(.02),fwidth(u)*.8+.004);sR=.95;}
 else if(k==29){vec2 u=q/.3;vec2 e=floor(u);float m=gap(fract(u),vec2(.022),fwidth(u)*.7+.012);c*=(.82+.32*mix(.5,hs(e),clamp(1.5-fw*8.,0.,1.)))*(.93+.14*ns(q*9.))*(.94+.1*big);c=mix(c,vec3(.3,.2,.16),m*.7*clamp(1.6-fw*9.,0.,1.));sR=mix(.42,.9,m)+.12*ns(q*3.);}
 else if(k==30){vec2 u=q,v=q*2.3+vec2(hs(floor(q))*9.,hs(floor(q)+3.)*9.);float w=abs(ns(v+ns(v*2.)*1.3)-.5),m=gap(fract(u),vec2(.006),w2*.7+.002);c*=.95+.08*hs(floor(q));c=mix(c,mix(vec3(.55,.55,.53),vec3(.2,.2,.2),step(.4,c.g)),(1.-smoothstep(0.,.05,w))*mix(.05,.13,step(.4,c.g)));c=mix(c,vec3(.22,.21,.2),m*.7*clamp(1.6-fw*9.,0.,1.));sR=mix(.17,.7,m)+.1*ns(q*2.5);}
