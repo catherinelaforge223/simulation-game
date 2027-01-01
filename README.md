@@ -52,6 +52,8 @@ The start screen has Continue game, Load game, New game, Options, Quit game, and
 
 **The pickup truck:** for sale in front of Hammer & Oak, in six colors. Its bed holds 64 packs of building material and 90 groceries. You keep your car, and at home Q at the car changes between them.
 
+**Trade your car:** drive to Second Gear Motors, the dealership by Fountain Circle. You get 70% of what your car costs new, and drive out in a hatchback, a station wagon or a pickup in the color you like. What was in your car moves along.
+
 **Decorate by walking around:** in your house, press Q at a piece of furniture to pick it up (E when there is nothing else to do with it), R to turn it and E to put it down. Press Q by the front door to paint a room or lay a floor yourself.
 
 **Phone orders:** from day 2 the phone in the kitchen rings now and then. Answer it, cook the order, pack it in the bag on the counter and drive it to the house on the map before it gets cold.
@@ -152,6 +154,7 @@ The start screen has Continue game, Load game, New game, Options, Quit game, and
 - `js/signals.js`: how the lanes, the traffic lights and the doors look
 - `js/carry.js`: shopping carts, baskets and what is in the trunk
 - `js/riverside.js`, `js/riversidelooks.js`: the river, the bridges, Fountain Circle and Lantern Hill: the rules and the land, and how they look
+- `js/dealer.js`, `js/dealerlooks.js`: the car dealership and the cars you can have
 - `js/mycar.js`: all the cars. Yours is the full model (the estate with the van upgrade), the others share lighter ones
 - `js/town.js`, `js/city.js`: houses, streets, people and the big city around you
 - `js/dinerout.js`: the diner from the outside, in its three sizes

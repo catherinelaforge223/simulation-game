@@ -132,25 +132,31 @@ const rim = (s, w = new Batch()) => { // s = which side is the outside
   for (let i = 0; i < 5; i++) for (const d of [-.13, .13]) { const a = i * 1.2566 + d; w.box(s * .122, cos(a) * .125, sin(a) * .125, .02, .215, .032, SILVER, 0, a); } w.cyl(s * .026, 0, 0, .06, .2, SILVER, .06, 0, PI / 2); w.cyl(s * .03, 0, 0, .032, .2, '#5b6467', .032, 0, PI / 2); return w;
 };
 const lamps = g => { const M = ['#fff4cf', '#ff3a2a'].map(color => G.shine(new T3.MeshBasicMaterial({ color, transparent: true, opacity: 0 }))), L = SHAPE.lamps || (SHAPE.lamps = [-1, 1].flatMap(s => [patch(nose, [[s * .6, .597], [s * .83, .623], [s * .845, .7], [s * .632, .683]], .022, 10, 4), patch(tail, [[s * .75, .71], [s * .962, .73], [s * .962, .855], [s * .75, .875]], .012, 8, 4)])); L.forEach((q, i) => g.add(new T3.Mesh(q, M[i % 2]))); return M; };
-G.myCar = estate => {
+G.myCar = (estate, col) => {
   const e = estate ? 1 : 0, g = new T3.Group(), b = new Batch(); const panes = []; shell(b, e, q => panes.push(q)); g.add(b.mesh(), ...glassy(panes));
   g.lamp = lamps(g);
   g.wheels = []; for (const [x, z] of [[-1, WHEEL], [1, WHEEL], [-1, -WHEEL], [1, -WHEEL]]) { const o = new T3.Group(), m = rim(x).mesh(); o.add(m); o.position.set(x * .79, .335, z); o.spin = m; g.add(o); g.wheels.push(o); }
-  { const H = [0, CAB[e].y1, CAB[e].zr(0, CAB[e].y1) + .01], q = new Batch(), L = []; g.lid = new T3.Group(); hatch(e, q, H, p => L.push(p)); g.lid.position.set(...H); g.lid.add(q.mesh(), ...glassy(L)); g.add(g.lid); } g.load = new T3.Group(); g.add(g.load); g.up = 0; return g;
+  { const H = [0, CAB[e].y1, CAB[e].zr(0, CAB[e].y1) + .01], q = new Batch(), L = []; g.lid = new T3.Group(); hatch(e, q, H, p => L.push(p)); g.lid.position.set(...H); g.lid.add(q.mesh(), ...glassy(L)); g.add(g.lid); } g.load = new T3.Group(); g.add(g.load); g.up = 0; if (col && col !== PAINT) g.traverse(m => { const a = m.geometry && m.geometry.attributes.color; if (a) { dye(a.array, col); a.needsUpdate = true; } }); return g;
+};
+const dye = (a, col) => { // the same points, only with their own colours
+  const same = c => { c = new T3.Color(c); return [c.r, c.g, c.b].map(Math.fround); }, C = new T3.Color(col), M = [[PAINT, C], [SEAM, C.clone().multiplyScalar(.1)], [GLEAM, C.clone().lerp(new T3.Color('#fff'), .2)], [GRIP, C.clone().multiplyScalar(.36)], [FUEL, C.clone().multiplyScalar(.76)]].map(([k, c]) => [same(k), c]);
+  for (let i = 0; i < a.length; i += 3) for (const [k, c] of M) if (a[i] === k[0] && a[i + 1] === k[1] && a[i + 2] === k[2]) { a[i] = c.r; a[i + 1] = c.g; a[i + 2] = c.b; break; } return a;
 };
 
 /* ---------- all the other cars. One shape for each kind, and a set of colours for each paint ---------- */
 const P = G.World.prototype, COLS = ['#8f2f2a', '#2f5c73', '#e8e3d6', '#4a5f8a', '#5d7448', '#2a2e31', '#b9b2a2', '#7a4a5a', '#d2a03c'], ROAD = ['#8a3a34', '#3f6a72', '#e9e4d8', '#4a5f7a', '#6a7a4a', '#2f3336', '#b9b2a2', '#7a4a5a'], TAXI = '#f0b51e', NEAR = 26, SHAPE = {}, DONE = {};
 const join = L => { const p = [], n = [], x = []; for (const g of L) { const at = p.length / 3; for (const v of g.attributes.position.array) p.push(v); for (const v of g.attributes.normal.array) n.push(v); for (const i of g.index.array) x.push(i + at); } const g = new T3.BufferGeometry(); g.setAttribute('position', new T3.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new T3.Float32BufferAttribute(n, 3)); g.setIndex(x); return g; };
 const shape = (e, far, wheels) => { const id = [e, far, wheels].join(); if (SHAPE[id]) return SHAPE[id]; Q = far ? .34 : .85; FAR = far; const b = new Batch(), L = [], pane = q => far ? b.kind(K.glass).put(q, 0, 0, 0, 1, 1, 1, '#1b2429') : L.push(q); shell(b, e, pane); hatch(e, b, [0, 0, 0], pane); if (wheels) for (const x of [-1, 1]) for (const z of [WHEEL, -WHEEL]) { b.at(x * .79, z, 0, .335); rim(x, b); b.at(); } Q = 1; FAR = false; const g = b.mesh().geometry; g.computeBoundingSphere(); return SHAPE[id] = { g, glass: far ? null : join(L) }; };
-const painted = (e, far, wheels, col) => { // the same points, only with their own colours
-  const id = [e, far, wheels, col].join(); if (DONE[id]) return DONE[id]; const s = shape(e, far, wheels).g, a = new Float32Array(s.attributes.color.array), same = c => { c = new T3.Color(c); return [c.r, c.g, c.b].map(Math.fround); }, C = new T3.Color(col), M = [[PAINT, C], [SEAM, C.clone().multiplyScalar(.1)], [GLEAM, C.clone().lerp(new T3.Color('#fff'), .2)], [GRIP, C.clone().multiplyScalar(.36)], [FUEL, C.clone().multiplyScalar(.76)]].map(([k, c]) => [same(k), c]);
-  for (let i = 0; i < a.length; i += 3) for (const [k, c] of M) if (a[i] === k[0] && a[i + 1] === k[1] && a[i + 2] === k[2]) { a[i] = c.r; a[i + 1] = c.g; a[i + 2] = c.b; break; }
+const painted = (e, far, wheels, col) => {
+  const id = [e, far, wheels, col].join(); if (DONE[id]) return DONE[id]; const s = shape(e, far, wheels).g, a = dye(new Float32Array(s.attributes.color.array), col);
   const g = new T3.BufferGeometry(); for (const k in s.attributes) g.setAttribute(k, s.attributes[k]); g.setAttribute('color', new T3.BufferAttribute(a, 3)); g.setIndex(s.index); g.boundingSphere = s.boundingSphere; return DONE[id] = g;
 };
 const someone = i => { // who drives: seen through the glass, so a simple figure will do
   const b = new Batch(), x = DRIVER, skin = ['#f0c9a4', '#8a5a3c', '#d9a57c', '#5f3d2a', '#e8b890'][i % 5], hair = ['#2a1d16', '#5a3a22', '#171412', '#b98a4a', '#8d8a86', '#6a2f1e'][i * 5 % 6], shirt = ['#c8483c', '#3f6f8a', '#e9e2d0', '#4f7a5a', '#5a4a7a', '#d9a03c', '#39424a'][i * 3 % 7], long = i % 2; b.kind(K.cloth).ball(x, .8, -.13, .19, shirt, .3, .13); b.ball(x, .985, -.13, .215, shirt, .085, .11); b.kind(0).cyl(x, 1.07, -.12, .05, .1, skin); b.ball(x, 1.185, -.09, .088, skin, .115, .1); b.ball(x, 1.17, .012, .016, skin, .02, .018); for (const s of [-1, 1]) { b.ball(x + s * .034, 1.2, -.002, .011, '#1d1a18'); b.ball(x + s * .088, 1.18, -.09, .016, skin, .026, .02); }
   b.ball(x, 1.222, -.115, .098, hair, .095, .105); if (long) b.ball(x, 1.14, -.17, .095, hair, .14, .06); for (const s of [-1, 1]) { b.kind(K.cloth).box(x + s * .205, .9, .02, .085, .085, .3, shirt, 0, .5); b.box(x + s * .18, .87, .25, .07, .07, .28, long ? shirt : skin, s * -.12, -.2); b.kind(0).ball(x + s * .16, .93, .4, .04, skin); } const m = b.mesh(); m.castShadow = false; return m;
+};
+G.showCar = (e, col) => { // one that stands still, for sale: near(true) shows it finer
+  const g = new T3.Group(), body = new Batch().mesh(), glass = new T3.Mesh(shape(e, false, 1).glass, CLEAR); body.geometry = painted(e, true, 1, col); glass.renderOrder = 2; glass.visible = false; g.add(body, glass); g.near = on => { if (!!g.isNear === on) return; g.isNear = on; body.geometry = painted(e, !on, 1, col); glass.visible = on; }; return g;
 };
 G.roadCar = i => { // one of the cars in the traffic. Every third is a taxi
   const col = i % 3 === 0 ? TAXI : ROAD[i % 8], e = i % 3 === 1 ? 1 : 0, g = new T3.Group(), body = new Batch().mesh(), glass = new T3.Mesh(shape(e, false, 0).glass, CLEAR); body.geometry = painted(e, false, 0, col); glass.renderOrder = 2; g.add(body, glass); g.who = someone(i); g.add(g.who); g.lamp = lamps(g); g.wheels = [];

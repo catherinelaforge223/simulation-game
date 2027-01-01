@@ -40,7 +40,7 @@ const frame = P.frame; P.frame = function (S, dt, look, view) {
     }
     if (on || up) { const N = S.angler; A.float.visible = A.line.visible = !!N; if (N) { const bite = N.st !== 'wait', y = (N.lake ? G.PEAKS.LEVEL : Q.LEVEL) + (bite ? -.12 + sin(t * 22) * .07 : .03 + sin(t * 1.4) * .05); A.float.position.set(N.x, y, N.z); this.cam.updateMatrixWorld(); const tip = new V3(0, 1.7, 0).applyMatrix4(A.rod.matrixWorld), a = A.line.geometry.attributes.position; for (let i = 0; i < 10; i++) { const u = i / 9; a.setXYZ(i, tip.x + (N.x - tip.x) * u, tip.y + (y - tip.y) * u - (bite ? .1 : .8) * 4 * u * (1 - u) * .4, tip.z + (N.z - tip.z) * u); } a.needsUpdate = true; A.rod.rotation.x = -.75 + (bite ? -.12 + sin(t * 24) * .03 : 0); }
     }
-    const P0 = S.s.sea ? S.sea.plush : [], key = P0.join() + (this.car ? this.car.uuid : ''); if (this.car && A.key !== key) { A.key = key; if (A.toys) A.toys.removeFromParent(); const u = S.has('van'); A.toys = P0.length ? toys(P0.map((k, i) => [k, (i - (P0.length - 1) / 2) * .2, ...(this.car.shelf || [u ? 1 : .98, u ? -1.75 : -1.38]), PI, .8])) : null; if (A.toys) this.car.add(A.toys); }
+    const P0 = S.s.sea ? S.sea.plush : [], key = P0.join() + (this.car ? this.car.uuid : ''); if (this.car && A.key !== key) { A.key = key; if (A.toys) A.toys.removeFromParent(); const u = S.myRide.k === 'wagon'; A.toys = P0.length ? toys(P0.map((k, i) => [k, (i - (P0.length - 1) / 2) * .2, ...(this.car.shelf || [u ? 1 : .98, u ? -1.75 : -1.38]), PI, .8])) : null; if (A.toys) this.car.add(A.toys); }
   }
   return frame.call(this, S, dt, look, view);
 };
