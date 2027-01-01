@@ -1,0 +1,19 @@
+/* The other half of Pine Hollow: Ridge Street, across the road from the shops. The Maple Moose (a café you sit down in), the town hall with its clock, the big fir tree and the log houses people live in. The rules only, so it also runs in Node.
+   The land and the streets are in mountains.js, the older half and the lots are in hilltown.js, what it looks like is in pinetownlooks.js. */
+(function (root) {
+'use strict';
+const G = root.G, { SOLID } = G, F = G.SEATOWN, Q = G.PEAKS, R = G.ROADSIDE, P = G.Sim.prototype, Y = 20, dish = (name, text, price, fx) => ({ name, text, price, fx });
+const SHOPS = { moose: Object.assign(F.spot(109.5, -296.2, 13, 10, 1, 3.9, 'The Maple Moose', 360, 1320), { y: Y }) }, MENU = { waffles: dish('Maple waffles', 'With syrup from the trees behind the house.', 12, 'cheer'), toastie: dish('Grilled cheese and soup', 'For cold hands.', 11, 'calm'), bunroll: dish('Giant cinnamon roll', 'Still warm. Nobody finishes it.', 9, 'pep'), strudel: dish('Apple strudel', 'With a spoon of vanilla ice cream.', 10, 'cheer') };
+Object.assign(F.ALL, SHOPS); F.MENUS.moose = MENU; Object.assign(F.DISH, MENU); const FIRST = R.diner(SHOPS.moose, 'moose');
+const put = (k, x0, z0, x1, z1, h) => SOLID.push({ kind: 'peak', k, x0, z0, x1, z1, h }), box = (k, x, z, w, d, h) => put(k, x - w / 2, z - d / 2, x + w / 2, z + d / 2, h);
+/* x, z, width, depth, height of the ground. The fronts are to the street (+z) */
+const HALL = { x: 131.5, z: -297, w: 13, d: 9.6, y: Y }, FIR = { x: 120.3, z: -294.5, y: Y }, HOMES = [[145.6, -297, 9, 8, Y], [158.6, -297, 9, 8, Y], [-17.5, -297.6, 9, 8, 18]].map(([x, z, w, d, y]) => ({ x, z, w, d, y }));
+box('hall', HALL.x, HALL.z, HALL.w, HALL.d, 9); for (const h of HOMES) { box('home', h.x, h.z, h.w, h.d, 6); box('logs', h.x - h.w / 2 + 1.2, h.z + h.d / 2 + .45, 1.5, .7, 1); } box('fir', FIR.x, FIR.z, 1.8, 1.8, 9);
+const BENCHES = [[117.9, -291.7, 0], [122.7, -291.7, 0]], LAMPS = [[102, -290.6], [124.2, -290.8], [139, -290.6], [152, -290.6], [102.6, -277.8], [124, -277.8], [146, -277.8], [173, -290.5], [-28, -291.8]]; for (const [x, z] of BENCHES) box('bench', x, z, 1.8, .7, .8); for (const [x, z] of LAMPS) box('lamp', x, z, .24, .24, 4);
+for (const [x, z, h, w] of [[98.9, -299.5, 9, 2.1], [116.9, -302, 10, 2.2], [138.9, -300.6, 9, 2.1], [152.1, -301, 9.6, 2.2], [165.6, -300, 9, 2.1], [176, -293, 10, 2.3], [177.5, -281, 9, 2.1], [174.5, -272, 10.4, 2.3], [124, -250.4, 9, 2.1], [146, -250.2, 9.6, 2.2], [101, -249, 9, 2], [168, -251, 10, 2.3], [50, -212.6, 11, 2.4], [55.4, -210.4, 12, 2.6], [61, -212.8, 11, 2.5], [66.6, -210.6, 12, 2.6], [72, -213.4, 11, 2.4], [77.4, -214.2, 12, 2.6], [83, -215.4, 11, 2.5], [88.6, -216.6, 12, 2.6]]) { Q.TREES.push([x, z, h, w, 7 * Q.TREES.length]); box('tree', x, z, .6, .6, 5); } // the last row hides the city behind the lots
+
+const things = P.things; P.things = function () { const L = things.call(this), p = this.p; if (p.in || p.sit || p.x < 99 || p.x > 120 || p.z > -286 || p.z < -304 || this.high || this.angler) return L; return this.shopThings(L, { eat: 'moose', pumps: [], cook: '"Come in, come in! The moose on the roof is only made of wood."' }); };
+const folk = G.seaFolk; G.seaFolk = (L, sit, stand) => { folk(L, sit, stand); const n = L.length, line = (a, o, v, d) => L.push({ m: 'line', a, d, v, o }); for (let k = 0; k < 4; k++) line([101, -289.9, 156, -289.9], k % 2 ? .35 : -.35, .95 + k * .07, k * 15); for (let k = 0; k < 2; k++) line([104, -278.1, 160, -278.1], k ? .3 : -.3, 1, k * 21); sit(117.9, -291.6, 0, .5); for (const [x, z, h] of [[128.6, -290.8, 2.4], [129.6, -291.4, -1.2], [144, -290.9, .3]]) stand(x, z, h); L.forEach((q, i) => { if (i >= n) q.sea = 1; }); };
+G.PINETOWN = { SHOPS, MENU, FIRST, HALL, FIR, HOMES, BENCHES, LAMPS, Y };
+if (typeof module !== 'undefined') module.exports = G;
+})(typeof window !== 'undefined' ? window : globalThis);

@@ -1,4 +1,4 @@
-/* Pine Hollow, the little town in the mountains, between the red bridge and the lodge: Summit Gas, Timberline Market, The Iron Skillet (a steakhouse you sit down in), Bear & Pine (warm clothes) and four lots for a house of your own. The rules only, so it also runs in Node.
+/* Pine Hollow, the little town in the mountains, between the red bridge and the lodge: Summit Gas, Timberline Market, The Iron Skillet (a steakhouse you sit down in), Bear & Pine (warm clothes) and seven lots for a house of your own. The rules only, so it also runs in Node.
    The land and the streets are in mountains.js. How the shops work is in seatown.js: both towns share it. What it looks like is in hilltownlooks.js. */
 (function (root) {
 'use strict';
@@ -26,11 +26,11 @@ const FIT = (() => { const a = at(S0, 4.6, -4), c = at(S0, 1.75, -3.6); return {
 const PUMPS = [{ x: 64.4, z: -268.6 }, { x: 72.4, z: -268.6 }], FP = F.PUMPS.length, YARD = { x0: 60.4, x1: 76.6, z0: -275, z1: -264, y: 19 }; F.PUMPS.push(...PUMPS); for (const q of PUMPS) put(q.x - .55, q.z - 2, q.x + .55, q.z + 2, 2);
 { const s = SHOPS.peakgas; block(s, 1.7, -1.25, 4.1, -.55, 1.1); block(s, -5.2, -3.2, -1, -2.4, 2.2); block(s, -3.6, -.5, -1.6, .2, 1.4); }
 
-/* ---------- four lots: two on Timber Lane and two by the road, with a view of the bridge ---------- */
-const COST = 25000, LOTS = [[16, -14.5, -267.1, 18, 3.5], [17, -35.5, -267.1, 18, 3.5], [18, 59, -228.1, 15, 3.5], [19, 80, -231.9, 15.2, 4.5]].map(([n, x, z, y, m]) => ({ n, x, z, y, x0: x - 10, x1: x + 10, z0: z - 12.1, z1: z + 12.1, cost: COST, peak: 1, out: m })); for (const l of LOTS) { H.LOTS.push(l); T.PARK.push([l.x0, l.z0 - l.out, l.x1, l.z1]); }
+/* ---------- seven lots: two on Timber Lane, two by the road with a view of the bridge, and three on Ridge Street ---------- */
+const COST = 25000, LOTS = [[16, -20, -267.1, 18, 3.5], [17, -41, -267.1, 18, 3.5], [18, 59, -228.1, 15, 3.5], [19, 80, -231.9, 15.2, 4.5], [20, 113, -265.5, 20, 3.5], [21, 135, -265.5, 20, 3.5], [22, 157, -265.5, 20, 3.5]].map(([n, x, z, y, m]) => ({ n, x, z, y, x0: x - 10, x1: x + 10, z0: z - 12.1, z1: z + 12.1, cost: COST, peak: 1, out: m })); for (const l of LOTS) { H.LOTS.push(l); T.PARK.push([l.x0, l.z0 - l.out, l.x1, l.z1]); }
 
 /* ---------- the square with the wooden bear, benches, lamps ---------- */
-const BEAR = { x: 31, z: -279.5 }, BENCHES = [[28.2, -279.5, PI / 2], [31, -283.6, 0], [57, -285.2, 0], [70.6, -285, 0]], LAMPS = [[36.2, -273.4], [34.4, -284.6], [51.6, -285.2], [70.9, -284.8], [84.8, -286.4], [48.9, -271.2], [78, -273.6], [4.2, -286.4], [-25, -292.4], [8.8, -262], [-47, -281]], LOGS = [[28.6, -274.6], [30, -285.4]], ARCH = { x: 42, z: -256, w: 7.2 };
+const BEAR = { x: 31, z: -279.5 }, BENCHES = [[28.2, -279.5, PI / 2], [31, -283.6, 0], [57, -285.2, 0], [70.6, -285, 0]], LAMPS = [[36.2, -273.4], [34.4, -284.6], [51.6, -285.2], [70.9, -284.8], [84.8, -286.4], [48.9, -271.2], [78, -273.6], [4.2, -286.4], [-25, -292.4], [8.8, -262], [-52.6, -281.6]], LOGS = [[28.6, -274.6], [30, -285.4]], ARCH = { x: 42, z: -256, w: 7.2 };
 put(BEAR.x - .9, BEAR.z - .9, BEAR.x + .9, BEAR.z + .9, 3, 'bear'); for (const [x, z, h] of BENCHES) { const s = Math.abs(Math.sin(h)) > .5; put(x - (s ? .35 : .9), z - (s ? .9 : .35), x + (s ? .35 : .9), z + (s ? .9 : .35), .8, 'bench'); } for (const [x, z] of LAMPS) put(x - .12, z - .12, x + .12, z + .12, 4, 'lamp'); for (const [x, z] of LOGS) put(x - .65, z - .4, x + .65, z + .4, .6, 'box');
 
 for (const e of [-1, 1]) put(ARCH.x + e * ARCH.w - .4, ARCH.z - .4, ARCH.x + e * ARCH.w + .4, ARCH.z + .4, 6, 'post');
