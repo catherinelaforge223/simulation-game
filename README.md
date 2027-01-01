@@ -190,6 +190,7 @@ The start screen has Continue game, Load game, New game, Options, Quit game, and
 - `js/post.js`: soft shade in corners, the glow round lamps and neon, contrast (highest detail only)
 - `js/skylooks.js`: clouds, stars, the Milky Way and the moon (the two higher detail levels)
 - `js/glowlooks.js`: the sun shining through leaves, curtains, awnings, snow and ice, and icicles in winter (the two higher detail levels)
+- `js/brightlooks.js`: headlight beams, and a brighter glow round lamps, signs and strings of lights
 - `js/highrise.js`: the tall buildings: six kinds of apartment blocks, and the city in the distance with its television tower, clock tower and ferris wheel
 - `js/nature.js`: trees, bushes, grass, wild flowers, and the petals and leaves on the wind
 - `js/extra.js`: the fronts of the machines, and leaves for plants in pots
