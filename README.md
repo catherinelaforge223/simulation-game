@@ -46,7 +46,9 @@ The start screen has Continue game, Load game, New game, Options, Quit game, and
 
 **The farmers market** is in the park every Saturday from 8:00 to 16:00. It is cheaper than the supermarket, and one stall has rare finds that change every week.
 
-**Build your own house:** buy a lot, draw the plan, and let the builders do it or build it yourself. Hammer & Oak, on the main street in the east of town, sells the tools and the materials. Haul them to your lot in your car, or send the truck. Then dig, pour the concrete, hammer the frame, put up the walls, fit the windows and doors, nail down the roof and paint. It costs less than half, and good work makes the house cozier. You can hire the crew for one step or for the rest. New rooms and other changes later, and everything for the yard (porch, fence, garden, garage, hot tub, lights), you can also build yourself: pick them on your floor plan.
+**Build your own house:** buy a lot, draw the plan, and let the builders do it or build it yourself. Hammer & Oak, by Fountain Circle across the river, sells the tools and the materials. Haul them to your lot in your car, or send the truck. Then dig, pour the concrete, hammer the frame, put up the walls, fit the windows and doors, nail down the roof and paint. It costs less than half, and good work makes the house cozier. You can hire the crew for one step or for the rest. New rooms and other changes later, and everything for the yard (porch, fence, garden, garage, hot tub, lights), you can also build yourself: pick them on your floor plan.
+
+**Across the river:** at the east end of Main Street a stone bridge goes over the river to Fountain Circle, with its fountain, tall houses, The Blue Heron (crepes, trout and sundaes) and Hammer & Oak. Streets go out from it like a star: to a second bridge, to two lots by the river where you can build, and up Lantern Hill, a winding street to a lookout with a telescope.
 
 **The pickup truck:** for sale in front of Hammer & Oak, in six colors. Its bed holds 64 packs of building material and 90 groceries. You keep your car, and at home Q at the car changes between them.
 
@@ -149,6 +151,7 @@ The start screen has Continue game, Load game, New game, Options, Quit game, and
 - `js/world.js`: everything you see, made in code
 - `js/signals.js`: how the lanes, the traffic lights and the doors look
 - `js/carry.js`: shopping carts, baskets and what is in the trunk
+- `js/riverside.js`, `js/riversidelooks.js`: the river, the bridges, Fountain Circle and Lantern Hill: the rules and the land, and how they look
 - `js/mycar.js`: all the cars. Yours is the full model (the estate with the van upgrade), the others share lighter ones
 - `js/town.js`, `js/city.js`: houses, streets, people and the big city around you
 - `js/dinerout.js`: the diner from the outside, in its three sizes

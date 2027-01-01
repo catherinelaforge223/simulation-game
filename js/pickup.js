@@ -3,7 +3,7 @@
 (function (root) {
 'use strict';
 const G = root.G || require('./sim.js'), P = G.Sim.prototype, B = G.BUILDER, hyp = Math.hypot, own = (T, k) => Object.prototype.hasOwnProperty.call(T, k);
-const COST = 8500, PAINTJOB = 300, CAP = 90, PACKS = 64, PAINTS = [['Night black', '#14171b'], ['Barn red', '#8f2620'], ['Snow white', '#e9e8e2'], ['Lake blue', '#274a6e'], ['Forest green', '#2f4a38'], ['Desert sand', '#b09a72']], SALE = { x: 187.2, z: 12.7, h: 0 }, fresh = () => ({ own: 0, on: 0, col: 0 });
+const COST = 8500, PAINTJOB = 300, CAP = 90, PACKS = 64, PAINTS = [['Night black', '#14171b'], ['Barn red', '#8f2620'], ['Snow white', '#e9e8e2'], ['Lake blue', '#274a6e'], ['Forest green', '#2f4a38'], ['Desert sand', '#b09a72']], SALE = { x: 289, z: -21.6, h: 0 }, fresh = () => ({ own: 0, on: 0, col: 0 });
 G.SOLID.push({ kind: 'sea', k: 'pickup', x0: SALE.x - 1.05, x1: SALE.x + 1.05, z0: SALE.z - 2.65, z1: SALE.z + 2.65, h: 2 });
 Object.defineProperty(P, 'truck', { get() { return this.s.truck || (this.s.truck = fresh()); } });
 const over = (k, f) => { const was = Object.getOwnPropertyDescriptor(P, k).get; Object.defineProperty(P, k, { configurable: true, get() { const v = was.call(this); return this.s.truck && this.s.truck.on ? f(v) : v; } }); };

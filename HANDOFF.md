@@ -2,6 +2,8 @@
 Building by hand is in `builder.js`. `S.house.site` is there only while you build yourself: `d` has a 0 or 1 for every piece of every step, `mat`, `car` and `truck` are the packs of material. The pieces follow from the floor plan (`pieces`), so a change there breaks houses that people are in the middle of building. The staff already have a method called `work`, so what you are doing is called `toil`. On a house that stands, `pieces(next, plan)` gives only what is new, and `S.house.add` is the one thing you are building in the yard: its pieces come from `addPieces` and go in order, and `WHICH` in `builderlooks.js` says which part of the finished drawing in `yard` belongs to which piece. So if you change the drawing of something in `yard`, change `WHICH` too.
 
 The pickup is in `pickup.js`. `S.truck` is `{ own, on, col }`. Anything that depends on the size of your car should use `tail`, `nose`, `trunkCap` and `BUILDER.hold`.
+
+The land across the river (x from 209) is in `riverside.js`. `WAYS` are the streets, `[x, z, height]` every 2 m, and the land, the sidewalks, the lamps and where you can drive all follow from them. `FLAT` makes the ground level under a house. The houses stand at an angle, so `turned` makes them solid in slices. The number of a house lot has to be new, because saves use it. The traffic of the old town stays on its grid; the three cars here (`cruise`) follow `LOOP`.
 # Corner Plate: handoff
 
 For whoever works on this game next, a person or an AI. `README.md` says what the game is and what every file does. This file says how it fits together, how to change it safely, and what is still open.

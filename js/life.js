@@ -17,7 +17,7 @@ function still(b) {
     const pad = (X, Z, w, d) => { b.kind(0).box(X, .012, Z, w, .014, d, '#d9a62e'); for (let u = -w / 2 + .15; u < w / 2; u += .22) for (let v = -d / 2 + .15; v < d / 2; v += .22) b.box(X + u, .022, Z + v, .09, .012, .09, '#e8bd4e'); }; // yellow plates where you step off the kerb
     if (STREETS.link(i, j, a > 0 ? 0 : 2)) pad(x + a * 8.1, z + c * (W + .62), 1.6, .7); if (STREETS.link(i, j, c > 0 ? 1 : 3)) pad(x + a * (W + .62), z + c * 8.1, .7, 1.6); } }
   // green ends of the streets: a bed of flowers on both sides of every bench
-  for (const x of [X0, X1]) for (const z of HR) for (const e of x === X0 && z === 70 ? [] /* there the road to the sea begins */ : [-1, 1]) { const Z = z + e * 2.7; b.kind(K.stone).box(x, .1, Z, 1.3, .22, 2.4, '#b3aa9a'); b.kind(K.dirt).box(x, .2, Z, 1.14, .06, 2.24, '#5b4636'); for (let k = 0; k < 26; k++) { const u = x + (h1(k, z) - .5) * .95, v = Z + (h1(z + 9, k) - .5) * 2; b.kind(K.leaf).ball(u, .28, v, .13, k % 2 ? '#5c8f46' : '#78a84e', .11); b.ball(u, .42 + h1(k) * .06, v, .07, BLOOM[(k + (e > 0 ? 2 : 0)) % 5]); } }
+  for (const x of [X0, X1]) for (const z of HR) for (const e of x === X0 && z === 70 || x === X1 && z >= 0 ? [] /* there the road to the sea begins */ : [-1, 1]) { const Z = z + e * 2.7; b.kind(K.stone).box(x, .1, Z, 1.3, .22, 2.4, '#b3aa9a'); b.kind(K.dirt).box(x, .2, Z, 1.14, .06, 2.24, '#5b4636'); for (let k = 0; k < 26; k++) { const u = x + (h1(k, z) - .5) * .95, v = Z + (h1(z + 9, k) - .5) * 2; b.kind(K.leaf).ball(u, .28, v, .13, k % 2 ? '#5c8f46' : '#78a84e', .11); b.ball(u, .42 + h1(k) * .06, v, .07, BLOOM[(k + (e > 0 ? 2 : 0)) % 5]); } }
 }
 const X0 = VR[0] - 12.4, X1 = VR[4] + 11.6; // where the benches stand, see sim.js
 /* ---------- what moves ---------- */
