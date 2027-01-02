@@ -193,6 +193,7 @@ The start screen has Continue game, Load game, New game, Options, Quit game, and
 - `js/brightlooks.js`: headlight beams, and a brighter glow round lamps, signs and strings of lights
 - `js/breaklooks.js`: plates, glasses, cups and pots that fall and break into pieces
 - `js/motionlooks.js`: motion blur on fast cars and spinning wheels, with a switch in the options
+- `js/foglooks.js`: morning fog over the river, the lake and the mountain valleys on some days
 - `js/highrise.js`: the tall buildings: six kinds of apartment blocks, and the city in the distance with its television tower, clock tower and ferris wheel
 - `js/nature.js`: trees, bushes, grass, wild flowers, and the petals and leaves on the wind
 - `js/extra.js`: the fronts of the machines, and leaves for plants in pots
